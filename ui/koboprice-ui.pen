@@ -1,0 +1,4855 @@
+{
+  "version": "2.25",
+  "children": [
+    {
+      "type": "frame",
+      "id": "gSRNX",
+      "x": 0,
+      "y": 0,
+      "name": "Trigger States",
+      "fill": "#0B0B0C",
+      "cornerRadius": 32,
+      "gap": 40,
+      "padding": 56,
+      "alignItems": "end",
+      "children": [
+        {
+          "type": "frame",
+          "id": "ovdLk",
+          "name": "S1 Idle",
+          "layout": "vertical",
+          "gap": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "oqhg4",
+              "name": "Pill",
+              "height": 44,
+              "fill": "#1C1C1F",
+              "cornerRadius": 22,
+              "stroke": "$night-line",
+              "strokeWidth": 1,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000099",
+                "offset": {
+                  "x": 0,
+                  "y": 8
+                },
+                "blur": 24
+              },
+              "gap": 10,
+              "padding": [
+                6,
+                16,
+                6,
+                6
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "tET0F",
+                  "name": "Lead",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 16,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "g6KEe",
+                      "x": 8,
+                      "y": 8,
+                      "name": "Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "tags",
+                      "library": "lucide",
+                      "fill": "$ink"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "JbwoO",
+                  "name": "Label",
+                  "fill": "#FFFFFF",
+                  "content": "Prices",
+                  "fontFamily": "$font",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "p348K",
+              "name": "Caption",
+              "fill": "$ink-muted",
+              "content": "Idle",
+              "fontFamily": "$font",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "QYdVC",
+          "name": "S2 Loading",
+          "layout": "vertical",
+          "gap": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "qJqUO",
+              "name": "Pill",
+              "height": 44,
+              "fill": "#1C1C1F",
+              "cornerRadius": 22,
+              "stroke": "$night-line",
+              "strokeWidth": 1,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000099",
+                "offset": {
+                  "x": 0,
+                  "y": 8
+                },
+                "blur": 24
+              },
+              "gap": 10,
+              "padding": [
+                6,
+                16,
+                6,
+                6
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "q2HZ9d",
+                  "name": "Lead",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#00000000",
+                  "cornerRadius": 16,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "VecxC",
+                      "x": 2,
+                      "y": 2,
+                      "name": "Track",
+                      "innerRadius": 0.82,
+                      "fill": "$night-line",
+                      "width": 28,
+                      "height": 28
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "O8VBip",
+                      "x": 2,
+                      "y": 2,
+                      "name": "Progress",
+                      "innerRadius": 0.82,
+                      "startAngle": 90,
+                      "sweepAngle": -220,
+                      "fill": "$accent",
+                      "width": 28,
+                      "height": 28
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ZDCPN",
+                  "name": "Label",
+                  "fill": "#FFFFFF",
+                  "content": "62%",
+                  "fontFamily": "$font",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "j0ckpq",
+              "name": "Caption",
+              "fill": "$ink-muted",
+              "content": "Loading",
+              "fontFamily": "$font",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Y4eRd3",
+          "name": "S2b Loading 100",
+          "layout": "vertical",
+          "gap": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "axQC1",
+              "name": "Pill",
+              "height": 44,
+              "fill": "#1C1C1F",
+              "cornerRadius": 22,
+              "stroke": "$night-line",
+              "strokeWidth": 1,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000099",
+                "offset": {
+                  "x": 0,
+                  "y": 8
+                },
+                "blur": 24
+              },
+              "gap": 10,
+              "padding": [
+                6,
+                16,
+                6,
+                6
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "sQLCu",
+                  "name": "Lead",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#00000000",
+                  "cornerRadius": 16,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "Jbb5U",
+                      "x": 2,
+                      "y": 2,
+                      "name": "Track",
+                      "innerRadius": 0.82,
+                      "fill": "$night-line",
+                      "width": 28,
+                      "height": 28
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "B79PUV",
+                      "x": 2,
+                      "y": 2,
+                      "name": "Progress",
+                      "innerRadius": 0.82,
+                      "startAngle": 90,
+                      "fill": "$accent",
+                      "width": 28,
+                      "height": 28
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "smcxw",
+                  "name": "Label",
+                  "fill": "#FFFFFF",
+                  "content": "100%",
+                  "fontFamily": "$font",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "MWWIb",
+              "name": "Caption",
+              "fill": "$ink-muted",
+              "content": "Loading 100%",
+              "fontFamily": "$font",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "qRjDq",
+          "name": "S3 Done",
+          "layout": "vertical",
+          "gap": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "dacjh",
+              "name": "Pill",
+              "height": 44,
+              "fill": "#1C1C1F",
+              "cornerRadius": 22,
+              "stroke": "$night-line",
+              "strokeWidth": 1,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000099",
+                "offset": {
+                  "x": 0,
+                  "y": 8
+                },
+                "blur": 24
+              },
+              "gap": 10,
+              "padding": [
+                6,
+                16,
+                6,
+                6
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "SiMxY",
+                  "name": "Lead",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "$accent",
+                  "cornerRadius": 16,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pueOd",
+                      "x": 8,
+                      "y": 10,
+                      "name": "Code",
+                      "fill": "#FFFFFF",
+                      "content": "PL",
+                      "fontFamily": "$font",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "qaaFI",
+                  "name": "Label",
+                  "fill": "#FFFFFF",
+                  "content": "$7.43",
+                  "fontFamily": "$font",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "k7OAU6",
+              "name": "Caption",
+              "fill": "$ink-muted",
+              "content": "Done",
+              "fontFamily": "$font",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "jMaxH",
+          "name": "S4 Owned",
+          "layout": "vertical",
+          "gap": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "DBydQ",
+              "name": "Pill",
+              "height": 44,
+              "fill": "#1C1C1F",
+              "cornerRadius": 22,
+              "stroke": "$night-line",
+              "strokeWidth": 1,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000099",
+                "offset": {
+                  "x": 0,
+                  "y": 8
+                },
+                "blur": 24
+              },
+              "gap": 10,
+              "padding": [
+                6,
+                16,
+                6,
+                6
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "B5qyJ",
+                  "name": "Lead",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 16,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "fEFka",
+                      "x": 8,
+                      "y": 8,
+                      "name": "Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "check",
+                      "library": "lucide",
+                      "fill": "$ink"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "o0JCCd",
+                  "name": "Label",
+                  "fill": "#FFFFFF",
+                  "content": "Owned",
+                  "fontFamily": "$font",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "giZaj",
+              "name": "Caption",
+              "fill": "$ink-muted",
+              "content": "In library · still opens list",
+              "fontFamily": "$font",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "gAtf5",
+          "name": "S5 Error",
+          "layout": "vertical",
+          "gap": 20,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "gN810",
+              "name": "Pill",
+              "height": 44,
+              "fill": "#1C1C1F",
+              "cornerRadius": 22,
+              "stroke": "$night-line",
+              "strokeWidth": 1,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000099",
+                "offset": {
+                  "x": 0,
+                  "y": 8
+                },
+                "blur": 24
+              },
+              "gap": 10,
+              "padding": [
+                6,
+                16,
+                6,
+                6
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "tUbXE",
+                  "name": "Lead",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#3A1513",
+                  "cornerRadius": 16,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "X8oU5",
+                      "x": 8,
+                      "y": 8,
+                      "name": "Icon",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "rotate-cw",
+                      "library": "lucide",
+                      "fill": "$accent"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "Q1auYU",
+                  "name": "Label",
+                  "fill": "#FF5A4F",
+                  "content": "Retry",
+                  "fontFamily": "$font",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "KuTgn",
+              "name": "Caption",
+              "fill": "$ink-muted",
+              "content": "Error",
+              "fontFamily": "$font",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "Rqw32",
+      "x": 0,
+      "y": 340,
+      "name": "Desktop / Collapsed",
+      "clip": true,
+      "width": 1280,
+      "height": 800,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "padding": 28,
+      "justifyContent": "end",
+      "alignItems": "end",
+      "children": [
+        {
+          "type": "frame",
+          "id": "iq0IE",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 0,
+          "name": "Page Mock",
+          "clip": true,
+          "width": 1280,
+          "height": 800,
+          "fill": "#FFFFFF",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "OmBTw",
+              "x": 0,
+              "y": 0,
+              "name": "Top Bar",
+              "fill": "#F4F4F6",
+              "width": 1280,
+              "height": 60
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "vwBl5",
+              "x": 160,
+              "y": 20,
+              "name": "Logo",
+              "fill": "#DADADF",
+              "width": 70,
+              "height": 20
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 10,
+              "id": "kp84r",
+              "x": 160,
+              "y": 120,
+              "name": "Cover",
+              "fill": "#E6E6EA",
+              "width": 260,
+              "height": 390
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 8,
+              "id": "M91Kuu",
+              "x": 470,
+              "y": 130,
+              "name": "Title",
+              "fill": "#E6E6EA",
+              "width": 420,
+              "height": 30
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "tG6vC",
+              "x": 470,
+              "y": 176,
+              "name": "Author",
+              "fill": "#EEEEF1",
+              "width": 220,
+              "height": 16
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 24,
+              "id": "B55Qr",
+              "x": 470,
+              "y": 250,
+              "name": "Buy Button",
+              "fill": "#DADADF",
+              "width": 200,
+              "height": 48
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "QAdTV",
+              "x": 470,
+              "y": 340,
+              "name": "Text Line 0",
+              "fill": "#EEEEF1",
+              "width": 560,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "RL3CT",
+              "x": 470,
+              "y": 366,
+              "name": "Text Line 1",
+              "fill": "#EEEEF1",
+              "width": 560,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "ijTWi",
+              "x": 470,
+              "y": 392,
+              "name": "Text Line 2",
+              "fill": "#EEEEF1",
+              "width": 560,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "OVDtS",
+              "x": 470,
+              "y": 418,
+              "name": "Text Line 3",
+              "fill": "#EEEEF1",
+              "width": 300,
+              "height": 12
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "t05dp",
+          "name": "Trigger",
+          "height": 44,
+          "fill": "#1C1C1F",
+          "cornerRadius": 22,
+          "stroke": "$night-line",
+          "strokeWidth": 1,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#00000099",
+            "offset": {
+              "x": 0,
+              "y": 8
+            },
+            "blur": 24
+          },
+          "gap": 10,
+          "padding": [
+            6,
+            16,
+            6,
+            6
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "b9IVW",
+              "name": "Lead",
+              "width": 32,
+              "height": 32,
+              "fill": "$accent",
+              "cornerRadius": 16,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "hJq0p",
+                  "x": 8,
+                  "y": 10,
+                  "name": "Code",
+                  "fill": "#FFFFFF",
+                  "content": "PL",
+                  "fontFamily": "$font",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "h0Aw9e",
+              "name": "Label",
+              "fill": "#FFFFFF",
+              "content": "$7.43",
+              "fontFamily": "$font",
+              "fontSize": 15,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "F3AFW",
+      "x": 1360,
+      "y": 340,
+      "name": "Desktop / Open",
+      "clip": true,
+      "width": 1280,
+      "height": 800,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "padding": 28,
+      "justifyContent": "end",
+      "alignItems": "end",
+      "children": [
+        {
+          "type": "frame",
+          "id": "XjkLX",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 0,
+          "name": "Page Mock",
+          "clip": true,
+          "width": 1280,
+          "height": 800,
+          "fill": "#FFFFFF",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "EKg3u",
+              "x": 0,
+              "y": 0,
+              "name": "Top Bar",
+              "fill": "#F4F4F6",
+              "width": 1280,
+              "height": 60
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "IJJJd",
+              "x": 160,
+              "y": 20,
+              "name": "Logo",
+              "fill": "#DADADF",
+              "width": 70,
+              "height": 20
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 10,
+              "id": "teqsC",
+              "x": 160,
+              "y": 120,
+              "name": "Cover",
+              "fill": "#E6E6EA",
+              "width": 260,
+              "height": 390
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 8,
+              "id": "GMzAE",
+              "x": 470,
+              "y": 130,
+              "name": "Title",
+              "fill": "#E6E6EA",
+              "width": 420,
+              "height": 30
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "BPR1r",
+              "x": 470,
+              "y": 176,
+              "name": "Author",
+              "fill": "#EEEEF1",
+              "width": 220,
+              "height": 16
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 24,
+              "id": "NmzB9",
+              "x": 470,
+              "y": 250,
+              "name": "Buy Button",
+              "fill": "#DADADF",
+              "width": 200,
+              "height": 48
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "eNUwo",
+              "x": 470,
+              "y": 340,
+              "name": "Text Line 0",
+              "fill": "#EEEEF1",
+              "width": 560,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "Zoanf",
+              "x": 470,
+              "y": 366,
+              "name": "Text Line 1",
+              "fill": "#EEEEF1",
+              "width": 560,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "jqCDb",
+              "x": 470,
+              "y": 392,
+              "name": "Text Line 2",
+              "fill": "#EEEEF1",
+              "width": 560,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "LWWMP",
+              "x": 470,
+              "y": 418,
+              "name": "Text Line 3",
+              "fill": "#EEEEF1",
+              "width": 300,
+              "height": 12
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "r2UvfS",
+          "name": "Panel",
+          "width": 360,
+          "fill": "#141416",
+          "cornerRadius": 32,
+          "stroke": "#2A2A2E",
+          "strokeWidth": 1,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#00000024",
+            "offset": {
+              "x": 0,
+              "y": 24
+            },
+            "blur": 60
+          },
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "pRf48",
+              "name": "Top Bar",
+              "width": "fill_container",
+              "gap": 10,
+              "padding": [
+                4,
+                4,
+                0,
+                8
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "G7CIE",
+                  "name": "Track",
+                  "width": "fill_container",
+                  "height": 6,
+                  "fill": "#2A2A2E",
+                  "cornerRadius": 3,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3,
+                      "id": "PSwGP",
+                      "name": "Fill",
+                      "fill": "#FFFFFF",
+                      "width": "fill_container",
+                      "height": 6
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bkbZb",
+                  "name": "Icon Button refresh-cw",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "VgISs",
+                      "name": "refresh-cw",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "refresh-cw",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Dj5NG",
+                  "name": "Icon Button x",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "VaNiL",
+                      "name": "x",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "x",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "InSQB",
+              "name": "List",
+              "clip": true,
+              "width": "fill_container",
+              "height": 341,
+              "layout": "vertical",
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "c1DRr",
+                  "name": "Row Poland",
+                  "width": "fill_container",
+                  "fill": "#232326",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "OQcqG",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "$accent",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "i1IjQ",
+                          "name": "Code",
+                          "fill": "#FFFFFF",
+                          "content": "PL",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YwXvg",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "fxB0J",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Poland",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "atLtG",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "31,21 zł",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BUwC2",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "EHdcw",
+                          "name": "Price",
+                          "fill": "#FF5A4F",
+                          "content": "$7.43",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "WZolf",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#FF5A4F"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "v3F0TN",
+                  "name": "Row Türkiye",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "K9blT",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WMzf3",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "TR",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xqjMH",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "l0KHl",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Türkiye",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "H2FNLI",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "328,02 ₺",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oYN5J",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OLKbp",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$7.81",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "S4j743",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "J5wJ2",
+                  "name": "Row Canada",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "mnpl1",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ujet7",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "CA",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "SLCJM",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "v3IgzA",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Canada",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "kkOP5",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "C$11.07",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pAr9V",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "rWSog",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.02",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "ZLHvQ",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PvJWo",
+                  "name": "Row United States",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "sKjWe",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WywIa",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "US",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "NrUF1",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "PZHae",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "United States",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "nlDhH",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Q6EV5C",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.21",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "rYIM9",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "C5eRY5",
+                  "name": "Row India",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "FflcI",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "lw7Bm",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "IN",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HJQ9Q",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "YYOuH",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "India",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "dwkTH",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "₹697",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Tm20h",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ntesT",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.40",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "hvw4b",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "U9PKL",
+                  "name": "Row South Africa",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Jbks2",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "SAs0c",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "ZA",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "FzpFs",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "xKewc",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "South Africa",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "M2j0V",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "R151.38",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "y2Xnea",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ijsqi",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.41",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "HCn0U",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "gH1Z3",
+                  "layoutPosition": "absolute",
+                  "x": 0,
+                  "y": 285,
+                  "name": "Bottom Fade",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#14141600",
+                        "position": 0
+                      },
+                      {
+                        "color": "#141416",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 336,
+                  "height": 56
+                },
+                {
+                  "type": "frame",
+                  "id": "UIOgI",
+                  "layoutPosition": "absolute",
+                  "x": 152,
+                  "y": 301,
+                  "name": "More Button",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#232326",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#00000066",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 14
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Qb0Yb",
+                      "name": "Chevron Down",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-down",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "s6vSD",
+              "layoutPosition": "absolute",
+              "x": 352,
+              "y": 120,
+              "name": "Scrollbar Thumb",
+              "fill": "#5F5F68",
+              "width": 4,
+              "height": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "ZQ6Ou",
+      "x": 0,
+      "y": 1220,
+      "name": "Mobile / Collapsed",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "padding": [
+        0,
+        16,
+        28,
+        16
+      ],
+      "justifyContent": "end",
+      "alignItems": "end",
+      "children": [
+        {
+          "type": "frame",
+          "id": "oD26n",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 0,
+          "name": "Page Mock",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "#FFFFFF",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "tsZlp",
+              "x": 0,
+              "y": 0,
+              "name": "Top Bar",
+              "fill": "#F4F4F6",
+              "width": 390,
+              "height": 100
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "VMMb6",
+              "x": 20,
+              "y": 56,
+              "name": "Logo",
+              "fill": "#DADADF",
+              "width": 70,
+              "height": 20
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 10,
+              "id": "N3BeF",
+              "x": 95,
+              "y": 120,
+              "name": "Cover",
+              "fill": "#E6E6EA",
+              "width": 200,
+              "height": 300
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 8,
+              "id": "hwoEm",
+              "x": 30,
+              "y": 450,
+              "name": "Title",
+              "fill": "#E6E6EA",
+              "width": 330,
+              "height": 26
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "ys4vF",
+              "x": 30,
+              "y": 490,
+              "name": "Author",
+              "fill": "#EEEEF1",
+              "width": 180,
+              "height": 14
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 24,
+              "id": "hPPBg",
+              "x": 30,
+              "y": 530,
+              "name": "Buy Button",
+              "fill": "#DADADF",
+              "width": 330,
+              "height": 48
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "QIBBt",
+              "x": 30,
+              "y": 610,
+              "name": "Text Line 0",
+              "fill": "#EEEEF1",
+              "width": 330,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "NffEG",
+              "x": 30,
+              "y": 634,
+              "name": "Text Line 1",
+              "fill": "#EEEEF1",
+              "width": 330,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "W3H7T",
+              "x": 30,
+              "y": 658,
+              "name": "Text Line 2",
+              "fill": "#EEEEF1",
+              "width": 330,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "AUVyj",
+              "x": 30,
+              "y": 682,
+              "name": "Text Line 3",
+              "fill": "#EEEEF1",
+              "width": 200,
+              "height": 12
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "WGiQA",
+          "name": "Trigger",
+          "height": 44,
+          "fill": "#1C1C1F",
+          "cornerRadius": 22,
+          "stroke": "$night-line",
+          "strokeWidth": 1,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#00000099",
+            "offset": {
+              "x": 0,
+              "y": 8
+            },
+            "blur": 24
+          },
+          "gap": 10,
+          "padding": [
+            6,
+            16,
+            6,
+            6
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "rietu",
+              "name": "Lead",
+              "width": 32,
+              "height": 32,
+              "fill": "$accent",
+              "cornerRadius": 16,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "JiJHK",
+                  "x": 8,
+                  "y": 10,
+                  "name": "Code",
+                  "fill": "#FFFFFF",
+                  "content": "PL",
+                  "fontFamily": "$font",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "IQJAN",
+              "name": "Label",
+              "fill": "#FFFFFF",
+              "content": "$7.43",
+              "fontFamily": "$font",
+              "fontSize": 15,
+              "fontWeight": "600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "elVc1",
+      "x": 470,
+      "y": 1220,
+      "name": "Mobile / Open",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "justifyContent": "end",
+      "children": [
+        {
+          "type": "frame",
+          "id": "r50zqq",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 0,
+          "name": "Page Mock",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "#FFFFFF",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "eCT0E",
+              "x": 0,
+              "y": 0,
+              "name": "Top Bar",
+              "fill": "#F4F4F6",
+              "width": 390,
+              "height": 100
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "Iy03x",
+              "x": 20,
+              "y": 56,
+              "name": "Logo",
+              "fill": "#DADADF",
+              "width": 70,
+              "height": 20
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 10,
+              "id": "NEa4M",
+              "x": 95,
+              "y": 120,
+              "name": "Cover",
+              "fill": "#E6E6EA",
+              "width": 200,
+              "height": 300
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 8,
+              "id": "FDal2",
+              "x": 30,
+              "y": 450,
+              "name": "Title",
+              "fill": "#E6E6EA",
+              "width": 330,
+              "height": 26
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "jnnNx",
+              "x": 30,
+              "y": 490,
+              "name": "Author",
+              "fill": "#EEEEF1",
+              "width": 180,
+              "height": 14
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 24,
+              "id": "ZsyMj",
+              "x": 30,
+              "y": 530,
+              "name": "Buy Button",
+              "fill": "#DADADF",
+              "width": 330,
+              "height": 48
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "CS5yP",
+              "x": 30,
+              "y": 610,
+              "name": "Text Line 0",
+              "fill": "#EEEEF1",
+              "width": 330,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "n3zjXz",
+              "x": 30,
+              "y": 634,
+              "name": "Text Line 1",
+              "fill": "#EEEEF1",
+              "width": 330,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "i9E9w",
+              "x": 30,
+              "y": 658,
+              "name": "Text Line 2",
+              "fill": "#EEEEF1",
+              "width": 330,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "QpqcW",
+              "x": 30,
+              "y": 682,
+              "name": "Text Line 3",
+              "fill": "#EEEEF1",
+              "width": 200,
+              "height": 12
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "AErgh",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 0,
+          "name": "Scrim",
+          "fill": "#0B0B0C99",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "type": "frame",
+          "id": "WQwk3",
+          "name": "Sheet",
+          "width": "fill_container",
+          "fill": "#141416",
+          "cornerRadius": [
+            32,
+            32,
+            0,
+            0
+          ],
+          "stroke": "#2A2A2E",
+          "strokeWidth": 1,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#00000024",
+            "offset": {
+              "x": 0,
+              "y": 24
+            },
+            "blur": 60
+          },
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            10,
+            12,
+            28,
+            12
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "isrVp",
+              "name": "Grabber Zone",
+              "width": "fill_container",
+              "padding": [
+                0,
+                0,
+                8,
+                0
+              ],
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 2,
+                  "id": "dEXuN",
+                  "name": "Grabber",
+                  "fill": "$night-line",
+                  "width": 40,
+                  "height": 4
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gZ5et",
+              "name": "Top Bar",
+              "width": "fill_container",
+              "gap": 10,
+              "padding": [
+                4,
+                4,
+                0,
+                8
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "vWdIp",
+                  "name": "Track",
+                  "width": "fill_container",
+                  "height": 6,
+                  "fill": "#2A2A2E",
+                  "cornerRadius": 3,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3,
+                      "id": "UjXOs",
+                      "name": "Fill",
+                      "fill": "#FFFFFF",
+                      "width": "fill_container",
+                      "height": 6
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "yo1RH",
+                  "name": "Icon Button refresh-cw",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "ykJzd",
+                      "name": "refresh-cw",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "refresh-cw",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "n2u6w4",
+                  "name": "Icon Button x",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "gM9ji",
+                      "name": "x",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "x",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "O8Cwr",
+              "name": "List",
+              "clip": true,
+              "width": "fill_container",
+              "height": 527,
+              "layout": "vertical",
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "HdTq5",
+                  "name": "Row Poland",
+                  "width": "fill_container",
+                  "fill": "#232326",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "EZlSW",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "$accent",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "LU4PS",
+                          "name": "Code",
+                          "fill": "#FFFFFF",
+                          "content": "PL",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ys1uC",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aiOt0",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Poland",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iTaQD",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "31,21 zł",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "V9MWc",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "yqUX5",
+                          "name": "Price",
+                          "fill": "#FF5A4F",
+                          "content": "$7.43",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "lc4Vv",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#FF5A4F"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bQPMV",
+                  "name": "Row Türkiye",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "SiReQ",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "gi7zY",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "TR",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bxEZ1",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "vn8Q0",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Türkiye",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "qtZKu",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "328,02 ₺",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yN9Gh",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "PXzyM",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$7.81",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "j9CcuH",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RLfR3",
+                  "name": "Row Canada",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "jRMIC",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "N3wEv",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "CA",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XTk5W",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "m1vDY",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Canada",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "jm1fb",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "C$11.07",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uTmaO",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "juUjg",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.02",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "po6Bh",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "a2TazA",
+                  "name": "Row United States",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "E7cuSw",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "U5XPQa",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "US",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "j3F2vG",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "PAMGd",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "United States",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Z66cxb",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "IEcgG",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.21",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "eEHkB",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "OfZA2",
+                  "name": "Row India",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "RQypm",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "U7wit",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "IN",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XPRHq",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WXJ2e",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "India",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "dcOPv",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "₹697",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dmfBy",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wC3u7",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.40",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "W2GYT",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "W6itvl",
+                  "name": "Row South Africa",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "WFjXl",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bXL9t",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "ZA",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "FeDzy",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WKwXy",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "South Africa",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "OekI5",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "R151.38",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "quY8P",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "jOnAp",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.41",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "HH6qu",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "U2P6n",
+                  "name": "Row Australia",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "W2aPI",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "DGnCP",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "AU",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "r4mwGl",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "CtLN2",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Australia",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "WFzqy",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "A$13.07",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vUF0Z",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "f6uvjf",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.60",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "SjIUW",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RreUM",
+                  "name": "Row Hong Kong",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "gU9a6",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "M2e04",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "HK",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wzjig",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aHgdJ",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Hong Kong",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "z5TV3w",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "HK$68.56",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "g0PRNA",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eVIJ3",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.79",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "OWpL9",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "DaZYz",
+                  "name": "Row Japan",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "cswIe",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "DAQG6",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "JP",
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kXaHz",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "N0pYCZ",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Japan",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "XlKkO",
+                          "name": "Local Price",
+                          "fill": "#6F6F78",
+                          "content": "¥1,320",
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aNjEG",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "gd426",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.80",
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "G6IoC",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "arrow-up-right",
+                          "library": "lucide",
+                          "fill": "#6F6F78"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "d3VIC",
+                  "layoutPosition": "absolute",
+                  "x": 0,
+                  "y": 471,
+                  "name": "Bottom Fade",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#14141600",
+                        "position": 0
+                      },
+                      {
+                        "color": "#141416",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 366,
+                  "height": 56
+                },
+                {
+                  "type": "frame",
+                  "id": "S84Os",
+                  "layoutPosition": "absolute",
+                  "x": 167,
+                  "y": 487,
+                  "name": "More Button",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#232326",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#00000066",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 14
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "rqGhf",
+                      "name": "Chevron Down",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-down",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "XPbZE",
+              "layoutPosition": "absolute",
+              "x": 382,
+              "y": 138,
+              "name": "Scrollbar Thumb",
+              "fill": "#5F5F68",
+              "width": 4,
+              "height": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "hSp5a",
+      "x": 0,
+      "y": 2200,
+      "name": "Panel States",
+      "fill": "#0B0B0C",
+      "cornerRadius": 32,
+      "gap": 40,
+      "padding": 56,
+      "children": [
+        {
+          "type": "frame",
+          "id": "u2z28I",
+          "name": "State Idle",
+          "layout": "vertical",
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "X6IBy",
+              "name": "Card",
+              "width": 360,
+              "fill": "#141416",
+              "cornerRadius": 32,
+              "stroke": "#33333A",
+              "strokeWidth": 1,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000099",
+                "offset": {
+                  "x": 0,
+                  "y": 24
+                },
+                "blur": 60
+              },
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "s4fKdY",
+                  "name": "Top Bar",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "padding": [
+                    4,
+                    4,
+                    8,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "sRV4l",
+                      "name": "Load Button",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 22,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "KCmSY",
+                          "name": "Label",
+                          "fill": "#0B0B0C",
+                          "content": "Load prices",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Uh74j",
+                      "name": "Icon Button x",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "cXpym",
+                          "name": "x",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "N0Q2K",
+              "name": "Caption",
+              "fill": "#6F6F78",
+              "content": "Idle · manual load",
+              "fontFamily": "$font",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "H8AOPv",
+          "name": "State Loading",
+          "layout": "vertical",
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "ecNgQ",
+              "name": "Card",
+              "width": 360,
+              "fill": "#141416",
+              "cornerRadius": 32,
+              "stroke": "#33333A",
+              "strokeWidth": 1,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000099",
+                "offset": {
+                  "x": 0,
+                  "y": 24
+                },
+                "blur": 60
+              },
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "r7AK0v",
+                  "name": "Top Bar",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "padding": [
+                    4,
+                    4,
+                    8,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Z2fh6",
+                      "name": "Track",
+                      "width": "fill_container",
+                      "height": 6,
+                      "fill": "#33333A",
+                      "cornerRadius": 3,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 3,
+                          "id": "F0SFxw",
+                          "name": "Fill",
+                          "fill": "#FFFFFF",
+                          "width": 103.5,
+                          "height": 6
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CIUDQ",
+                      "name": "Icon Button rotate-cw",
+                      "opacity": 0.4,
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "LV0lW",
+                          "name": "rotate-cw",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "rotate-cw",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kCwgj",
+                      "name": "Icon Button x",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "JtGcb",
+                          "name": "x",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "YFiyQ",
+                  "name": "List",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": 341,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "T8hUHo",
+                      "name": "Row Poland",
+                      "width": "fill_container",
+                      "fill": "#232326",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "q7ito",
+                          "name": "Code Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "$accent",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "c8cYB",
+                              "name": "Code",
+                              "fill": "#FFFFFF",
+                              "content": "PL",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "b4kVKN",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "PR4Co",
+                              "name": "Country",
+                              "fill": "#F4F4F6",
+                              "content": "Poland",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "V8R8b",
+                              "name": "Local Price",
+                              "fill": "#6F6F78",
+                              "content": "31,21 zł",
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "NgBDI",
+                          "name": "Price Block",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "xPSIf",
+                              "name": "Price",
+                              "fill": "#FF5A4F",
+                              "content": "$7.43",
+                              "fontFamily": "$font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "FEh04",
+                              "name": "Open Arrow",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "arrow-up-right",
+                              "library": "lucide",
+                              "fill": "#FF5A4F"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "TwSvt",
+                      "name": "Row Türkiye",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "FtVzN",
+                          "name": "Code Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#232326",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "p5J8L",
+                              "name": "Code",
+                              "fill": "#A4A4AC",
+                              "content": "TR",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Sy0bk",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "N4VJA",
+                              "name": "Country",
+                              "fill": "#F4F4F6",
+                              "content": "Türkiye",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "YsbCq",
+                              "name": "Local Price",
+                              "fill": "#6F6F78",
+                              "content": "328,02 ₺",
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "iTaRC",
+                          "name": "Price Block",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "X6ksjg",
+                              "name": "Price",
+                              "fill": "#FFFFFF",
+                              "content": "$7.81",
+                              "fontFamily": "$font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "WUKlB",
+                              "name": "Open Arrow",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "arrow-up-right",
+                              "library": "lucide",
+                              "fill": "#6F6F78"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uHHy7",
+                      "name": "Row Canada",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Ods6i",
+                          "name": "Code Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#232326",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LTMyd",
+                              "name": "Code",
+                              "fill": "#A4A4AC",
+                              "content": "CA",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "QAxkW",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "wcBNF",
+                              "name": "Country",
+                              "fill": "#F4F4F6",
+                              "content": "Canada",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "UMr8L",
+                              "name": "Local Price",
+                              "fill": "#6F6F78",
+                              "content": "C$11.07",
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Y2rDZj",
+                          "name": "Price Block",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "I4ZzU",
+                              "name": "Price",
+                              "fill": "#FFFFFF",
+                              "content": "$8.02",
+                              "fontFamily": "$font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "wRozm",
+                              "name": "Open Arrow",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "arrow-up-right",
+                              "library": "lucide",
+                              "fill": "#6F6F78"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yXMIs",
+                      "name": "Skeleton Row",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "muJJr",
+                          "name": "Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#232326",
+                          "cornerRadius": 18
+                        },
+                        {
+                          "type": "frame",
+                          "id": "F0MvI",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 5,
+                              "id": "nc1IK",
+                              "name": "Bar 1",
+                              "fill": "#232326",
+                              "width": 90,
+                              "height": 10
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 4,
+                              "id": "TEJuV",
+                              "name": "Bar 2",
+                              "fill": "#232326",
+                              "width": 60,
+                              "height": 8
+                            }
+                          ]
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 6,
+                          "id": "HqMjW",
+                          "name": "Bar 3",
+                          "fill": "#232326",
+                          "width": 48,
+                          "height": 12
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ztloY",
+                      "name": "Skeleton Row",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "hXTzy",
+                          "name": "Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#232326",
+                          "cornerRadius": 18
+                        },
+                        {
+                          "type": "frame",
+                          "id": "byEG8",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 5,
+                              "id": "l57PH9",
+                              "name": "Bar 1",
+                              "fill": "#232326",
+                              "width": 90,
+                              "height": 10
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 4,
+                              "id": "nu7Na",
+                              "name": "Bar 2",
+                              "fill": "#232326",
+                              "width": 60,
+                              "height": 8
+                            }
+                          ]
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 6,
+                          "id": "vSxIr",
+                          "name": "Bar 3",
+                          "fill": "#232326",
+                          "width": 48,
+                          "height": 12
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vGpyP",
+                      "name": "Skeleton Row",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "u9oXej",
+                          "name": "Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#232326",
+                          "cornerRadius": 18
+                        },
+                        {
+                          "type": "frame",
+                          "id": "k33py",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 5,
+                              "id": "brVYC",
+                              "name": "Bar 1",
+                              "fill": "#232326",
+                              "width": 90,
+                              "height": 10
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 4,
+                              "id": "pQbY7",
+                              "name": "Bar 2",
+                              "fill": "#232326",
+                              "width": 60,
+                              "height": 8
+                            }
+                          ]
+                        },
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 6,
+                          "id": "h5Uh8",
+                          "name": "Bar 3",
+                          "fill": "#232326",
+                          "width": 48,
+                          "height": 12
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "VHF0b",
+                      "layoutPosition": "absolute",
+                      "x": 0,
+                      "y": 285,
+                      "name": "Bottom Fade",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#14141600",
+                            "position": 0
+                          },
+                          {
+                            "color": "#141416",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 336,
+                      "height": 56
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "dNIsf",
+              "name": "Caption",
+              "fill": "#6F6F78",
+              "content": "Loading · rows stream in",
+              "fontFamily": "$font",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "rdn06",
+          "name": "State Error",
+          "layout": "vertical",
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "QgocB",
+              "name": "Card",
+              "width": 360,
+              "fill": "#141416",
+              "cornerRadius": 32,
+              "stroke": "#33333A",
+              "strokeWidth": 1,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000099",
+                "offset": {
+                  "x": 0,
+                  "y": 24
+                },
+                "blur": 60
+              },
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "gFRIq",
+                  "name": "Top Bar",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "padding": [
+                    4,
+                    4,
+                    8,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "h3H1U",
+                      "name": "Error Message",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "L5o2x",
+                          "name": "Error Icon",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#3A1513",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "M3D9C",
+                              "name": "Alert",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "circle-alert",
+                              "library": "lucide",
+                              "fill": "$accent"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "OX4fy",
+                          "name": "Message",
+                          "fill": "#F4F4F6",
+                          "content": "Couldn't load prices",
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yus9V",
+                      "name": "Retry Button",
+                      "height": 36,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 18,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Ia4Iu",
+                          "name": "Label",
+                          "fill": "#0B0B0C",
+                          "content": "Retry",
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "o2TtC",
+                      "name": "Icon Button x",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "oIe3P",
+                          "name": "x",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "YnRco",
+              "name": "Caption",
+              "fill": "#6F6F78",
+              "content": "Error · whole load failed",
+              "fontFamily": "$font",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Q7dDv",
+          "name": "State Partial Error",
+          "layout": "vertical",
+          "gap": 20,
+          "children": [
+            {
+              "type": "frame",
+              "id": "foZew",
+              "name": "Card",
+              "width": 360,
+              "fill": "#141416",
+              "cornerRadius": 32,
+              "stroke": "#33333A",
+              "strokeWidth": 1,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#00000099",
+                "offset": {
+                  "x": 0,
+                  "y": 24
+                },
+                "blur": 60
+              },
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 12,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "wWO1z",
+                  "name": "Top Bar",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "padding": [
+                    4,
+                    4,
+                    8,
+                    8
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "a9CvuO",
+                      "name": "Track",
+                      "width": "fill_container",
+                      "height": 6,
+                      "fill": "#33333A",
+                      "cornerRadius": 3,
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "cornerRadius": 3,
+                          "id": "gHW2q",
+                          "name": "Fill",
+                          "fill": "#FFFFFF",
+                          "width": 230,
+                          "height": 6
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "UqpcD",
+                      "name": "Icon Button rotate-cw",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "m9wHZ",
+                          "name": "rotate-cw",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "rotate-cw",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "alcSs",
+                      "name": "Icon Button x",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "RHxEG",
+                          "name": "x",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "x",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "R2QXh",
+                  "name": "List",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": 341,
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MphAV",
+                      "name": "Row Poland",
+                      "width": "fill_container",
+                      "fill": "#232326",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "RDjT0",
+                          "name": "Code Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "$accent",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "NkOdR",
+                              "name": "Code",
+                              "fill": "#FFFFFF",
+                              "content": "PL",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "V1pF2Z",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "GxKkp",
+                              "name": "Country",
+                              "fill": "#F4F4F6",
+                              "content": "Poland",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "B7q0Tm",
+                              "name": "Local Price",
+                              "fill": "#6F6F78",
+                              "content": "31,21 zł",
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vTxoJ",
+                          "name": "Price Block",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "pSDsN",
+                              "name": "Price",
+                              "fill": "#FF5A4F",
+                              "content": "$7.43",
+                              "fontFamily": "$font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "g8Mftp",
+                              "name": "Open Arrow",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "arrow-up-right",
+                              "library": "lucide",
+                              "fill": "#FF5A4F"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Qs0GK",
+                      "name": "Row Türkiye",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "mDHyq",
+                          "name": "Code Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#232326",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "CWWS6",
+                              "name": "Code",
+                              "fill": "#A4A4AC",
+                              "content": "TR",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lWnap",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "TPOf9",
+                              "name": "Country",
+                              "fill": "#F4F4F6",
+                              "content": "Türkiye",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "w3Mmmz",
+                              "name": "Local Price",
+                              "fill": "#6F6F78",
+                              "content": "328,02 ₺",
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qnUga",
+                          "name": "Price Block",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "PJugR",
+                              "name": "Price",
+                              "fill": "#FFFFFF",
+                              "content": "$7.81",
+                              "fontFamily": "$font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "ZyQEI",
+                              "name": "Open Arrow",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "arrow-up-right",
+                              "library": "lucide",
+                              "fill": "#6F6F78"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ebqsO",
+                      "name": "Row Canada",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "adYOb",
+                          "name": "Code Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#232326",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "yjXdP",
+                              "name": "Code",
+                              "fill": "#A4A4AC",
+                              "content": "CA",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "JxECM",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ysSyI",
+                              "name": "Country",
+                              "fill": "#F4F4F6",
+                              "content": "Canada",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "y6Yye",
+                              "name": "Local Price",
+                              "fill": "#FF5A4F",
+                              "content": "Couldn't load",
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "PZMKi",
+                          "name": "Price Block",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jmUY9",
+                              "name": "Price",
+                              "fill": "#FF5A4F",
+                              "content": "Retry",
+                              "fontFamily": "$font",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "U8K6nt",
+                              "name": "Retry Icon",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "rotate-cw",
+                              "library": "lucide",
+                              "fill": "#FF5A4F"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oAJVM",
+                      "name": "Row United States",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "p5Wn7Y",
+                          "name": "Code Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#232326",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "CpZ8l",
+                              "name": "Code",
+                              "fill": "#A4A4AC",
+                              "content": "US",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Q5HjWc",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "znXV7",
+                              "name": "Country",
+                              "fill": "#F4F4F6",
+                              "content": "United States",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "UV29q",
+                          "name": "Price Block",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Hdesq",
+                              "name": "Price",
+                              "fill": "#FFFFFF",
+                              "content": "$8.21",
+                              "fontFamily": "$font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "f7oEg",
+                              "name": "Open Arrow",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "arrow-up-right",
+                              "library": "lucide",
+                              "fill": "#6F6F78"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "u7l9Us",
+                      "name": "Row India",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "bypOq",
+                          "name": "Code Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#232326",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "c8qPN",
+                              "name": "Code",
+                              "fill": "#A4A4AC",
+                              "content": "IN",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cVu2l",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "QY3ql",
+                              "name": "Country",
+                              "fill": "#F4F4F6",
+                              "content": "India",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ceGpC",
+                              "name": "Local Price",
+                              "fill": "#6F6F78",
+                              "content": "₹697",
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lQVD5",
+                          "name": "Price Block",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tYRLo",
+                              "name": "Price",
+                              "fill": "#FFFFFF",
+                              "content": "$8.40",
+                              "fontFamily": "$font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "poSWR",
+                              "name": "Open Arrow",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "arrow-up-right",
+                              "library": "lucide",
+                              "fill": "#6F6F78"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GC7jB",
+                      "name": "Row South Africa",
+                      "width": "fill_container",
+                      "fill": "#00000000",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "BDvNn",
+                          "name": "Code Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "#232326",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "IwT6S",
+                              "name": "Code",
+                              "fill": "#A4A4AC",
+                              "content": "ZA",
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pnlD1",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ezp8b",
+                              "name": "Country",
+                              "fill": "#F4F4F6",
+                              "content": "South Africa",
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ljPFE",
+                              "name": "Local Price",
+                              "fill": "#6F6F78",
+                              "content": "R151.38",
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "wPL2N",
+                          "name": "Price Block",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ywmXE",
+                              "name": "Price",
+                              "fill": "#FFFFFF",
+                              "content": "$8.41",
+                              "fontFamily": "$font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "g9oE9",
+                              "name": "Open Arrow",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "arrow-up-right",
+                              "library": "lucide",
+                              "fill": "#6F6F78"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "Z2cxvT",
+                      "layoutPosition": "absolute",
+                      "x": 0,
+                      "y": 285,
+                      "name": "Bottom Fade",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 180,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#14141600",
+                            "position": 0
+                          },
+                          {
+                            "color": "#141416",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 336,
+                      "height": 56
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "iwp3P",
+              "name": "Caption",
+              "fill": "#6F6F78",
+              "content": "Done · one store failed",
+              "fontFamily": "$font",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg": {
+      "type": "color",
+      "value": "#F2F2F4"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "surface-sunken": {
+      "type": "color",
+      "value": "#F4F4F6"
+    },
+    "ink": {
+      "type": "color",
+      "value": "#0B0B0C"
+    },
+    "ink-muted": {
+      "type": "color",
+      "value": "#6F6F78"
+    },
+    "ink-faint": {
+      "type": "color",
+      "value": "#A4A4AC"
+    },
+    "line": {
+      "type": "color",
+      "value": "#E8E8EB"
+    },
+    "accent": {
+      "type": "color",
+      "value": "#E8231A"
+    },
+    "accent-soft": {
+      "type": "color",
+      "value": "#FDE7E5"
+    },
+    "font": {
+      "type": "string",
+      "value": "Inter"
+    },
+    "night": {
+      "type": "color",
+      "value": "#141416"
+    },
+    "night-raised": {
+      "type": "color",
+      "value": "#232326"
+    },
+    "night-line": {
+      "type": "color",
+      "value": "#33333A"
+    },
+    "night-text": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "night-muted": {
+      "type": "color",
+      "value": "#A4A4AC"
+    }
+  },
+  "fileToken": "3a3ca613-3f91-427c-9557-61c186877ac6"
+}

@@ -20,6 +20,17 @@ const freshCache = async (storage: unknown) => {
   return import("./cache");
 };
 
+// A store's search that listed these editions, all priced.
+const search = (...slugs: string[]) => ({
+  listed: slugs,
+  offers: slugs.map((slug) => ({
+    slug,
+    format: "ebook" as const,
+    label: `label of ${slug}`,
+    price: "1,00 zł",
+  })),
+});
+
 describe("cache", () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -40,7 +51,7 @@ describe("cache", () => {
     const cache = await freshCache(memoryStorage());
     expect(cache.getEditionPrice("pl", "ebook", "good-omens")).toBeUndefined();
     expect(cache.getSearch(BOOK, "pl")).toBeUndefined();
-    expect(cache.getKnownEditions(BOOK)).toEqual([]);
+    expect(cache.getKnownOffers(BOOK).map((offer) => offer.slug)).toEqual([]);
     expect(cache.getRates()).toBeUndefined();
   });
 
@@ -84,30 +95,67 @@ describe("cache", () => {
   describe("searches", () => {
     it("remembers what a store's search listed, even nothing", async () => {
       const cache = await freshCache(memoryStorage());
-      cache.cacheSearch(BOOK, "pl", ["good-omens-1", "good-omens"]);
-      cache.cacheSearch(BOOK, "au", []);
+      cache.cacheSearch(BOOK, "pl", search("good-omens-1", "good-omens"));
+      cache.cacheSearch(BOOK, "au", search());
 
-      expect(cache.getSearch(BOOK, "pl")).toEqual([
-        "good-omens-1",
-        "good-omens",
-      ]);
-      expect(cache.getSearch(BOOK, "au")).toEqual([]);
+      expect(cache.getSearch(BOOK, "pl")).toEqual(
+        search("good-omens-1", "good-omens"),
+      );
+      expect(cache.getSearch(BOOK, "au")).toEqual({ listed: [], offers: [] });
       expect(cache.getSearch(BOOK, "de")).toBeUndefined();
     });
 
     it("knows the editions any store's search has listed", async () => {
       const cache = await freshCache(memoryStorage());
-      cache.cacheSearch(BOOK, "pl", ["good-omens-1", "good-omens"]);
-      cache.cacheSearch(BOOK, "au", ["good-omens-1"]);
-      cache.cacheSearch(BOOK, "de", ["good-omens-2"]);
-      cache.cacheSearch("ebook:dune|frank herbert", "pl", ["dune"]);
+      cache.cacheSearch(BOOK, "pl", search("good-omens-1", "good-omens"));
+      cache.cacheSearch(BOOK, "au", search("good-omens-1"));
+      cache.cacheSearch(BOOK, "de", search("good-omens-2"));
+      cache.cacheSearch("ebook:dune|frank herbert", "pl", search("dune"));
 
-      expect(cache.getKnownEditions(BOOK)).toEqual([
+      expect(cache.getKnownOffers(BOOK).map((offer) => offer.slug)).toEqual([
         "good-omens-1",
         "good-omens",
         "good-omens-2",
       ]);
-      expect(cache.getKnownEditions("ebook:other|someone")).toEqual([]);
+      expect(
+        cache.getKnownOffers("ebook:other|someone").map((offer) => offer.slug),
+      ).toEqual([]);
+    });
+    it("keeps the listed editions apart from the ones that are sold", async () => {
+      const cache = await freshCache(memoryStorage());
+      cache.cacheSearch(BOOK, "de", {
+        listed: ["good-omens-1", "good-omens"],
+        offers: search("good-omens").offers,
+      });
+
+      expect(cache.getSearch(BOOK, "de")?.listed).toEqual([
+        "good-omens-1",
+        "good-omens",
+      ]);
+      expect(cache.getSearch(BOOK, "de")?.offers.map((o) => o.slug)).toEqual([
+        "good-omens",
+      ]);
+    });
+
+    it("knows each edition's offer once, with the label and medium it was listed with", async () => {
+      const cache = await freshCache(memoryStorage());
+      cache.cacheSearch(BOOK, "pl", search("good-omens-1"));
+      cache.cacheSearch(BOOK, "au", search("good-omens-1", "good-omens-2"));
+
+      expect(cache.getKnownOffers(BOOK)).toEqual([
+        {
+          slug: "good-omens-1",
+          format: "ebook",
+          label: "label of good-omens-1",
+          price: "1,00 zł",
+        },
+        {
+          slug: "good-omens-2",
+          format: "ebook",
+          label: "label of good-omens-2",
+          price: "1,00 zł",
+        },
+      ]);
     });
   });
 
@@ -116,7 +164,7 @@ describe("cache", () => {
     const first = await freshCache(storage);
     first.cacheEditionPrice("pl", "ebook", "good-omens", "37,89 zł");
     first.cacheEditionPrice("au", "ebook", "good-omens", null);
-    first.cacheSearch(BOOK, "pl", ["good-omens-1"]);
+    first.cacheSearch(BOOK, "pl", search("good-omens-1"));
     first.cacheRates(rates);
 
     const second = await freshCache(storage);
@@ -124,14 +172,16 @@ describe("cache", () => {
       "37,89 zł",
     );
     expect(second.getEditionPrice("au", "ebook", "good-omens")).toBeNull();
-    expect(second.getSearch(BOOK, "pl")).toEqual(["good-omens-1"]);
-    expect(second.getKnownEditions(BOOK)).toEqual(["good-omens-1"]);
+    expect(second.getSearch(BOOK, "pl")).toEqual(search("good-omens-1"));
+    expect(second.getKnownOffers(BOOK).map((offer) => offer.slug)).toEqual([
+      "good-omens-1",
+    ]);
     expect(second.getRates()).toEqual(rates);
   });
 
   it("drops entries from other days", async () => {
     const stale = {
-      version: 3,
+      version: 4,
       prices: {
         "pl:ebook:good-omens": { cachedAt: "2026-11-27", price: "37,89 zł" },
       },
@@ -144,13 +194,13 @@ describe("cache", () => {
 
     expect(cache.getEditionPrice("pl", "ebook", "good-omens")).toBeUndefined();
     expect(cache.getSearch(BOOK, "pl")).toBeUndefined();
-    expect(cache.getKnownEditions(BOOK)).toEqual([]);
+    expect(cache.getKnownOffers(BOOK).map((offer) => offer.slug)).toEqual([]);
     expect(cache.getRates()).toBeUndefined();
   });
 
   it("keeps today's entries and drops only the old ones", async () => {
     const mixed = {
-      version: 3,
+      version: 4,
       prices: {
         "pl:ebook:a": { cachedAt: "2026-11-28", price: "1,00 zł" },
         "pl:ebook:b": { cachedAt: "2026-11-27", price: "2,00 zł" },
@@ -167,9 +217,12 @@ describe("cache", () => {
   });
 
   it("ignores data stored in an older shape", async () => {
+    // version 2: whole books; version 3: searches listed only slugs
     const old = {
-      version: 2,
-      books: { "pl:ebook:good-omens": { cachedAt: "2026-11-28" } },
+      version: 3,
+      prices: { "pl:ebook:good-omens": { cachedAt: "2026-11-28", price: "1" } },
+      searches: { "x@pl": { cachedAt: "2026-11-28", slugs: ["good-omens"] } },
+      rates: null,
     };
     const cache = await freshCache(
       memoryStorage({ [KEY]: JSON.stringify(old) }),
@@ -200,8 +253,10 @@ describe("cache", () => {
     const cache = await freshCache(broken);
 
     cache.cacheEditionPrice("pl", "ebook", "x", "1,00 zł");
-    cache.cacheSearch(BOOK, "pl", ["x"]);
+    cache.cacheSearch(BOOK, "pl", search("x"));
     expect(cache.getEditionPrice("pl", "ebook", "x")).toBe("1,00 zł");
-    expect(cache.getKnownEditions(BOOK)).toEqual(["x"]);
+    expect(cache.getKnownOffers(BOOK).map((offer) => offer.slug)).toEqual([
+      "x",
+    ]);
   });
 });

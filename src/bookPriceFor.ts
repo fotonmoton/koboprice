@@ -4,7 +4,7 @@ import { cacheEditionPrice, getEditionPrice } from "./cache";
 import type { ConvertedPrice } from "./convertPrice";
 import { convertPrice } from "./convertPrice";
 import type { Country } from "./countries";
-import { findEditions, knownEditions } from "./editions";
+import { knownEditions, searchStore } from "./editions";
 import { extractPrice } from "./extractPrice";
 import type { Failure } from "./lookupError";
 import { getRate } from "./rates";
@@ -63,7 +63,11 @@ export const bookPriceFor = async (
   const found =
     (await firstPriced([book.slug, ...knownEditions(book)])) ??
     (tried.size < MAX_EDITIONS
-      ? await firstPriced(await findEditions(store, book))
+      ? await firstPriced(
+          (await searchStore(store, book)).offers
+            .filter((offer) => offer.format === book.format)
+            .map((offer) => offer.slug),
+        )
       : undefined);
 
   if (!found) {

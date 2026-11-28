@@ -1,5 +1,6 @@
 import type { StorePrice } from "./bookPriceFor";
 import type { Country } from "./countries";
+import { LookupError, toFailure } from "./lookupError";
 
 // Few requests at a time, on purpose: hammering Kobo with every store at once
 // looks like a DoS and triggers captchas.
@@ -23,12 +24,13 @@ export const loadPrices = async (
 
       try {
         price = await fetchPrice(country);
-      } catch (e) {
-        l("failed to load price for", country.countryCode, e);
-        price = {
-          status: "failed",
-          message: e instanceof Error ? e.message : String(e),
-        };
+      } catch (error) {
+        l(
+          "failed to load price for",
+          country.countryCode,
+          error instanceof LookupError ? error.detail : error,
+        );
+        price = { status: "failed", ...toFailure(error) };
       }
 
       onPrice(country, price);

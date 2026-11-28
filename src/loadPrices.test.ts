@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { StorePrice } from "./bookPriceFor";
 import type { Country } from "./countries";
 import { loadPrices } from "./loadPrices";
+import { LookupError } from "./lookupError";
 
 const countries = (count: number): Country[] =>
   Array.from({ length: count }, (_, i) => ({
@@ -84,8 +85,38 @@ describe("loadPrices", () => {
     );
 
     expect(results.size).toBe(4);
-    expect(results.get("c1")).toEqual({ status: "failed", message: "captcha" });
+    expect(results.get("c1")).toEqual({
+      status: "failed",
+      kind: "unknown",
+      message: "Something went wrong",
+    });
     expect(results.get("c3")?.status).toBe("not-found");
+  });
+
+  it("tells why a lookup failed, in words for people", async () => {
+    const results = new Map<string, StorePrice>();
+
+    await loadPrices(
+      countries(3),
+      async (c) => {
+        if (c.countryCode === "c0") throw new LookupError("timeout", "slow");
+        if (c.countryCode === "c1")
+          throw new LookupError("blocked", "HTTP 429");
+        return notFound(c);
+      },
+      (c, price) => results.set(c.countryCode, price),
+    );
+
+    expect(results.get("c0")).toEqual({
+      status: "failed",
+      kind: "timeout",
+      message: "Kobo took too long to answer",
+    });
+    expect(results.get("c1")).toEqual({
+      status: "failed",
+      kind: "blocked",
+      message: "Kobo is limiting lookups, try again in a few minutes",
+    });
   });
 
   it("does nothing for an empty list", async () => {

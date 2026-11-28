@@ -6,6 +6,7 @@ import { convertPrice } from "./convertPrice";
 import type { Country } from "./countries";
 import { findEditions, knownEditions } from "./editions";
 import { extractPrice } from "./extractPrice";
+import type { Failure } from "./lookupError";
 import { getRate } from "./rates";
 
 // What we know about one store once we have looked at it.
@@ -15,8 +16,8 @@ export type StorePrice =
   | { status: "loaded"; url: string; localPrice: string; usd: ConvertedPrice }
   // no edition we know of has a price there; `url` is the page's own edition
   | { status: "not-found"; url: string }
-  // looking the store up blew up; not remembered, so it can be retried
-  | { status: "failed"; message: string };
+  // looking the store up failed, see Failure; not remembered, so it can be retried
+  | ({ status: "failed" } & Failure);
 
 // A book has a handful of editions at most; this bounds the pages read per store.
 const MAX_EDITIONS = 4;

@@ -40,7 +40,7 @@ describe("extractPrice", () => {
 
   it("rejects on a server error, so it isn't mistaken for 'no price'", async () => {
     vi.stubGlobal("fetch", respond(503));
-    await expect(extractPrice(URL)).rejects.toThrow("HTTP 503");
+    await expect(extractPrice(URL)).rejects.toMatchObject({ kind: "server" });
   });
 
   it("rejects when the network fails", async () => {
@@ -50,7 +50,7 @@ describe("extractPrice", () => {
         throw new TypeError("Failed to fetch");
       }),
     );
-    await expect(extractPrice(URL)).rejects.toThrow("Failed to fetch");
+    await expect(extractPrice(URL)).rejects.toMatchObject({ kind: "network" });
   });
 
   it("gives up on a page that never answers", async () => {
@@ -67,7 +67,7 @@ describe("extractPrice", () => {
     );
 
     const result = extractPrice(URL);
-    const assertion = expect(result).rejects.toThrow("aborted");
+    const assertion = expect(result).rejects.toMatchObject({ kind: "timeout" });
     await vi.advanceTimersByTimeAsync(10_000);
     await assertion;
   });

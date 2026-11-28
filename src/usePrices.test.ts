@@ -36,7 +36,7 @@ describe("sortRows", () => {
       row("a"),
       row("b", { status: "not-found", url: "" }),
       row("c", loaded(500)),
-      row("d", { status: "failed", message: "boom" }),
+      row("d", { status: "failed", kind: "timeout", message: "boom" }),
       row("e", loaded(400)),
     ];
     expect(codes(sortRows(rows))).toEqual(["e", "c", "a", "b", "d"]);
@@ -80,8 +80,9 @@ describe("storeRow", () => {
 
   it("keeps the own-edition link when nothing was found or the lookup failed", () => {
     expect(storeRow(pl, book, { status: "not-found", url: own }).url).toBe(own);
-    expect(storeRow(pl, book, { status: "failed", message: "x" }).url).toBe(
-      own,
-    );
+    expect(
+      storeRow(pl, book, { status: "failed", kind: "unknown", message: "x" })
+        .url,
+    ).toBe(own);
   });
 });

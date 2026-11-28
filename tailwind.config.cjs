@@ -25,6 +25,7 @@ module.exports = {
           raised: "#232326", // best row, chips, icon buttons
           line: "#33333a", // borders, progress track
           soft: "#f4f4f6", // country names
+          body: "#c4c4cc", // paragraphs of the help sheet
           muted: "#a4a4ac", // chip codes
           faint: "#6f6f78", // local price, row arrows
           red: "#e8231a", // chip fill, loading ring, error

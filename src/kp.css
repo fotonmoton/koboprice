@@ -52,8 +52,14 @@
   }
 
   /* what is shown pops in (an element's animation restarts when it is shown again) */
+  /* The header and list share one grid cell with the help sheet, so the panel
+     is as tall as the taller of the two while the sheet is open. */
   .kp-panel {
-    @apply hidden h-full w-[358px] origin-bottom-right animate-kp-pop flex-col p-3 group-data-[open]/shell:flex max-[600px]:w-auto motion-reduce:animate-none;
+    @apply relative hidden h-full w-[358px] origin-bottom-right animate-kp-pop p-3 group-data-[open]/shell:grid max-[600px]:w-auto motion-reduce:animate-none;
+  }
+  .kp-panel-body {
+    @apply flex h-full min-h-0 flex-col;
+    grid-area: 1 / 1;
   }
 
   /* on small screens the panel is a sheet over a dimmed page */
@@ -111,11 +117,8 @@
   .kp-progress-bar {
     @apply h-full w-full origin-left rounded-[3px] bg-white transition-transform duration-200 ease-linear motion-reduce:transition-none;
   }
-  .kp-alert-dot {
-    @apply grid size-9 flex-none animate-kp-swap place-items-center rounded-full bg-kp-red-tint text-kp-red motion-reduce:animate-none;
-  }
   .kp-alert-text {
-    @apply min-w-0 flex-1 animate-kp-swap text-[14px] font-medium text-kp-soft motion-reduce:animate-none;
+    @apply min-w-0 flex-1 animate-kp-swap whitespace-nowrap pl-1.5 text-[14px] font-medium text-kp-soft motion-reduce:animate-none;
   }
 
   /* ---- the list ---- */
@@ -276,5 +279,39 @@
   }
   .kp-skeleton-bar {
     @apply block rounded-[6px] bg-kp-raised;
+  }
+
+  /* ---- the help sheet: over the panel, dimming what is behind it ---- */
+
+  /* Closed it floats over the panel; open it takes part in the layout (and
+     reaches over the panel's padding), which makes the panel tall enough. */
+  .kp-help {
+    @apply invisible absolute inset-0 z-[3] flex flex-col justify-end rounded-kp-panel bg-black/[.65] p-2 opacity-0 transition-[opacity,visibility] duration-[180ms] ease-out motion-reduce:transition-none;
+    grid-area: 1 / 1;
+    transition-delay: 0s, 180ms;
+  }
+  .kp-help[data-open] {
+    @apply visible relative -m-3 opacity-100;
+    transition-delay: 0s;
+  }
+  .kp-help-card {
+    @apply grid translate-y-[10px] gap-4 rounded-[26px] border border-kp-line bg-kp-raised p-[18px] transition-transform duration-[240ms] ease-kp group-data-[open]/help:translate-y-0 motion-reduce:transition-none;
+  }
+  .kp-help-title {
+    @apply text-[20px] font-semibold leading-[1.2] tracking-[-0.01em] text-white;
+    text-wrap: balance;
+  }
+  .kp-help-intro {
+    @apply text-[15px] leading-[1.45] text-kp-soft;
+  }
+  .kp-help-text {
+    @apply text-[14px] leading-[1.5] text-kp-body;
+    text-wrap: pretty;
+  }
+  .kp-help-tip {
+    @apply rounded-[16px] bg-kp-lifted px-3.5 py-3 text-[14px] leading-[1.5] text-kp-soft;
+  }
+  .kp-help-ok {
+    @apply kp-btn-white h-11 text-[15px];
   }
 }

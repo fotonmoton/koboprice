@@ -11,9 +11,16 @@ export const App = ({ book }: { book: Book }) => {
   const { rows, progress, state, load, retry } = usePrices(book);
   const [open, setOpen] = useState(false);
 
-  const close = useCallback(() => setOpen(false), []);
+  const [helping, setHelping] = useState(false);
+
+  const close = useCallback(() => {
+    setOpen(false);
+    setHelping(false);
+  }, []);
+  const closeHelp = useCallback(() => setHelping(false), []);
   const shell = useRef<HTMLDivElement>(null);
-  useDismiss(open, close, shell);
+  // Esc closes the help sheet first, then the panel
+  useDismiss(open, close, shell, helping ? closeHelp : close);
 
   const owned = useInLibrary();
 
@@ -56,6 +63,9 @@ export const App = ({ book }: { book: Book }) => {
           onLoad={load}
           onRetry={retry}
           onClose={close}
+          helping={helping}
+          onHelp={() => setHelping(true)}
+          onHelpClose={closeHelp}
         />
       </div>
     </>

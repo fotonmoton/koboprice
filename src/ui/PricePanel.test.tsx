@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { render } from "preact";
 import { act } from "preact/test-utils";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { StoreRow } from "../usePrices";
 import type { Offer } from "./PriceGroup";
 import { cheapestOffer } from "./PriceGroup";
@@ -52,7 +52,15 @@ const waiting = (countryCode: string): StoreRow => ({
 const host = document.createElement("div");
 document.body.appendChild(host);
 
-const show = (state: "loading" | "done", rows: StoreRow[]) =>
+const show = (
+  state: "idle" | "loading" | "done" | "error",
+  rows: StoreRow[],
+  help: {
+    helping?: boolean;
+    onHelp?: () => void;
+    onHelpClose?: () => void;
+  } = {},
+) =>
   act(() => {
     render(
       <PricePanel
@@ -62,6 +70,9 @@ const show = (state: "loading" | "done", rows: StoreRow[]) =>
         onLoad={() => {}}
         onRetry={() => {}}
         onClose={() => {}}
+        helping={help.helping ?? false}
+        onHelp={help.onHelp ?? (() => {})}
+        onHelpClose={help.onHelpClose ?? (() => {})}
       />,
       host,
     );
@@ -154,5 +165,54 @@ describe("PricePanel skeletons", () => {
     await show("done", rows);
 
     expect(host.querySelectorAll(".kp-skeleton")).toHaveLength(0);
+  });
+});
+
+describe("PricePanel help", () => {
+  const helpButton = () =>
+    host.querySelector<HTMLButtonElement>('[aria-label="How this works"]');
+  const sheet = () => host.querySelector(".kp-help");
+
+  it("has a help button in every state", async () => {
+    for (const state of ["idle", "loading", "done", "error"] as const) {
+      await show(state, []);
+      expect(helpButton(), state).not.toBeNull();
+    }
+  });
+
+  it("opens the help from the button, and closes it with Got it", async () => {
+    const onHelp = vi.fn();
+    const onHelpClose = vi.fn();
+    await show("idle", [], { onHelp, onHelpClose });
+
+    await act(() => helpButton()?.click());
+    expect(onHelp).toHaveBeenCalledOnce();
+
+    await act(() =>
+      host.querySelector<HTMLButtonElement>(".kp-help-ok")?.click(),
+    );
+    expect(onHelpClose).toHaveBeenCalledOnce();
+  });
+
+  it("shows the sheet while helping, and blocks what is behind it", async () => {
+    await show("idle", [], { helping: false });
+    expect(sheet()?.hasAttribute("data-open")).toBe(false);
+    expect(host.querySelector(".kp-panel-body")?.hasAttribute("inert")).toBe(
+      false,
+    );
+
+    await show("idle", [], { helping: true });
+    expect(sheet()?.hasAttribute("data-open")).toBe(true);
+    expect(host.querySelector(".kp-panel-body")?.hasAttribute("inert")).toBe(
+      true,
+    );
+  });
+
+  it("moves focus into the sheet when it opens, and back to the button when it closes", async () => {
+    await show("idle", [], { helping: true });
+    expect(document.activeElement?.className).toContain("kp-help-ok");
+
+    await show("idle", [], { helping: false });
+    expect(document.activeElement).toBe(helpButton());
   });
 });

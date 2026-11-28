@@ -1,4 +1,6 @@
 import { useCallback, useMemo, useState } from "preact/hooks";
+import type { Book } from "./book";
+import { bookPageUrl } from "./book";
 import type { StorePrice } from "./bookPriceFor";
 import { bookPriceFor } from "./bookPriceFor";
 import type { Country } from "./countries";
@@ -7,8 +9,9 @@ import { loadPrices } from "./loadPrices";
 
 export type LoadState = "idle" | "loading" | "done";
 
-// A store and what we know about it so far (nothing until it has loaded).
-export type StoreRow = Country & { price?: StorePrice };
+// A store, what we know about it so far (nothing until it has loaded) and the
+// page to open for it: the cheapest edition once known, else the page's own.
+export type StoreRow = Country & { price?: StorePrice; url: string };
 
 const usdCents = ({ price }: StoreRow) =>
   price?.status === "loaded" ? price.usd.intValue : Infinity;
@@ -24,7 +27,20 @@ export const sortRows = (rows: StoreRow[]): StoreRow[] =>
     })
     .map(({ row }) => row);
 
-export const usePrices = () => {
+export const storeRow = (
+  country: Country,
+  book: Book,
+  price: StorePrice | undefined,
+): StoreRow => ({
+  ...country,
+  price,
+  url:
+    price && price.status !== "failed"
+      ? price.url
+      : bookPageUrl(country.countryCode, book),
+});
+
+export const usePrices = (book: Book) => {
   const [prices, setPrices] = useState<Record<string, StorePrice>>({});
   const [state, setState] = useState<LoadState>("idle");
 
@@ -32,23 +48,25 @@ export const usePrices = () => {
     setPrices({});
     setState("loading");
 
-    await loadPrices(COUNTRIES, bookPriceFor, (country, price) =>
-      setPrices((current) => ({ ...current, [country.countryCode]: price })),
+    await loadPrices(
+      COUNTRIES,
+      (country) => bookPriceFor(country, book),
+      (country, price) =>
+        setPrices((current) => ({ ...current, [country.countryCode]: price })),
     );
 
     setState("done");
     l("DONE");
-  }, []);
+  }, [book]);
 
   const rows = useMemo(
     () =>
       sortRows(
-        COUNTRIES.map((country) => ({
-          ...country,
-          price: prices[country.countryCode],
-        })),
+        COUNTRIES.map((country) =>
+          storeRow(country, book, prices[country.countryCode]),
+        ),
       ),
-    [prices],
+    [prices, book],
   );
 
   // 0..1, how many stores have reported back

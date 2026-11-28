@@ -60,11 +60,12 @@ const persist = () => {
   }
 };
 
-export const getBookPrice = (url: string): CacheablePrice | undefined =>
-  current().books[url]?.price;
+// `key` identifies a book in a store, e.g. "pl:ebook:some-book"
+export const getBookPrice = (key: string): CacheablePrice | undefined =>
+  current().books[key]?.price;
 
-export const cacheBookPrice = (url: string, price: CacheablePrice) => {
-  current().books[url] = { cachedAt: today(), price };
+export const cacheBookPrice = (key: string, price: CacheablePrice) => {
+  current().books[key] = { cachedAt: today(), price };
   persist();
 };
 

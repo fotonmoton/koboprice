@@ -1,16 +1,18 @@
 import { describe, expect, it } from "vitest";
+import type { Book } from "./book";
 import type { StorePrice } from "./bookPriceFor";
 import type { StoreRow } from "./usePrices";
-import { sortRows } from "./usePrices";
+import { sortRows, storeRow } from "./usePrices";
 
 const row = (code: string, price?: StorePrice): StoreRow => ({
   countryCode: code,
   countryName: code,
   currencyCode: "usd",
   price,
+  url: "",
 });
 
-const loaded = (cents: number): StorePrice => ({
+const loaded = (cents: number): Extract<StorePrice, { status: "loaded" }> => ({
   status: "loaded",
   url: "",
   localPrice: "",
@@ -53,5 +55,33 @@ describe("sortRows", () => {
     const rows = [row("a", loaded(900)), row("b", loaded(300))];
     sortRows(rows);
     expect(codes(rows)).toEqual(["a", "b"]);
+  });
+});
+
+describe("storeRow", () => {
+  const book: Book = {
+    format: "ebook",
+    slug: "good-omens",
+    language: "en",
+    title: "Good Omens",
+    authors: ["Neil Gaiman", "Terry Pratchett"],
+  };
+  const pl = { countryCode: "pl", countryName: "Poland", currencyCode: "pln" };
+  const own = "https://www.kobo.com/pl/en/ebook/good-omens";
+
+  it("links to the page's own edition until the store is looked up", () => {
+    expect(storeRow(pl, book, undefined).url).toBe(own);
+  });
+
+  it("links to the cheapest edition once found", () => {
+    const url = "https://www.kobo.com/pl/en/ebook/good-omens-1";
+    expect(storeRow(pl, book, { ...loaded(800), url }).url).toBe(url);
+  });
+
+  it("keeps the own-edition link when nothing was found or the lookup failed", () => {
+    expect(storeRow(pl, book, { status: "not-found", url: own }).url).toBe(own);
+    expect(storeRow(pl, book, { status: "failed", message: "x" }).url).toBe(
+      own,
+    );
   });
 });

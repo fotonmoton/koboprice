@@ -2,8 +2,9 @@ import "./logger";
 import type { CSSProperties } from "preact";
 import { render } from "preact";
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
+import type { Book } from "./book";
+import { readBook } from "./book";
 import type { StorePrice } from "./bookPriceFor";
-import { bookUrl } from "./bookUrl";
 import type { LoadState, StoreRow } from "./usePrices";
 import { usePrices } from "./usePrices";
 
@@ -33,7 +34,7 @@ const formatPrice = (price: StorePrice | undefined) => {
 };
 
 const Price = ({ row }: { row: StoreRow }) => {
-  const { countryCode, countryName, price } = row;
+  const { countryCode, countryName, price, url } = row;
   const [isHovered, setHover] = useState(false);
 
   const hover = useCallback(() => setHover(true), []);
@@ -51,7 +52,7 @@ const Price = ({ row }: { row: StoreRow }) => {
   return (
     <a
       style={{ ...style, color: "inherit", textDecoration: "none" }}
-      href={bookUrl(countryCode)}
+      href={url}
       target="_blank"
       rel="noopener"
       onMouseEnter={hover}
@@ -132,8 +133,8 @@ const Load = (state: LoadState, load: () => void) => (
   </button>
 );
 
-const App = () => {
-  const { rows, progress, state, load } = usePrices();
+const App = ({ book }: { book: Book }) => {
+  const { rows, progress, state, load } = usePrices(book);
   const [expanded, setExpanded] = useState(false);
 
   const toggle = useCallback(() => setExpanded((v) => !v), []);
@@ -210,6 +211,14 @@ const App = () => {
 
 l("starting...");
 
-const container = document.createElement("div");
-document.body.appendChild(container);
-render(<App />, container);
+const book = readBook(document, location.pathname);
+
+if (book) {
+  l("book", book);
+
+  const container = document.createElement("div");
+  document.body.appendChild(container);
+  render(<App book={book} />, container);
+} else {
+  l("not a book page, nothing to do");
+}

@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import "./logger";
 
 const storage = () => {
   const data = new Map<string, string>();

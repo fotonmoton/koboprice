@@ -2,7 +2,6 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { bookPriceFor } from "./bookPriceFor";
 import type { Country } from "./countries";
 import { extractPrice } from "./extractPrice";
-import "./logger";
 
 vi.mock("./bookUrl", () => ({
   bookUrl: (code: string) => `https://www.kobo.com/${code}/en/ebook/some-book`,

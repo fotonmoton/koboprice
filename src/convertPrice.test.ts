@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { convertPrice } from "./convertPrice";
 import { COUNTRIES } from "./countries";
-import "./logger";
 
 // Price text exactly as each kobo.com store rendered it (one book per store,
 // captured 2026-11-28 from the store pages with the same selectors the

@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import type { StorePrice } from "./bookPriceFor";
 import type { Country } from "./countries";
 import { loadPrices } from "./loadPrices";
-import "./logger";
 
 const countries = (count: number): Country[] =>
   Array.from({ length: count }, (_, i) => ({

@@ -1,46 +1,76 @@
-import type { BookPrice } from "./bookPriceFor";
-import { COUNTRIES } from "./countries";
+import type { CacheablePrice } from "./bookPriceFor";
 import type { Rates } from "./rates";
 
-export type SelectedCountries = Record<string, boolean>;
+// Prices and rates are only valid for the day they were fetched, so the
+// cache holds nothing else: entries from other days are dropped on load.
+// Bump CACHE_VERSION whenever the stored shape changes; older data is ignored.
+const CACHE_KEY = "KOBOPRICE";
+const CACHE_VERSION = 2;
 
 type CacheState = {
-  books: Record<string, BookPrice>;
-  rates: Rates | null;
-  countries: SelectedCountries;
+  version: number;
+  books: Record<string, { cachedAt: string; price: CacheablePrice }>;
+  rates: { cachedAt: string; rates: Rates } | null;
 };
 
-const CACHE_PREFIX = "KOBOPRICE";
+// Local calendar day as yyyy-mm-dd.
+export const today = () => {
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+};
 
-const initCountries = (): SelectedCountries =>
-  Object.fromEntries(COUNTRIES.map(({ countryCode }) => [countryCode, true]));
+const empty = (): CacheState => ({
+  version: CACHE_VERSION,
+  books: {},
+  rates: null,
+});
 
-export const initCache = () => {
-  if (!localStorage.getItem(CACHE_PREFIX)) {
-    setState({
-      books: {},
-      rates: null,
-      countries: initCountries(),
-    });
+const read = (): CacheState => {
+  try {
+    const stored = JSON.parse(localStorage.getItem(CACHE_KEY) ?? "null");
+    if (stored?.version === CACHE_VERSION) {
+      const day = today();
+      const books = Object.entries<CacheState["books"][string]>(stored.books);
+      return {
+        version: CACHE_VERSION,
+        books: Object.fromEntries(books.filter(([, b]) => b.cachedAt === day)),
+        rates: stored.rates?.cachedAt === day ? stored.rates : null,
+      };
+    }
+  } catch {
+    // storage is blocked or holds garbage: start with an empty cache
+  }
+  return empty();
+};
+
+// Loaded once per page, then kept in memory and written through.
+let state: CacheState | undefined;
+
+const current = () => {
+  if (!state) state = read();
+  return state;
+};
+
+const persist = () => {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(current()));
+  } catch {
+    // storage is full or blocked: the in-memory cache still works
   }
 };
-export const getState = () =>
-  JSON.parse(localStorage.getItem(CACHE_PREFIX) ?? "null") as CacheState;
-export const setState = (s: CacheState) =>
-  localStorage.setItem(CACHE_PREFIX, JSON.stringify(s));
-export const getRates = () => getState().rates;
-export const cacheRates = (rates: Rates) => setState({ ...getState(), rates });
-export const getBookPrice = (url: string): BookPrice | undefined =>
-  getState().books[url];
-export const cacheBookPrice = (price: BookPrice, url: string) => {
-  const state = getState();
-  state.books[url] = price;
-  setState(state);
+
+export const getBookPrice = (url: string): CacheablePrice | undefined =>
+  current().books[url]?.price;
+
+export const cacheBookPrice = (url: string, price: CacheablePrice) => {
+  current().books[url] = { cachedAt: today(), price };
+  persist();
 };
-export const getSelectedCountries = () =>
-  getState().countries || initCountries();
-export const cacheSelectedCountries = (countries: SelectedCountries) => {
-  const state = getState();
-  state.countries = countries;
-  setState(state);
+
+export const getRates = (): Rates | undefined => current().rates?.rates;
+
+export const cacheRates = (rates: Rates) => {
+  current().rates = { cachedAt: today(), rates };
+  persist();
 };

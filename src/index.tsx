@@ -1,13 +1,10 @@
-import { useSelectedCountries } from "./useCountries";
 import "./logger";
 import type { CSSProperties } from "preact";
 import { render } from "preact";
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
-import type { BookPrice } from "./bookPriceFor";
+import type { StorePrice } from "./bookPriceFor";
 import { bookUrl } from "./bookUrl";
-import { initCache } from "./cache";
-import type { ConvertedPrice } from "./convertPrice";
-import type { LoadState } from "./usePrices";
+import type { LoadState, StoreRow } from "./usePrices";
 import { usePrices } from "./usePrices";
 
 /*
@@ -22,32 +19,21 @@ const isInLibrary = () =>
   // New layout
   document.querySelectorAll('[data-testid="buypad-readnow"]').length > 0;
 
-const formatPrice = (
-  countryPrice: string | undefined,
-  convertedPrice: ConvertedPrice | undefined,
-  isSelected: boolean,
-) => {
-  if (!isSelected) return "SKIP";
+const formatPrice = (price: StorePrice | undefined) => {
+  if (!price) return "NOT LOADED";
 
-  if (countryPrice == null) {
-    return "NOT LOADED";
+  switch (price.status) {
+    case "loaded":
+      return `${price.localPrice} => ${price.usd.formatted}`;
+    case "not-found":
+      return "NOT FOUND";
+    case "failed":
+      return `FAILED: ${price.message}`;
   }
-
-  if (convertedPrice) {
-    return `${countryPrice} => ${convertedPrice?.formatted}`;
-  }
-
-  return "NOT FOUND";
 };
 
-type PriceProps = {
-  price: BookPrice;
-  toggleCountry: () => void;
-  isSelected: boolean;
-};
-
-const Price = ({ price, toggleCountry, isSelected }: PriceProps) => {
-  const { convertedPrice, countryCode, countryName, countryPrice } = price;
+const Price = ({ row }: { row: StoreRow }) => {
+  const { countryCode, countryName, price } = row;
   const [isHovered, setHover] = useState(false);
 
   const hover = useCallback(() => setHover(true), []);
@@ -63,24 +49,21 @@ const Price = ({ price, toggleCountry, isSelected }: PriceProps) => {
   };
 
   return (
-    <label style={style} onMouseEnter={hover} onMouseLeave={leave}>
-      <input
-        type="checkbox"
-        checked={isSelected}
-        onChange={() => toggleCountry()}
-      />
-      <a
-        style={{ textDecoration: "underline", marginLeft: "8px" }}
-        href={bookUrl(countryCode)}
-        target="_blank"
-        rel="noopener"
-      >
+    <a
+      style={{ ...style, color: "inherit", textDecoration: "none" }}
+      href={bookUrl(countryCode)}
+      target="_blank"
+      rel="noopener"
+      onMouseEnter={hover}
+      onMouseLeave={leave}
+    >
+      <span style={{ textDecoration: "underline" }}>
         {countryName || countryCode.toUpperCase()}
-      </a>
+      </span>
       <p style={{ fontWeight: "bold", marginLeft: "auto" }}>
-        {formatPrice(countryPrice, convertedPrice, isSelected)}
+        {formatPrice(price)}
       </p>
-    </label>
+    </a>
   );
 };
 
@@ -90,7 +73,7 @@ const InLibrary = () => (
   </div>
 );
 
-const Percent = (percent: string) => {
+const Percent = (percent: number) => {
   const spinner = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -105,8 +88,7 @@ const Percent = (percent: string) => {
     textAlign: "center",
   };
 
-  if (Number(percent) === 100)
-    return <h2 style={style}>all prices are loaded!</h2>;
+  if (percent === 100) return <h2 style={style}>all prices are loaded!</h2>;
 
   return (
     <h2 style={style}>
@@ -128,16 +110,14 @@ const Percent = (percent: string) => {
   );
 };
 
-const Header = (state: LoadState, percentChecked: string) => {
-  if (state === "loading") return Percent(percentChecked);
+const Header = (state: LoadState, percent: number) => {
+  if (state === "loading") return Percent(percent);
 
   if (state === "done")
     return <h2 style={{ textAlign: "center" }}>All prices are loaded!</h2>;
 
   return (
-    <h2 style={{ textAlign: "center" }}>
-      Select countries or leave as is and press "Load prices"
-    </h2>
+    <h2 style={{ textAlign: "center" }}>Press "Load prices" to compare</h2>
   );
 };
 
@@ -153,11 +133,8 @@ const Load = (state: LoadState, load: () => void) => (
 );
 
 const App = () => {
-  const { isSelected, toggleCountry, selected } = useSelectedCountries();
-  const { prices, percentChecked, state, load } = usePrices(selected);
+  const { rows, progress, state, load } = usePrices();
   const [expanded, setExpanded] = useState(false);
-
-  l(selected);
 
   const toggle = useCallback(() => setExpanded((v) => !v), []);
 
@@ -221,14 +198,10 @@ const App = () => {
         CLOSE
       </button>
       <div style={{ display: "flex", flexDirection: "column" }}>
-        {Header(state, percentChecked)}
+        {Header(state, Math.round(progress * 100))}
         {Load(state, load)}
-        {prices.map((price) => (
-          <Price
-            price={price}
-            toggleCountry={() => toggleCountry(price.countryCode)}
-            isSelected={isSelected(price.countryCode)}
-          />
+        {rows.map((row) => (
+          <Price key={row.countryCode} row={row} />
         ))}
       </div>
     </div>
@@ -236,7 +209,6 @@ const App = () => {
 };
 
 l("starting...");
-initCache();
 
 const container = document.createElement("div");
 document.body.appendChild(container);

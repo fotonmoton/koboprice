@@ -1,66 +1,58 @@
-import { useCallback, useState } from "preact/hooks";
-import type { BookPrice } from "./bookPriceFor";
+import { useCallback, useMemo, useState } from "preact/hooks";
+import type { StorePrice } from "./bookPriceFor";
 import { bookPriceFor } from "./bookPriceFor";
-import type { SelectedCountries } from "./cache";
+import type { Country } from "./countries";
 import { COUNTRIES } from "./countries";
+import { loadPrices } from "./loadPrices";
 
-export type LoadState = "init" | "loading" | "done";
+export type LoadState = "idle" | "loading" | "done";
 
-const sortPrices = (
-  prices: BookPrice[],
-  selectedCountries: SelectedCountries,
-) =>
-  prices.sort((a, b) => {
-    if (!selectedCountries[a.countryCode]) return 1;
-    if (!selectedCountries[b.countryCode]) return -1;
+// A store and what we know about it so far (nothing until it has loaded).
+export type StoreRow = Country & { price?: StorePrice };
 
-    return (
-      (a?.convertedPrice?.intValue || Infinity) -
-      (b?.convertedPrice?.intValue || Infinity)
-    );
-  });
+const usdCents = ({ price }: StoreRow) =>
+  price?.status === "loaded" ? price.usd.intValue : Infinity;
 
-export const usePrices = (selectedCountries: SelectedCountries) => {
-  const [prices, setPrices] = useState<BookPrice[]>(COUNTRIES);
-  const [state, setState] = useState<LoadState>("init");
+// Cheapest first; stores without a price keep their original order after them.
+export const sortRows = (rows: StoreRow[]): StoreRow[] =>
+  rows
+    .map((row, index) => ({ row, index }))
+    .sort((a, b) => {
+      const byPrice = usdCents(a.row) - usdCents(b.row);
+      // Infinity - Infinity is NaN, so unpriced stores fall through to `index`
+      return byPrice || a.index - b.index;
+    })
+    .map(({ row }) => row);
+
+export const usePrices = () => {
+  const [prices, setPrices] = useState<Record<string, StorePrice>>({});
+  const [state, setState] = useState<LoadState>("idle");
 
   const load = useCallback(async () => {
+    setPrices({});
     setState("loading");
-    for (let index = 0; index < prices.length; index += 2) {
-      if (!selectedCountries[prices[index].countryCode]) continue;
 
-      // intentionally blocking execution
-      // to resolve sequentially.
-      // It should prevent DOS and triggering captcha
-      if (index + 1 < prices.length) {
-        const [first, second] = await Promise.all([
-          bookPriceFor(prices[index]),
-          bookPriceFor(prices[index + 1]),
-        ]);
-        prices[index] = first;
-        prices[index + 1] = second;
-      } else {
-        prices[index] = await bookPriceFor(prices[index]);
-      }
+    await loadPrices(COUNTRIES, bookPriceFor, (country, price) =>
+      setPrices((current) => ({ ...current, [country.countryCode]: price })),
+    );
 
-      setPrices([...prices]);
-    }
     setState("done");
     l("DONE");
-  }, [selectedCountries]);
+  }, []);
 
-  const selectedCount = Object.values(selectedCountries).filter(Boolean).length;
+  const rows = useMemo(
+    () =>
+      sortRows(
+        COUNTRIES.map((country) => ({
+          ...country,
+          price: prices[country.countryCode],
+        })),
+      ),
+    [prices],
+  );
 
-  const alreadyLoaded = prices.filter(
-    (p) => p.countryPrice != null && selectedCountries[p.countryCode],
-  ).length;
+  // 0..1, how many stores have reported back
+  const progress = Object.keys(prices).length / COUNTRIES.length;
 
-  const percentChecked = (alreadyLoaded / selectedCount) * 100;
-
-  return {
-    prices: sortPrices(prices, selectedCountries),
-    percentChecked: percentChecked.toFixed(2),
-    load,
-    state,
-  };
+  return { rows, progress, state, load };
 };

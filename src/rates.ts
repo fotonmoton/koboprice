@@ -1,4 +1,3 @@
-import { isToday } from "date-fns";
 import { cacheRates, getRates } from "./cache";
 
 export type Rates = {
@@ -6,9 +5,9 @@ export type Rates = {
   usd: Record<string, number>;
 };
 
-export const baseCurrency = "usd";
+const baseCurrency = "usd";
 
-export const loadCurrencyRates = async (): Promise<Rates | null> => {
+const loadCurrencyRates = async (): Promise<Rates | null> => {
   try {
     const url = `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${baseCurrency}.json`;
     l("loading currency rates", url);
@@ -23,7 +22,7 @@ export const loadCurrencyRates = async (): Promise<Rates | null> => {
 export const getRate = async (currency: string) => {
   const cached = getRates();
 
-  if (cached && isToday(cached.date)) {
+  if (cached) {
     l("found rates in cache", cached);
 
     return cached[baseCurrency][currency];

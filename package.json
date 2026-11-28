@@ -37,7 +37,7 @@
   },
   "browserslist": [
     "chrome >= 88",
-    "firefox >= 85",
+    "firefox >= 109",
     "safari >= 15"
   ]
 }

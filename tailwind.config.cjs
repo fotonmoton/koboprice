@@ -10,7 +10,7 @@ for (let i = 0; i <= 96; i += 0.5) spacing[i] = `${i * 4}px`;
 
 module.exports = {
   content: ["./src/**/*.{ts,tsx}"],
-  // `hover:` utilities only apply on hover-capable devices (what the prototype does by hand)
+  // `hover:` utilities only apply on hover-capable devices (not on touch screens, where a tap would leave them stuck)
   future: { hoverOnlyWhenSupported: true },
   theme: {
     spacing,
@@ -49,10 +49,6 @@ module.exports = {
       },
       transitionTimingFunction: { kp: "cubic-bezier(0.32, 0.72, 0, 1)" },
       keyframes: {
-        "kp-nudge": {
-          "0%, 100%": { transform: "none" },
-          "40%": { transform: "translate(4px, -4px)" },
-        },
         "kp-bob": {
           "0%, 100%": { transform: "none" },
           "50%": { transform: "translateY(3px)" },
@@ -66,7 +62,6 @@ module.exports = {
         "kp-pulse": { "50%": { opacity: "0.5" } },
       },
       animation: {
-        "kp-nudge": "kp-nudge 700ms cubic-bezier(0.32,0.72,0,1) 750ms 2", // best-row arrow, first open
         "kp-bob": "kp-bob 700ms cubic-bezier(0.32,0.72,0,1) 900ms 2", // "more" chevron
         "kp-pop": "kp-pop 320ms cubic-bezier(0.32,0.72,0,1)", // button/panel swap
         "kp-swap": "kp-swap 180ms ease-out", // header content swap

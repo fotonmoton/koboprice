@@ -5,24 +5,16 @@ export type ConvertedPrice = {
   formatted: string;
 };
 
-export const convertPrice = async (
+// Turns the price text as Kobo shows it ("16,79 €") into USD, given how many
+// units of that currency make one USD.
+export const convertPrice = (
   price: string,
   curr: string,
   rate: number,
-): Promise<ConvertedPrice> => {
+): ConvertedPrice => {
   l("rate for", curr, "is", rate);
 
-  let useVedic = false;
-
   switch (curr) {
-    case "inr":
-    case "php": {
-      useVedic = true;
-      break;
-    }
-    case "jpy": {
-      break;
-    }
     case "zar": {
       price = price.replace(",", ".");
       break;
@@ -43,6 +35,9 @@ export const convertPrice = async (
       price = price.replace(".", "").replace(",", ".");
       break;
     }
+    case "inr":
+    case "php":
+    case "jpy":
     case "cop":
     case "twd":
     case "mxn": {
@@ -52,7 +47,7 @@ export const convertPrice = async (
       price = price.replace(/[^\d,.-]/, "").replace(",", ".");
   }
 
-  const convertedPrice = currency(price, { useVedic }).divide(rate);
+  const convertedPrice = currency(price).divide(rate);
 
   l("converted price for", curr, convertedPrice);
 

@@ -1,76 +1,33 @@
-const timeout = (duration: number) =>
-  new Promise((r) => setTimeout(r, duration));
+import { parsePrice } from "./parsePrice";
 
-// Selectors for both old and new Kobo layouts
-const PRICE_SELECTORS = [
-  // Old layout (pre-2025 redesign)
-  ".primary-right-container .pricing-details .active-price span",
-  // New layout (Tailwind, data-testid based)
-  '[data-testid="price"] .text-title-m-bold',
-];
+const TIMEOUT_MS = 10_000;
 
-const findPrice = (page: ParentNode) => {
-  for (const sel of PRICE_SELECTORS) {
-    const el = page?.querySelector(sel);
-    if (el?.textContent?.trim()) {
-      return el.textContent.trim();
-    }
-  }
-  return null;
-};
+// Downloads a Kobo page and reads its price. Resolves to null when the page
+// doesn't exist or has no price; rejects when it can't be loaded (network
+// error, timeout, a server error), so the caller can tell the two apart.
+export const extractPrice = async (url: string): Promise<string | null> => {
+  l("going to", url);
 
-const observePriceOnPage = (page: HTMLElement) =>
-  new Promise<string>((res, rej) => {
-    timeout(5000).then(() => rej("price not found"));
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
-    // Check immediately first
-    const immediate = findPrice(page);
-    if (immediate) {
-      l("found price (immediate)", immediate);
-      res(immediate);
-      return;
-    }
-
-    const observer = new MutationObserver(() => {
-      const price = findPrice(page);
-
-      if (price) {
-        l("found price", price);
-        observer.disconnect();
-        res(price);
-      }
-    });
-
-    observer.observe(page, {
-      childList: true,
-      characterData: true,
-      subtree: true,
-    });
-  });
-
-export const extractPrice = async (url: string) => {
   try {
-    l("going to", url);
+    const response = await fetch(url, { signal: controller.signal });
 
-    const iframe = document.createElement("iframe");
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
 
-    iframe.src = url;
+    // the page is parsed but never run: no scripts, no images
+    const page = new DOMParser().parseFromString(
+      await response.text(),
+      "text/html",
+    );
+    const price = parsePrice(page);
 
-    iframe.hidden = true;
-
-    document.body.append(iframe);
-
-    await new Promise((res) => (iframe.contentWindow!.onload = res));
-
-    l("starting observing price on", url);
-
-    const price = await observePriceOnPage(iframe.contentDocument!.body);
-
-    document.body.removeChild(iframe);
+    l("price on", url, "is", price);
 
     return price;
-  } catch (e) {
-    l("getPriceForCountry", e, url);
-    return "";
+  } finally {
+    clearTimeout(timer);
   }
 };

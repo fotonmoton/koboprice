@@ -20,6 +20,12 @@ const de: Country = {
   currencyCode: "eur",
 };
 
+const fr: Country = {
+  countryCode: "fr",
+  countryName: "France",
+  currencyCode: "eur",
+};
+
 // Each test uses its own country: the cache outlives a single test.
 describe("bookPriceFor", () => {
   beforeAll(() => {
@@ -52,11 +58,19 @@ describe("bookPriceFor", () => {
   });
 
   it("reports not-found when the page has no price", async () => {
-    vi.mocked(extractPrice).mockResolvedValue("");
+    vi.mocked(extractPrice).mockResolvedValue(null);
 
     expect(await bookPriceFor(de)).toEqual({
       status: "not-found",
       url: "https://www.kobo.com/de/en/ebook/some-book",
     });
+  });
+
+  it("lets a failed lookup through and doesn't cache it", async () => {
+    vi.mocked(extractPrice).mockRejectedValueOnce(new Error("HTTP 503"));
+    await expect(bookPriceFor(fr)).rejects.toThrow("HTTP 503");
+
+    vi.mocked(extractPrice).mockResolvedValue("15,99 €");
+    expect((await bookPriceFor(fr)).status).toBe("loaded");
   });
 });

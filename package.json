@@ -23,6 +23,7 @@
     "@biomejs/biome": "2.6.9",
     "concurrently": "^10.0.7",
     "esbuild": "0.28.2",
+    "happy-dom": "^21.0.4",
     "typescript": "7.0.2",
     "vitest": "^5.1.2",
     "web-ext": "^10.8.0"

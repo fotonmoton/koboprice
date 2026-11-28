@@ -1,0 +1,210 @@
+/* Kobo Price styles. Tokens (colours, radii, shadows, easing, keyframes) are in
+   tailwind.config.cjs. Each piece of the UI has one named class here, built from
+   Tailwind utilities with @apply, so the components only say what a thing is
+   (class="kp-row") and not how it looks. Build: npm run css (the output is
+   imported as text and injected into the shadow root). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The list's edge fade animates these two (see .kp-list). @property is ignored
+   inside a shadow root, so mount.ts copies these blocks into the document. */
+@property --kp-mt {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --kp-mb {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* A few classes are used together with a group marker in the markup
+   (`group/shell`, `group/pill`, `group/row`): Tailwind can't @apply those, and
+   the rules below react to them, e.g. `group-data-[open]/shell:`. */
+@layer components {
+  /* ---- shared ---- */
+
+  .kp-focus {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+
+  /* the big white button of the idle and error headers */
+  .kp-btn-white {
+    @apply kp-focus flex items-center justify-center gap-2 rounded-full bg-white font-semibold text-kp-ink transition hover:bg-kp-hover-white active:scale-[.96] motion-reduce:transition-none;
+  }
+
+  /* the round buttons of the header (reload, close) */
+  .kp-icon-btn {
+    @apply kp-focus grid size-9 flex-none place-items-center rounded-full bg-kp-raised text-white transition hover:bg-kp-hover-best active:scale-[.96] disabled:cursor-default disabled:opacity-40 motion-reduce:transition-none;
+  }
+
+  /* ---- shell: a box that shows either the button or the panel ---- */
+
+  /* The browser sizes the box from whatever it shows. On small screens the open
+     panel spans the screen's width, and its whole height when it has a list. */
+  .kp-shell {
+    @apply fixed bottom-6 right-6 z-[99999] overflow-hidden rounded-kp-pill border border-kp-line bg-kp-pill font-sans text-[15px] leading-[1.2] text-white shadow-kp-pill max-[600px]:bottom-2 max-[600px]:right-2;
+    @apply transition-[border-radius,background-color,box-shadow] duration-300 ease-kp motion-reduce:transition-none;
+    @apply data-[open]:rounded-kp-panel data-[open]:bg-kp-night data-[open]:shadow-kp-panel;
+    @apply max-[600px]:data-[open]:left-2 max-[600px]:data-[fill]:top-2;
+  }
+
+  /* what is shown pops in (an element's animation restarts when it is shown again) */
+  .kp-panel {
+    @apply hidden h-full w-[358px] origin-bottom-right animate-kp-pop flex-col p-3 group-data-[open]/shell:flex max-[600px]:w-auto motion-reduce:animate-none;
+  }
+
+  /* on small screens the panel is a sheet over a dimmed page */
+  .kp-scrim {
+    @apply pointer-events-none fixed inset-0 z-[99998] bg-kp-ink opacity-0 transition-opacity duration-[160ms] ease-out data-[on]:pointer-events-auto data-[on]:opacity-[.55] min-[601px]:hidden motion-reduce:transition-none;
+  }
+
+  /* ---- the collapsed button ---- */
+
+  .kp-pill {
+    @apply kp-focus flex h-[42px] origin-bottom-right animate-kp-pop items-center gap-2.5 whitespace-nowrap pl-[5px] pr-4 font-semibold group-data-[open]/shell:hidden motion-reduce:animate-none;
+  }
+
+  /* one circle per state, stacked; the button's data-s shows one of them */
+  .kp-lead {
+    @apply absolute inset-0 grid place-items-center rounded-full opacity-0 transition-opacity duration-200 motion-reduce:transition-none;
+  }
+  .kp-lead-idle {
+    @apply bg-white text-kp-ink group-data-[s=idle]/pill:opacity-100;
+  }
+  .kp-lead-loading {
+    @apply group-data-[s=loading]/pill:opacity-100;
+  }
+  .kp-lead-done {
+    @apply bg-kp-red text-[11px] font-bold group-data-[s=done]/pill:opacity-100;
+  }
+  .kp-lead-owned {
+    @apply bg-white text-kp-ink group-data-[s=owned]/pill:opacity-100;
+  }
+  .kp-lead-error {
+    @apply bg-kp-red-tint text-kp-red group-data-[s=error]/pill:opacity-100;
+  }
+
+  .kp-ring-track {
+    @apply stroke-kp-line;
+  }
+  .kp-ring-bar {
+    @apply stroke-kp-red transition-[stroke-dashoffset] duration-200 ease-linear motion-reduce:transition-none;
+  }
+
+  /* ---- panel header ---- */
+
+  .kp-header {
+    @apply flex flex-none items-center gap-2.5 pb-2 pl-2 pr-1 pt-1;
+  }
+  .kp-load-btn {
+    @apply kp-btn-white h-11 flex-1 animate-kp-swap text-[15px];
+  }
+  .kp-retry-btn {
+    @apply kp-btn-white h-9 flex-none px-4 text-[14px];
+  }
+  .kp-progress {
+    @apply h-1.5 flex-1 animate-kp-swap overflow-hidden rounded-[3px] bg-kp-line;
+  }
+  .kp-progress-bar {
+    @apply h-full w-full origin-left rounded-[3px] bg-white transition-transform duration-200 ease-linear motion-reduce:transition-none;
+  }
+  .kp-alert-dot {
+    @apply grid size-9 flex-none animate-kp-swap place-items-center rounded-full bg-kp-red-tint text-kp-red;
+  }
+  .kp-alert-text {
+    @apply min-w-0 flex-1 animate-kp-swap text-[14px] font-medium text-kp-soft;
+  }
+
+  /* ---- the list ---- */
+
+  /* The scrollbar is hidden: a fade where more rows are cut off and the "more"
+     button show that it scrolls. Desktop: five rows and a half; on small
+     screens the list takes the height the full-screen panel has left. */
+  .kp-list {
+    @apply overflow-y-auto overscroll-contain max-[600px]:h-full min-[601px]:max-h-[341px];
+    scrollbar-width: none;
+    --kp-mt: 0px;
+    --kp-mb: 0px;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 var(--kp-mt),
+      #000 calc(100% - var(--kp-mb)),
+      transparent 100%
+    );
+    transition:
+      --kp-mt 200ms,
+      --kp-mb 200ms;
+  }
+  .kp-list::-webkit-scrollbar {
+    display: none;
+  }
+  .kp-list[data-up] {
+    --kp-mt: 28px;
+  }
+  .kp-list[data-down] {
+    --kp-mb: 44px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kp-list {
+      transition: none;
+    }
+  }
+
+  /* appears once the panel has opened, then bobs twice until the list is scrolled */
+  .kp-more {
+    @apply kp-focus pointer-events-none absolute bottom-2 left-1/2 grid size-8 -translate-x-1/2 translate-y-1.5 scale-90 place-items-center rounded-full bg-kp-raised text-white opacity-0 shadow-kp-more motion-reduce:transition-none;
+    @apply group-data-[open]/shell:data-[show]:pointer-events-auto group-data-[open]/shell:data-[show]:translate-y-0 group-data-[open]/shell:data-[show]:scale-100 group-data-[open]/shell:data-[show]:opacity-100 group-data-[open]/shell:data-[show]:delay-[450ms] group-data-[open]/shell:data-[show]:active:scale-[.96];
+    transition-property: opacity, transform;
+    transition-duration: 180ms, 220ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .kp-more-icon {
+    @apply size-4 motion-reduce:animate-none;
+  }
+  .kp-bob {
+    @apply group-data-[open]/shell:animate-kp-bob;
+  }
+
+  /* ---- a store's row ---- */
+
+  .kp-row {
+    @apply flex w-full items-center gap-3 rounded-kp-row px-3.5 py-3 text-left text-inherit no-underline transition hover:bg-kp-hover-row active:scale-[.985] motion-reduce:transition-none;
+    @apply data-[best]:bg-kp-raised data-[best]:hover:bg-kp-hover-best;
+    @apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white;
+  }
+  /* a row arriving (see PriceRow) */
+  .kp-row-in {
+    @apply animate-kp-rowin motion-reduce:animate-none;
+  }
+  .kp-chip {
+    @apply grid size-9 flex-none place-items-center rounded-full bg-kp-raised text-[11px] font-bold text-kp-muted group-data-[best]/row:bg-kp-red group-data-[best]/row:text-white;
+  }
+  .kp-row-text {
+    @apply flex min-w-0 flex-1 flex-col gap-0.5;
+  }
+  .kp-row-name {
+    @apply text-[15px] font-medium text-kp-soft;
+  }
+  .kp-row-name-muted {
+    @apply text-[15px] font-medium text-kp-muted;
+  }
+  .kp-row-sub {
+    @apply text-[12px] tabular-nums text-kp-faint;
+  }
+  .kp-row-error {
+    @apply line-clamp-2 text-[12px] text-kp-red-text;
+  }
+  .kp-row-price {
+    @apply text-[17px] font-semibold tabular-nums transition group-hover/row:-translate-x-0.5 group-data-[best]/row:text-kp-red-text motion-reduce:transition-none;
+  }
+  .kp-row-retry {
+    @apply text-[14px] font-semibold text-kp-red-text;
+  }
+  .kp-arrow {
+    @apply -ms-1 size-3.5 flex-none text-kp-faint transition group-hover/row:-translate-y-[3px] group-hover/row:translate-x-[3px] group-hover/row:text-white group-data-[best]/row:text-kp-red-text motion-reduce:transition-none;
+  }
+}

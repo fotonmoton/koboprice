@@ -8,14 +8,16 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "biome check --write",
-    "bundle": "esbuild src/index.tsx --bundle --minify --sourcemap --target=chrome58,firefox57,safari15 --outfile=dist/index.js",
+    "bundle": "npm run css && esbuild src/index.tsx --bundle --loader:.css=text --minify --sourcemap --target=chrome58,firefox57,safari15 --outfile=dist/index.js",
     "watch-bundle": "npm run bundle -- --watch",
     "watch-ext": "web-ext run --start-url https://www.kobo.com/ww/en/ebook/foundation-the-foundation-trilogy-book-1-1",
-    "watch": "concurrently npm:watch-bundle npm:watch-ext",
+    "watch": "concurrently npm:watch-css npm:watch-bundle npm:watch-ext",
     "build-userscript": "cat userscript/koboprice.meta.js dist/index.js > userscript/koboprice.user.js",
     "build-ext": "web-ext build --ignore-files \"ui/**\"",
     "build-all": "npm run bundle && npm run build-userscript && rm -rf web-ext-artifacts && npm run build-ext",
-    "build-source": "zip -r koboprice-source.zip manifest.json package.json package-lock.json tsconfig.json biome.json README.md icons/ img/ src/ userscript/koboprice.meta.js -x '*/.*'"
+    "build-source": "zip -r koboprice-source.zip manifest.json package.json package-lock.json tsconfig.json tailwind.config.cjs biome.json README.md icons/ img/ src/ userscript/koboprice.meta.js -x '*/.*'",
+    "css": "tailwindcss -c tailwind.config.cjs -i src/kp.css -o dist/kp.css --minify",
+    "watch-css": "tailwindcss -c tailwind.config.cjs -i src/kp.css -o dist/kp.css --watch"
   },
   "author": "",
   "license": "ISC",
@@ -24,6 +26,7 @@
     "concurrently": "^10.0.7",
     "esbuild": "0.28.2",
     "happy-dom": "^21.0.4",
+    "tailwindcss": "3.4",
     "typescript": "7.0.2",
     "vitest": "^5.1.2",
     "web-ext": "^10.8.0"
@@ -31,5 +34,10 @@
   "dependencies": {
     "currency.js": "^2.0.4",
     "preact": "^11.2.0"
-  }
+  },
+  "browserslist": [
+    "chrome >= 88",
+    "firefox >= 85",
+    "safari >= 15"
+  ]
 }

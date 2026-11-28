@@ -1,6 +1,6 @@
-import { useState } from "preact/hooks";
 import type { StoreRow } from "../usePrices";
 import { ArrowUpRightIcon, RotateCwIcon } from "./icons";
+import { useEntrance } from "./useEntrance";
 
 // A store's row: a link to its page for the book, or for a store that failed
 // a button that looks it up again. `best` marks the cheapest store.
@@ -14,17 +14,9 @@ export const PriceRow = ({ row, best, onRetry }: PriceRowProps) => {
   const { countryCode, countryName, price, url, retrying } = row;
   const chip = <span class="kp-chip">{countryCode.toUpperCase()}</span>;
 
-  // A row fades and rises in when it first shows, and again when its result
-  // replaces another (a retry). Re-ordering the list moves rows without
-  // replaying it: the class is dropped as soon as the animation has ended.
-  const kind = price?.status ?? "none";
-  const [seen, setSeen] = useState<string>();
-  const enter = seen !== kind;
+  const { enter, onAnimationEnd } = useEntrance(price?.status ?? "none");
   const rowClass = (extra = "") =>
     `group/row kp-row ${enter ? "kp-row-in" : ""} ${extra}`;
-  const onAnimationEnd = (event: AnimationEvent) => {
-    if (event.target === event.currentTarget) setSeen(kind);
-  };
 
   if (price?.status === "failed") {
     return (

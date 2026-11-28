@@ -1,6 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { ChevronDownIcon } from "./icons";
+import { scrollBehavior } from "./motion";
 
 type ScrollListProps = {
   // how far the "more" button scrolls
@@ -43,11 +44,7 @@ export const ScrollList = ({ step, children }: ScrollListProps) => {
   }, []);
 
   const scrollDown = () => {
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    list.current?.scrollBy({
-      top: step,
-      behavior: reduced ? "auto" : "smooth",
-    });
+    list.current?.scrollBy({ top: step, behavior: scrollBehavior() });
   };
 
   return (
@@ -58,7 +55,7 @@ export const ScrollList = ({ step, children }: ScrollListProps) => {
         data-up={edges.up ? "" : undefined}
         data-down={edges.down ? "" : undefined}
       >
-        <div ref={content} class="grid gap-0.5">
+        <div ref={content} class="relative grid gap-0.5">
           {children}
         </div>
       </div>

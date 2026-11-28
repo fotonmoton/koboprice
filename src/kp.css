@@ -192,8 +192,9 @@
   .kp-row-name-muted {
     @apply text-[15px] font-medium text-kp-muted;
   }
+  /* the second line: the local price, "3 prices", "No price found" */
   .kp-row-sub {
-    @apply text-[12px] tabular-nums text-kp-faint;
+    @apply text-[12px] tabular-nums text-kp-muted;
   }
   .kp-row-error {
     @apply line-clamp-2 text-[12px] text-kp-red-text;
@@ -206,10 +207,6 @@
   }
   .kp-arrow {
     @apply -ms-1 size-3.5 flex-none text-kp-faint transition group-hover/row:-translate-y-[3px] group-hover/row:translate-x-[3px] group-hover/row:text-white group-data-[best]/row:text-kp-red-text motion-reduce:transition-none;
-  }
-
-  .kp-row-meta {
-    @apply text-[12px] tabular-nums text-kp-muted;
   }
 
   /* ---- a store with several offers: a row that opens a list of them ---- */

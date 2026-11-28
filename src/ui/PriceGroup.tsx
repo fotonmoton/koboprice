@@ -81,7 +81,7 @@ export const PriceGroup = ({
         <span class="kp-chip">{countryCode.toUpperCase()}</span>
         <span class="kp-row-text">
           <span class="kp-row-name">{countryName}</span>
-          <span class="kp-row-meta">{offers.length} prices</span>
+          <span class="kp-row-sub">{offers.length} prices</span>
         </span>
         <span class="kp-row-price">{cheapest.usd.formatted}</span>
         <ChevronDownIcon class="kp-chevron" />

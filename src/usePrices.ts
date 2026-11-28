@@ -25,15 +25,25 @@ export type StoreRow = Country & {
 const usdCents = ({ price }: StoreRow) =>
   price?.status === "loaded" ? price.usd.intValue : Infinity;
 
-// Cheapest first; stores without a price keep their original order after them.
+// Where a row goes: priced stores first, then the ones that failed (so their
+// Retry is easy to find), then the ones with no price, then those not looked
+// up yet.
+const RANK = { loaded: 0, failed: 1, "not-found": 2 } as const;
+const rank = ({ price }: StoreRow) => (price ? RANK[price.status] : 3);
+
+// Cheapest first within the priced ones; the rest keep their original order.
 export const sortRows = (rows: StoreRow[]): StoreRow[] =>
   rows
     .map((row, index) => ({ row, index }))
-    .sort((a, b) => {
-      const byPrice = usdCents(a.row) - usdCents(b.row);
-      // Infinity - Infinity is NaN, so unpriced stores fall through to `index`
-      return byPrice || a.index - b.index;
-    })
+    .sort(
+      (a, b) =>
+        rank(a.row) - rank(b.row) ||
+        // two unpriced stores have no cents to compare
+        (usdCents(a.row) === usdCents(b.row)
+          ? 0
+          : usdCents(a.row) - usdCents(b.row)) ||
+        a.index - b.index,
+    )
     .map(({ row }) => row);
 
 export const storeRow = (

@@ -32,15 +32,16 @@ describe("sortRows", () => {
     expect(codes(sortRows(rows))).toEqual(["b", "c", "a"]);
   });
 
-  it("puts stores without a price after priced ones, in their original order", () => {
+  it("puts failed stores after priced ones, then stores with no price, then those not looked up", () => {
     const rows = [
       row("a"),
       row("b", { status: "not-found", url: "" }),
       row("c", loaded(500)),
       row("d", { status: "failed", kind: "timeout", message: "boom" }),
       row("e", loaded(400)),
+      row("f", { status: "failed", kind: "blocked", message: "slow down" }),
     ];
-    expect(codes(sortRows(rows))).toEqual(["e", "c", "a", "b", "d"]);
+    expect(codes(sortRows(rows))).toEqual(["e", "c", "d", "f", "b", "a"]);
   });
 
   it("keeps the original order between equal prices", () => {

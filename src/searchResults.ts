@@ -160,19 +160,23 @@ export const bookKey = (book: Book): string | null => {
   return title && authors ? `${book.format}:${title}|${authors}` : null;
 };
 
-// Is this result another edition of `book`? Deliberately strict: the same
-// format, the same title and the same authors. A result that doesn't match is
-// skipped, so the worst case is a store reported as "not found", never the
-// price of a different book.
-export const isSameBook = (book: Book, result: SearchResult) => {
+// Is this result the same work as `book` (the same title and authors), in
+// whatever medium? Deliberately strict, like isSameBook.
+export const isSameWork = (book: Book, result: SearchResult) => {
   const title = normalize(book.title);
   const authors = authorsKey(book.authors);
 
   return (
     title !== "" &&
     authors !== "" &&
-    result.format === book.format &&
     normalize(result.title) === title &&
     authorsKey(result.authors) === authors
   );
 };
+
+// Is this result another edition of `book`? Deliberately strict: the same
+// format, the same title and the same authors. A result that doesn't match is
+// skipped, so the worst case is a store reported as "not found", never the
+// price of a different book.
+export const isSameBook = (book: Book, result: SearchResult) =>
+  result.format === book.format && isSameWork(book, result);

@@ -2,7 +2,12 @@
 import { describe, expect, it } from "vitest";
 import type { Book } from "./book";
 import type { SearchResult } from "./searchResults";
-import { bookKey, isSameBook, parseSearchResults } from "./searchResults";
+import {
+  bookKey,
+  isSameBook,
+  isSameWork,
+  parseSearchResults,
+} from "./searchResults";
 
 const page = (html: string) =>
   new DOMParser().parseFromString(html, "text/html");
@@ -327,5 +332,28 @@ describe("parseSearchResults details", () => {
     );
 
     expect(ebook.price).toBe("37,89 zł");
+  });
+});
+
+describe("isSameWork", () => {
+  const goodOmens: Book = {
+    format: "ebook",
+    slug: "good-omens",
+    language: "en",
+    title: "Good Omens",
+    authors: ["Neil Gaiman", "Terry Pratchett"],
+  };
+  const audiobook = parseSearchResults(results)[2];
+
+  it("matches the same title and authors in the other medium, which isSameBook does not", () => {
+    expect(audiobook.format).toBe("audiobook");
+    expect(isSameWork(goodOmens, audiobook)).toBe(true);
+    expect(isSameBook(goodOmens, audiobook)).toBe(false);
+  });
+
+  it("does not match another work", () => {
+    const analysis = parseSearchResults(results)[3];
+
+    expect(isSameWork(goodOmens, analysis)).toBe(false);
   });
 });

@@ -78,6 +78,6 @@ export const bookPriceFor = async (
     status: "loaded",
     url: bookPageUrl(store, { ...book, slug: found.slug }),
     localPrice: found.localPrice,
-    usd: convertPrice(found.localPrice, country.currencyCode, rate),
+    usd: convertPrice(found.localPrice, rate),
   };
 };

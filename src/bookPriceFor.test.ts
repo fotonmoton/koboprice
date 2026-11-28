@@ -4,6 +4,8 @@ import { bookPriceFor } from "./bookPriceFor";
 import type { Country } from "./countries";
 import { findEditions, knownEditions } from "./editions";
 import { extractPrice } from "./extractPrice";
+import { LookupError } from "./lookupError";
+import { getRate } from "./rates";
 
 vi.mock("./editions", () => ({
   findEditions: vi.fn(),
@@ -236,6 +238,23 @@ describe("bookPriceFor", () => {
 
       await expect(bookPriceFor(store("mt"), book)).rejects.toThrow("HTTP 503");
       expect(findEditions).not.toHaveBeenCalled();
+    });
+
+    it("fails with a parse error when the price can't be read", async () => {
+      pages({ [url("hu", "some-book")]: "Free" });
+
+      await expect(bookPriceFor(store("hu"), book)).rejects.toMatchObject({
+        kind: "parse",
+      });
+    });
+
+    it("fails with a rates error when there is no exchange rate", async () => {
+      pages({ [url("lv", "some-book")]: "31,21 zł" });
+      vi.mocked(getRate).mockRejectedValueOnce(new LookupError("rates"));
+
+      await expect(bookPriceFor(store("lv"), book)).rejects.toMatchObject({
+        kind: "rates",
+      });
     });
   });
 });

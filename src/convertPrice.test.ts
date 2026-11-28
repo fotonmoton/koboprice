@@ -57,16 +57,10 @@ const koboPrices: [string, string, number][] = [
   ["pe", "S/22.07", 2207],
 ];
 
-const currencyOf = (store: string) => {
-  const country = COUNTRIES.find((c) => c.countryCode === store);
-  if (!country) throw new Error(`unknown store ${store}`);
-  return country.currencyCode;
-};
-
 describe("convertPrice with prices as kobo.com shows them", () => {
   // with a rate of 1 the result is the local amount, so this checks parsing alone
-  it.each(koboPrices)("%s: %j", (store, text, minorUnits) => {
-    expect(convertPrice(text, currencyOf(store), 1).intValue).toBe(minorUnits);
+  it.each(koboPrices)("%s: %j", (_store, text, minorUnits) => {
+    expect(convertPrice(text, 1).intValue).toBe(minorUnits);
   });
 
   it("covers every store we query", () => {
@@ -77,17 +71,48 @@ describe("convertPrice with prices as kobo.com shows them", () => {
 
 describe("convertPrice conversion", () => {
   it("divides by the rate and formats as USD", () => {
-    expect(convertPrice("PHP1,290.79", "php", 58)).toEqual({
+    expect(convertPrice("PHP1,290.79", 58)).toEqual({
       intValue: 2226,
       formatted: "$22.26",
     });
-    expect(convertPrice("29,99 zł", "pln", 4)).toEqual({
+    expect(convertPrice("29,99 zł", 4)).toEqual({
       intValue: 750,
       formatted: "$7.50",
     });
   });
 
   it("rounds to the cent", () => {
-    expect(convertPrice("£14.59", "gbp", 0.75).formatted).toBe("$19.45");
+    expect(convertPrice("£14.59", 0.75).formatted).toBe("$19.45");
   });
+});
+
+// Formats the real stores haven't shown in the sample but could: big amounts,
+// each country's thousands separators, other symbols.
+const otherFormats: [string, string, number][] = [
+  ["$ with a thousands comma", "$1,234.56", 123456],
+  ["€ with a thousands dot", "1.234,56\u00a0€", 123456],
+  ["Kč with a space for thousands", "1\u00a0290,00\u00a0Kč", 129000],
+  ["kr. with dot thousands", "kr. 1.234,00", 123400],
+  ["Indian grouping", "₹1,29,900.00", 12990000],
+  ["R with a space for thousands", "R 1\u00a0299,99", 129999],
+  ["no decimals, thousands comma", "¥12,345", 1234500],
+  ["no decimals, thousands dot", "$1.234.567", 123456700],
+  ["one decimal digit", "$1.5", 150],
+  ["Swiss apostrophe", "CHF 1'234.50", 123450],
+  ["a trailing symbol", "129,00kr", 12900],
+  ["a leading code", "PHP350.66", 35066],
+  ["zero", "0,00\u00a0zł", 0],
+];
+
+describe("convertPrice number formats", () => {
+  it.each(otherFormats)("%s: %j", (_what, text, minorUnits) => {
+    expect(convertPrice(text, 1).intValue).toBe(minorUnits);
+  });
+
+  it.each([["Free"], [""], ["kr."], ["n/a"]])(
+    "says it can't read %j",
+    (text) => {
+      expect(() => convertPrice(text, 1)).toThrow("Couldn't read the price");
+    },
+  );
 });

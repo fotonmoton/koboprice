@@ -230,3 +230,102 @@ describe("bookKey", () => {
     expect(bookKey({ ...book, authors: [] })).toBeNull();
   });
 });
+
+// What a result shows besides its title, as kobo.com renders it (trimmed from
+// real pages, 2026-11-28): the price in a span next to its "Price" label, the
+// year and language, the series, and for an audiobook the narrator, whether
+// it is abridged and how long it is.
+const detailed = (path: string, details: string) => `
+  <div data-testid="book-card-search-result-items">
+    <div data-testid="search-result-widget">
+      <a data-testid="title" href="https://www.kobo.com${path}?sId=abc">Foundation</a>
+      <div data-testid="authors"><a href="/author/isaac-asimov">Isaac Asimov</a></div>
+      ${details}
+    </div>
+  </div>`;
+
+const ebookDetails = `
+  <dl><div>
+    <dt data-testid="series-product-type-and-number">Book 1 - </dt>
+    <dd data-testid="series-product-type-and-number"><a data-testid="book-attribute-link" href="series/the-foundation-trilogy-1">The Foundation Trilogy</a></dd>
+  </div></dl>
+  <div>
+    <div data-testid="book-card-pulication-year"><p>2018</p></div>
+    <div data-testid="book-card-language-iso"><span>・</span><p>EN</p></div>
+  </div>
+  <div data-testid="e32aaa0f-pricing">
+    <div><div><span><span>Price</span>37,89&nbsp;zł</span></div>
+    <div><button data-testid="e32aaa0f-pricing-add-to-cart">Add to cart</button></div></div>
+  </div>`;
+
+const audiobookDetails = `
+  <dl><div>
+    <dt data-testid="narrators">Narrated by</dt>
+    <dd><a data-testid="book-attribute-link" href="https://www.kobo.com/us/en/author/scott-brick">Scott Brick</a>, <a href="https://www.kobo.com/us/en/author/jane-doe">Jane Doe</a></dd>
+  </div></dl>
+  <div>
+    <div data-testid="audiobook-type"><p>Unabridged</p><span>・</span><p>8 hours 38 min</p></div>
+    <div data-testid="book-card-pulication-year"><span>・</span><p>2010</p></div>
+    <div data-testid="book-card-language-iso"><span>・</span><p>EN</p></div>
+  </div>
+  <div data-testid="7a8727d0-pricing">
+    <div><div><span><span>Price</span>$22.99 USD</span></div></div>
+  </div>`;
+
+describe("parseSearchResults details", () => {
+  it("reads an ebook's price, year, language and series", () => {
+    const [ebook] = parseSearchResults(
+      page(detailed("/pl/en/ebook/foundation-1", ebookDetails)),
+    );
+
+    expect(ebook).toMatchObject({
+      price: "37,89 zł",
+      year: "2018",
+      language: "EN",
+      series: "The Foundation Trilogy",
+    });
+    expect(ebook.narrators).toBeUndefined();
+    expect(ebook.length).toBeUndefined();
+  });
+
+  it("reads an audiobook's narrators, whether it is abridged and its length", () => {
+    const [audiobook] = parseSearchResults(
+      page(detailed("/us/en/audiobook/foundation-2", audiobookDetails)),
+    );
+
+    expect(audiobook).toMatchObject({
+      format: "audiobook",
+      price: "$22.99 USD",
+      year: "2010",
+      language: "EN",
+      narrators: ["Scott Brick", "Jane Doe"],
+      abridgement: "Unabridged",
+      length: "8 hours 38 min",
+    });
+    expect(audiobook.series).toBeUndefined();
+  });
+
+  it("leaves out what a result doesn't show", () => {
+    const [bare] = parseSearchResults(
+      page(detailed("/pl/en/ebook/foundation-3", "")),
+    );
+
+    expect(bare.price).toBeUndefined();
+    expect(bare.year).toBeUndefined();
+    expect(bare.series).toBeUndefined();
+    expect(bare.narrators).toBeUndefined();
+  });
+
+  it("reads the price when the label is in another language", () => {
+    const [ebook] = parseSearchResults(
+      page(
+        detailed(
+          "/pl/pl/ebook/foundation-4",
+          '<div data-testid="x-pricing"><div><span><span>Cena</span>37,89&nbsp;zł</span></div></div>',
+        ),
+      ),
+    );
+
+    expect(ebook.price).toBe("37,89 zł");
+  });
+});

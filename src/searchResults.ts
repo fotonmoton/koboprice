@@ -1,16 +1,39 @@
 import type { Book, BookFormat } from "./book";
 
+// A book in the search results. Besides who it is, a result shows what sets
+// this edition apart and what it costs: kept as the page shows it, and only
+// when the result has it.
 export type SearchResult = {
   format: BookFormat;
   slug: string;
   title: string;
   authors: string[];
+  // as shown, e.g. "37,89 zł" or "$22.99 USD"
+  price?: string;
+  // the year it was published, e.g. "2018"
+  year?: string;
+  // the language's code, e.g. "EN"
+  language?: string;
+  // the series it belongs to, e.g. "The Foundation Trilogy"
+  series?: string;
+  // audiobooks only
+  narrators?: string[];
+  abridgement?: string;
+  length?: string;
 };
 
 const TITLE_LINK = 'a[data-testid="title"]';
 const AUTHOR_LINK = 'a[href*="/author/"]';
 const AUTHORS_BLOCK = '[data-testid="authors"]';
 const RESULT_PATH = /\/(ebook|audiobook)\/([^/?#]+)/;
+
+const PRICING = '[data-testid$="-pricing"]';
+// (sic: Kobo's own spelling)
+const YEAR = '[data-testid="book-card-pulication-year"] p';
+const LANGUAGE = '[data-testid="book-card-language-iso"] p';
+const SERIES = 'dd[data-testid="series-product-type-and-number"]';
+const NARRATORS = '[data-testid="narrators"]';
+const AUDIOBOOK_TYPE = '[data-testid="audiobook-type"] p';
 
 const clean = (text: string | null | undefined) =>
   (text ?? "").replace(/\s+/g, " ").trim();
@@ -49,6 +72,35 @@ const authorsOf = (container: Element) => {
   return [...new Set(names.filter(Boolean))];
 };
 
+const textOf = (element: Element | null | undefined) =>
+  clean(element?.textContent) || undefined;
+
+// The price a result shows. Its label ("Price") is a span inside the span that
+// holds the amount, so the amount is the text that is not in the label.
+const priceOf = (container: Element) => {
+  for (const outer of container.querySelectorAll(`${PRICING} span`)) {
+    if (![...outer.children].some((child) => child.tagName === "SPAN"))
+      continue;
+
+    const own = [...outer.childNodes]
+      .filter((node) => node.nodeType === 3)
+      .map((node) => node.textContent)
+      .join("");
+
+    return clean(own) || undefined;
+  }
+};
+
+const narratorsOf = (container: Element) => {
+  const links =
+    container
+      .querySelector(NARRATORS)
+      ?.parentElement?.querySelectorAll("dd a") ?? [];
+  const names = [...links].map(textOf).filter((name) => name !== undefined);
+
+  return names.length > 0 ? names : undefined;
+};
+
 // The books on a Kobo search results page, in the order shown. The
 // "also available as audiobook" links inside a result are other products and
 // aren't results themselves.
@@ -61,11 +113,23 @@ export const parseSearchResults = (page: ParentNode): SearchResult[] => {
     if (!match || seen.has(match[0])) continue;
     seen.add(match[0]);
 
+    const container = productContainer(link);
+    const [abridgement, length] = [
+      ...container.querySelectorAll(AUDIOBOOK_TYPE),
+    ].map(textOf);
+
     results.push({
       format: match[1] as BookFormat,
       slug: match[2],
       title: clean(link.textContent),
-      authors: authorsOf(productContainer(link)),
+      authors: authorsOf(container),
+      price: priceOf(container),
+      year: textOf(container.querySelector(YEAR)),
+      language: textOf(container.querySelector(LANGUAGE)),
+      series: textOf(container.querySelector(SERIES)),
+      narrators: narratorsOf(container),
+      abridgement,
+      length,
     });
   }
 

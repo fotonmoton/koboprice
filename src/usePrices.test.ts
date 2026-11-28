@@ -10,6 +10,7 @@ const row = (code: string, price?: StorePrice): StoreRow => ({
   currencyCode: "usd",
   price,
   url: "",
+  retrying: false,
 });
 
 const loaded = (cents: number): Extract<StorePrice, { status: "loaded" }> => ({
@@ -76,6 +77,11 @@ describe("storeRow", () => {
   it("links to the cheapest edition once found", () => {
     const url = "https://www.kobo.com/pl/en/ebook/good-omens-1";
     expect(storeRow(pl, book, { ...loaded(800), url }).url).toBe(url);
+  });
+
+  it("says whether the store is being looked up again", () => {
+    expect(storeRow(pl, book, undefined).retrying).toBe(false);
+    expect(storeRow(pl, book, undefined, true).retrying).toBe(true);
   });
 
   it("keeps the own-edition link when nothing was found or the lookup failed", () => {

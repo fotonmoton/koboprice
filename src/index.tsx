@@ -29,11 +29,17 @@ const formatPrice = (price: StorePrice | undefined) => {
     case "not-found":
       return "NOT FOUND";
     case "failed":
-      return `FAILED: ${price.message}`;
+      return price.message;
   }
 };
 
-const Price = ({ row }: { row: StoreRow }) => {
+const Price = ({
+  row,
+  retry,
+}: {
+  row: StoreRow;
+  retry: (countryCode: string) => void;
+}) => {
   const { countryCode, countryName, price, url } = row;
   const [isHovered, setHover] = useState(false);
 
@@ -50,21 +56,32 @@ const Price = ({ row }: { row: StoreRow }) => {
   };
 
   return (
-    <a
-      style={{ ...style, color: "inherit", textDecoration: "none" }}
-      href={url}
-      target="_blank"
-      rel="noopener"
-      onMouseEnter={hover}
-      onMouseLeave={leave}
-    >
-      <span style={{ textDecoration: "underline" }}>
-        {countryName || countryCode.toUpperCase()}
-      </span>
-      <p style={{ fontWeight: "bold", marginLeft: "auto" }}>
-        {formatPrice(price)}
-      </p>
-    </a>
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <a
+        style={{ ...style, flex: 1, color: "inherit", textDecoration: "none" }}
+        href={url}
+        target="_blank"
+        rel="noopener"
+        onMouseEnter={hover}
+        onMouseLeave={leave}
+      >
+        <span style={{ textDecoration: "underline" }}>
+          {countryName || countryCode.toUpperCase()}
+        </span>
+        <p style={{ fontWeight: "bold", marginLeft: "auto" }}>
+          {formatPrice(price)}
+        </p>
+      </a>
+      {price?.status === "failed" && (
+        <button
+          type="button"
+          disabled={row.retrying}
+          onClick={() => retry(countryCode)}
+        >
+          {row.retrying ? "..." : "Retry"}
+        </button>
+      )}
+    </div>
   );
 };
 
@@ -111,7 +128,12 @@ const Percent = (percent: number) => {
   );
 };
 
-const Header = (state: LoadState, percent: number) => {
+const Header = (state: LoadState, percent: number, error?: string) => {
+  if (state === "error")
+    return (
+      <h2 style={{ textAlign: "center" }}>Couldn't load prices: {error}</h2>
+    );
+
   if (state === "loading") return Percent(percent);
 
   if (state === "done")
@@ -129,12 +151,16 @@ const Load = (state: LoadState, load: () => void) => (
     type="button"
     style={{ backgroundColor: "#91ff91" }}
   >
-    {state === "loading" ? "Loading..." : "Load prices"}
+    {state === "loading"
+      ? "Loading..."
+      : state === "error"
+        ? "Retry"
+        : "Load prices"}
   </button>
 );
 
 const App = ({ book }: { book: Book }) => {
-  const { rows, progress, state, load } = usePrices(book);
+  const { rows, progress, state, error, load, retry } = usePrices(book);
   const [expanded, setExpanded] = useState(false);
 
   const toggle = useCallback(() => setExpanded((v) => !v), []);
@@ -199,10 +225,10 @@ const App = ({ book }: { book: Book }) => {
         CLOSE
       </button>
       <div style={{ display: "flex", flexDirection: "column" }}>
-        {Header(state, Math.round(progress * 100))}
+        {Header(state, Math.round(progress * 100), error)}
         {Load(state, load)}
         {rows.map((row) => (
-          <Price key={row.countryCode} row={row} />
+          <Price key={row.countryCode} row={row} retry={retry} />
         ))}
       </div>
     </div>

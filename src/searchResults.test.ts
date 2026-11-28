@@ -4,7 +4,6 @@ import type { Book } from "./book";
 import type { SearchResult } from "./searchResults";
 import {
   bookKey,
-  isSameBook,
   isSameWork,
   parseSearchResults,
   resultPages,
@@ -115,7 +114,7 @@ describe("parseSearchResults", () => {
   });
 });
 
-describe("isSameBook", () => {
+describe("isSameWork", () => {
   const book: Book = {
     format: "ebook",
     slug: "good-omens",
@@ -131,17 +130,17 @@ describe("isSameBook", () => {
     ...patch,
   });
 
-  it("accepts another edition: same format, title and authors", () => {
-    expect(isSameBook(book, candidate())).toBe(true);
+  it("accepts another edition: the same title and authors", () => {
+    expect(isSameWork(book, candidate())).toBe(true);
   });
 
   it("ignores case, accents, punctuation and spacing in the title", () => {
     const b = { ...book, title: "Les Misérables: Tome  1" };
-    expect(isSameBook(b, candidate({ title: "LES MISERABLES - tome 1" }))).toBe(
+    expect(isSameWork(b, candidate({ title: "LES MISERABLES - tome 1" }))).toBe(
       true,
     );
     expect(
-      isSameBook(
+      isSameWork(
         { ...book, title: "Foundation's Edge" },
         candidate({ title: "Foundations Edge" }),
       ),
@@ -150,23 +149,23 @@ describe("isSameBook", () => {
 
   it("takes the authors in any order", () => {
     expect(
-      isSameBook(
+      isSameWork(
         book,
         candidate({ authors: ["Terry Pratchett", "Neil Gaiman"] }),
       ),
     ).toBe(true);
   });
 
-  it("rejects a different format", () => {
-    expect(isSameBook(book, candidate({ format: "audiobook" }))).toBe(false);
+  it("accepts the other medium: the format doesn't matter", () => {
+    expect(isSameWork(book, candidate({ format: "audiobook" }))).toBe(true);
   });
 
   it("rejects a different title, even a longer one that contains it", () => {
     expect(
-      isSameBook(book, candidate({ title: "Good Omens Script Book" })),
+      isSameWork(book, candidate({ title: "Good Omens Script Book" })),
     ).toBe(false);
     expect(
-      isSameBook(
+      isSameWork(
         { ...book, title: "Dune" },
         candidate({ title: "Dune Messiah" }),
       ),
@@ -174,14 +173,14 @@ describe("isSameBook", () => {
   });
 
   it("rejects different, fewer or more authors", () => {
-    expect(isSameBook(book, candidate({ authors: ["Bright Summaries"] }))).toBe(
+    expect(isSameWork(book, candidate({ authors: ["Bright Summaries"] }))).toBe(
       false,
     );
-    expect(isSameBook(book, candidate({ authors: ["Neil Gaiman"] }))).toBe(
+    expect(isSameWork(book, candidate({ authors: ["Neil Gaiman"] }))).toBe(
       false,
     );
     expect(
-      isSameBook(
+      isSameWork(
         book,
         candidate({ authors: [...candidate().authors, "Someone"] }),
       ),
@@ -189,11 +188,11 @@ describe("isSameBook", () => {
   });
 
   it("never matches when the page's title or authors are unknown", () => {
-    expect(isSameBook({ ...book, title: "" }, candidate({ title: "" }))).toBe(
+    expect(isSameWork({ ...book, title: "" }, candidate({ title: "" }))).toBe(
       false,
     );
     expect(
-      isSameBook({ ...book, authors: [] }, candidate({ authors: [] })),
+      isSameWork({ ...book, authors: [] }, candidate({ authors: [] })),
     ).toBe(false);
   });
 });
@@ -349,29 +348,6 @@ describe("parseSearchResults details", () => {
     );
 
     expect(ebook.price).toBe("37,89 zł");
-  });
-});
-
-describe("isSameWork", () => {
-  const goodOmens: Book = {
-    format: "ebook",
-    slug: "good-omens",
-    language: "en",
-    title: "Good Omens",
-    authors: ["Neil Gaiman", "Terry Pratchett"],
-  };
-  const audiobook = parseSearchResults(results)[2];
-
-  it("matches the same title and authors in the other medium, which isSameBook does not", () => {
-    expect(audiobook.format).toBe("audiobook");
-    expect(isSameWork(goodOmens, audiobook)).toBe(true);
-    expect(isSameBook(goodOmens, audiobook)).toBe(false);
-  });
-
-  it("does not match another work", () => {
-    const analysis = parseSearchResults(results)[3];
-
-    expect(isSameWork(goodOmens, analysis)).toBe(false);
   });
 });
 

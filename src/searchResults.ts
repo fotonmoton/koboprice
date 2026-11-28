@@ -144,9 +144,9 @@ const normalize = (text: string) =>
 const authorsKey = (authors: string[]) =>
   authors.map(normalize).filter(Boolean).sort().join("|");
 
-// Identifies a book regardless of its edition: the same format, title and
-// authors (see isSameBook). Null when the title or authors are unknown, which
-// also means the book can't be searched for.
+// Identifies a book regardless of its edition: its format, and its title and
+// authors the way isSameWork compares them. Null when the title or authors are
+// unknown, which also means the book can't be searched for.
 export const bookKey = (book: Book): string | null => {
   const title = normalize(book.title);
   const authors = authorsKey(book.authors);
@@ -154,8 +154,10 @@ export const bookKey = (book: Book): string | null => {
   return title && authors ? `${book.format}:${title}|${authors}` : null;
 };
 
-// Is this result the same work as `book` (the same title and authors), in
-// whatever medium? Deliberately strict, like isSameBook.
+// Is this result the same work as `book`: the same title and the same
+// authors, in whatever medium? Deliberately strict. A result that doesn't match
+// is skipped, so the worst case is a store reported as "not found", never the
+// price of a different book.
 export const isSameWork = (book: Book, result: SearchResult) => {
   const title = normalize(book.title);
   const authors = authorsKey(book.authors);
@@ -167,10 +169,3 @@ export const isSameWork = (book: Book, result: SearchResult) => {
     authorsKey(result.authors) === authors
   );
 };
-
-// Is this result another edition of `book`? Deliberately strict: the same
-// format, the same title and the same authors. A result that doesn't match is
-// skipped, so the worst case is a store reported as "not found", never the
-// price of a different book.
-export const isSameBook = (book: Book, result: SearchResult) =>
-  result.format === book.format && isSameWork(book, result);

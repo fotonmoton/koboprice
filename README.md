@@ -22,7 +22,9 @@ to most expensive.
 3. Click **Load prices**. Every store is checked, and the button and the
    progress bar show how far it is
 4. Stores appear as their prices arrive, cheapest first, with the price
-   converted to USD and the store's own price under its name
+   converted to USD and the store's own price under its name. A store that
+   sells the book in several editions, or as an audiobook too, opens a list
+   of them
 5. Click a store to open that page of the book
 6. Change your billing address to the cheapest country and check out
 

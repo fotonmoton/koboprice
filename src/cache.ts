@@ -19,7 +19,7 @@ type Dated<T> = T & { cachedAt: string };
 export type CachedSearch = {
   // the editions of the book the store prices, in either medium
   offers: EditionOffer[];
-  // pages of the results that couldn't be read (so the lists above may lack
+  // pages of the results that couldn't be read (so the offers above may lack
   // what was on them); empty when the search is complete
   missingPages: number[];
 };
@@ -143,7 +143,7 @@ export const cacheSearch = (
   persist();
 };
 
-// The offers of a book that any store's search has listed today, one per
+// The offers of a book that any store's search has found today, one per
 // edition (the first one seen).
 export const getKnownOffers = (bookKey: string): EditionOffer[] => {
   const prefix = `${bookKey}@`;

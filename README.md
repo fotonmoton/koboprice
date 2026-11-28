@@ -1,9 +1,8 @@
-
 # :dollar: Kobo Price
 
 Compare ebook and audiobook prices across all Kobo country stores.
 
-![example](./img/example.gif)
+![The Kobo Price panel open on a book page](./img/example.png)
 
 ## Installation
 
@@ -19,14 +18,19 @@ USD using today's exchange rate, and displays them sorted from cheapest
 to most expensive.
 
 1. Go to any ebook or audiobook page on kobo.com
-2. Click the **PRICES** button in the bottom of the screen
-3. A panel expands showing a country list with checkboxes — deselect
-   countries you don't care about
-4. Click **Load prices** and wait for all prices to load (progress is
-   shown as a percentage)
-5. The list is sorted by converted USD price — click any country name
-   to open that store's page for the book
+2. Click the **Prices** button at the bottom right of the screen
+3. Click **Load prices**. Every store is checked, and the button and the
+   progress bar show how far it is
+4. Stores appear as their prices arrive, cheapest first, with the price
+   converted to USD and the store's own price under its name
+5. Click a store to open that page of the book
 6. Change your billing address to the cheapest country and check out
+
+If a store can't be checked (Kobo sometimes limits lookups), its row says
+why and has its own **Retry**. The **?** button explains why prices differ
+by country and how to check a store by hand.
+
+Needs Chrome 88 or Firefox 109 or newer.
 
 ## Build
 
@@ -38,4 +42,13 @@ npm run bundle           # build dist/index.js
 npm run build-ext        # build the web extension archive
 npm run build-userscript # build the userscript
 npm run build-all        # run all three above
+```
+
+While working on it:
+
+```sh
+npm test                 # run the tests
+npm run typecheck        # check the types
+npm run lint             # check and fix the code style
+npm run watch            # rebuild on changes and run Firefox with the extension
 ```

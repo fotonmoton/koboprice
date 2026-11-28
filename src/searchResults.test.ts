@@ -7,6 +7,7 @@ import {
   isSameBook,
   isSameWork,
   parseSearchResults,
+  resultPages,
 } from "./searchResults";
 
 const page = (html: string) =>
@@ -355,5 +356,40 @@ describe("isSameWork", () => {
     const analysis = parseSearchResults(results)[3];
 
     expect(isSameWork(goodOmens, analysis)).toBe(false);
+  });
+});
+
+describe("resultPages", () => {
+  const line = (text: string) =>
+    page(`<main><p data-testid="total-results-search">${text}</p></main>`);
+
+  it("counts the pages from the line above the results", () => {
+    expect(resultPages(line("Showing 1 - 12 of 42 Results"))).toBe(4);
+    expect(resultPages(line("Showing 1 - 12 of 28 Results"))).toBe(3);
+  });
+
+  it("counts a page that is exactly full as one", () => {
+    expect(resultPages(line("Showing 1 - 12 of 12 Results"))).toBe(1);
+    expect(resultPages(line("Showing 1 - 5 of 5 Results"))).toBe(1);
+  });
+
+  it("reads the line in other languages", () => {
+    expect(
+      resultPages(line("Es werden 1 \u2013 12 von 23 Ergebnissen angezeigt")),
+    ).toBe(2);
+    expect(resultPages(line("Wyświetlanie 1 \u2013 12 z 30 wyników"))).toBe(3);
+  });
+
+  it("reads totals with thousands separators", () => {
+    expect(resultPages(line("Showing 1 - 12 of 1,234 Results"))).toBe(103);
+    expect(
+      resultPages(line("Es werden 1 \u2013 12 von 1.234 Ergebnissen")),
+    ).toBe(103);
+  });
+
+  it("says one page when there is no line, or it can't be read", () => {
+    expect(resultPages(page("<main></main>"))).toBe(1);
+    expect(resultPages(line("No results"))).toBe(1);
+    expect(resultPages(line("Showing 0 of 0"))).toBe(1);
   });
 });

@@ -138,4 +138,13 @@ describe("urls", () => {
       "https://www.kobo.com/au/en/search?query=Good%20Omens%20Neil%20Gaiman%20%26%20Terry",
     );
   });
+
+  it("builds the url of a later page of the results", () => {
+    expect(searchPageUrl("au", "en", "Good Omens", 1)).toBe(
+      "https://www.kobo.com/au/en/search?query=Good%20Omens",
+    );
+    expect(searchPageUrl("au", "en", "Good Omens", 3)).toBe(
+      "https://www.kobo.com/au/en/search?query=Good%20Omens&pagenumber=3",
+    );
+  });
 });

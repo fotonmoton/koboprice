@@ -63,5 +63,13 @@ export const readBook = (page: ParentNode, pathname: string): Book | null => {
 export const bookPageUrl = (store: string, book: Book) =>
   `${ORIGIN}/${store}/${book.language}/${book.format}/${book.slug}`;
 
-export const searchPageUrl = (store: string, language: string, query: string) =>
-  `${ORIGIN}/${store}/${language}/search?query=${encodeURIComponent(query)}`;
+// A page of a store's search results (the first when `page` is left out).
+export const searchPageUrl = (
+  store: string,
+  language: string,
+  query: string,
+  page = 1,
+) =>
+  `${ORIGIN}/${store}/${language}/search?query=${encodeURIComponent(query)}${
+    page > 1 ? `&pagenumber=${page}` : ""
+  }`;

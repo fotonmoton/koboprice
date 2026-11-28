@@ -72,6 +72,27 @@ const authorsOf = (container: Element) => {
   return [...new Set(names.filter(Boolean))];
 };
 
+const TOTAL = '[data-testid="total-results-search"]';
+
+// How many pages of results a search has, from the line above the results:
+// "Showing 1 - 12 of 42 Results" (in the store's language, e.g. "Es werden
+// 1 – 12 von 23 Ergebnissen angezeigt"). Its numbers are where the page
+// starts and ends and how many results there are in all, whatever the
+// language. 1 when the line isn't there.
+export const resultPages = (page: ParentNode) => {
+  const numbers = (page.querySelector(TOTAL)?.textContent ?? "").match(
+    /\d+(?:[.,\u00a0\u202f ]\d{3})*/g,
+  );
+  if (!numbers || numbers.length < 3) return 1;
+
+  const [start, end, total] = numbers
+    .slice(0, 3)
+    .map((n) => Number(n.replace(/\D/g, "")));
+  const perPage = end - start + 1;
+
+  return perPage > 0 && total > 0 ? Math.ceil(total / perPage) : 1;
+};
+
 const textOf = (element: Element | null | undefined) =>
   clean(element?.textContent) || undefined;
 

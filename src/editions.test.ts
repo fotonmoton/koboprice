@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Book } from "./book";
-import { findEditions } from "./editions";
+import { findEditions, knownEditions } from "./editions";
 import { fetchDocument } from "./fetchDocument";
 
 vi.mock("./fetchDocument", () => ({ fetchDocument: vi.fn() }));
@@ -32,30 +32,48 @@ const resultsPage = (
     "text/html",
   );
 
+const listing = (...slugs: string[]) =>
+  resultsPage(
+    slugs.map((slug) => ({
+      path: `/pl/en/ebook/${slug}`,
+      title: "Good Omens",
+    })),
+  );
+
+// Searches are remembered for the day, so each test searches its own store.
+let counter = 0;
+const freshStore = () => `store${counter++}`;
+
 describe("findEditions", () => {
+  beforeAll(() => {
+    const data = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => data.get(key) ?? null,
+      setItem: (key: string, value: string) => void data.set(key, value),
+    });
+  });
+
   beforeEach(() => {
     vi.mocked(fetchDocument).mockReset();
   });
 
   it("searches the store for the title and authors", async () => {
     vi.mocked(fetchDocument).mockResolvedValue(resultsPage([]));
+    const store = freshStore();
 
-    await findEditions("au", book);
+    await findEditions(store, book);
 
     expect(fetchDocument).toHaveBeenCalledWith(
-      "https://www.kobo.com/au/en/search?query=Good%20Omens%20Neil%20Gaiman%20Terry%20Pratchett",
+      `https://www.kobo.com/${store}/en/search?query=Good%20Omens%20Neil%20Gaiman%20Terry%20Pratchett`,
     );
   });
 
   it("returns the slugs of the editions of this book", async () => {
     vi.mocked(fetchDocument).mockResolvedValue(
-      resultsPage([
-        { path: "/pl/en/ebook/good-omens-1", title: "Good Omens" },
-        { path: "/pl/en/ebook/good-omens", title: "Good Omens" },
-      ]),
+      listing("good-omens-1", "good-omens"),
     );
 
-    expect(await findEditions("pl", book)).toEqual([
+    expect(await findEditions(freshStore(), book)).toEqual([
       "good-omens-1",
       "good-omens",
     ]);
@@ -78,22 +96,115 @@ describe("findEditions", () => {
       ]),
     );
 
-    expect(await findEditions("pl", book)).toEqual(["good-omens-1"]);
+    expect(await findEditions(freshStore(), book)).toEqual(["good-omens-1"]);
   });
 
   it("finds nothing when the search page doesn't exist", async () => {
     vi.mocked(fetchDocument).mockResolvedValue(null);
-    expect(await findEditions("pl", book)).toEqual([]);
+    expect(await findEditions(freshStore(), book)).toEqual([]);
   });
 
   it("doesn't search for a book whose title or authors are unknown", async () => {
-    expect(await findEditions("pl", { ...book, title: "" })).toEqual([]);
-    expect(await findEditions("pl", { ...book, authors: [] })).toEqual([]);
+    const store = freshStore();
+
+    expect(await findEditions(store, { ...book, title: "" })).toEqual([]);
+    expect(await findEditions(store, { ...book, authors: [] })).toEqual([]);
     expect(fetchDocument).not.toHaveBeenCalled();
   });
 
   it("rejects when the search can't be loaded", async () => {
     vi.mocked(fetchDocument).mockRejectedValue(new Error("HTTP 429"));
-    await expect(findEditions("pl", book)).rejects.toThrow("HTTP 429");
+    await expect(findEditions(freshStore(), book)).rejects.toThrow("HTTP 429");
+  });
+
+  describe("remembering searches", () => {
+    it("searches a store only once for a book", async () => {
+      vi.mocked(fetchDocument).mockResolvedValue(listing("good-omens-1"));
+      const store = freshStore();
+
+      const first = await findEditions(store, book);
+      const second = await findEditions(store, book);
+
+      expect(second).toEqual(first);
+      expect(fetchDocument).toHaveBeenCalledTimes(1);
+    });
+
+    it("doesn't search again from another edition's page", async () => {
+      vi.mocked(fetchDocument).mockResolvedValue(listing("good-omens-1"));
+      const store = freshStore();
+
+      await findEditions(store, book);
+      await findEditions(store, { ...book, slug: "good-omens-1" });
+
+      expect(fetchDocument).toHaveBeenCalledTimes(1);
+    });
+
+    it("remembers a search that found nothing", async () => {
+      vi.mocked(fetchDocument).mockResolvedValue(listing());
+      const store = freshStore();
+
+      await findEditions(store, book);
+      expect(await findEditions(store, book)).toEqual([]);
+      expect(fetchDocument).toHaveBeenCalledTimes(1);
+    });
+
+    it("searches again after a search that failed", async () => {
+      const store = freshStore();
+      vi.mocked(fetchDocument).mockRejectedValueOnce(new Error("HTTP 429"));
+      await expect(findEditions(store, book)).rejects.toThrow("HTTP 429");
+
+      vi.mocked(fetchDocument).mockResolvedValue(listing("good-omens-1"));
+      expect(await findEditions(store, book)).toEqual(["good-omens-1"]);
+    });
+
+    it("searches each book separately", async () => {
+      vi.mocked(fetchDocument).mockResolvedValue(listing());
+      const store = freshStore();
+
+      await findEditions(store, book);
+      await findEditions(store, {
+        ...book,
+        title: "Other",
+        authors: ["Someone"],
+      });
+
+      expect(fetchDocument).toHaveBeenCalledTimes(2);
+    });
+  });
+});
+
+describe("knownEditions", () => {
+  const other: Book = {
+    ...book,
+    title: "Neverwhere",
+    authors: ["Neil Gaiman"],
+    slug: "neverwhere",
+  };
+
+  beforeEach(() => {
+    vi.mocked(fetchDocument).mockReset();
+  });
+
+  it("lists the editions that searches in any store have found", async () => {
+    vi.mocked(fetchDocument).mockResolvedValueOnce(
+      listing("good-omens-1", "good-omens"),
+    );
+    await findEditions(freshStore(), other);
+    await findEditions(freshStore(), book);
+
+    vi.mocked(fetchDocument).mockResolvedValueOnce(listing("good-omens-2"));
+    await findEditions(freshStore(), book);
+
+    expect(knownEditions(book)).toEqual(
+      expect.arrayContaining(["good-omens-1", "good-omens", "good-omens-2"]),
+    );
+  });
+
+  it("knows nothing about a book that wasn't searched", () => {
+    expect(knownEditions({ ...book, title: "Never Searched" })).toEqual([]);
+  });
+
+  it("knows nothing about a book that can't be searched", () => {
+    expect(knownEditions({ ...book, title: "" })).toEqual([]);
   });
 });

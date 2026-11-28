@@ -2,10 +2,13 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Book } from "./book";
 import { bookPriceFor } from "./bookPriceFor";
 import type { Country } from "./countries";
-import { findEditions } from "./editions";
+import { findEditions, knownEditions } from "./editions";
 import { extractPrice } from "./extractPrice";
 
-vi.mock("./editions", () => ({ findEditions: vi.fn() }));
+vi.mock("./editions", () => ({
+  findEditions: vi.fn(),
+  knownEditions: vi.fn(),
+}));
 vi.mock("./extractPrice", () => ({ extractPrice: vi.fn() }));
 vi.mock("./rates", () => ({ getRate: vi.fn(async () => 4) }));
 
@@ -30,7 +33,9 @@ const url = (countryCode: string, slug: string) =>
 const pages = (prices: Record<string, string>) =>
   vi.mocked(extractPrice).mockImplementation(async (u) => prices[u] ?? null);
 
-// Each test uses its own store: the cache outlives a single test.
+const pagesRead = () => vi.mocked(extractPrice).mock.calls.map(([u]) => u);
+
+// Each test uses its own store: prices are remembered for the day.
 describe("bookPriceFor", () => {
   beforeAll(() => {
     const data = new Map<string, string>();
@@ -44,139 +49,193 @@ describe("bookPriceFor", () => {
     vi.mocked(extractPrice).mockReset();
     vi.mocked(findEditions).mockReset();
     vi.mocked(findEditions).mockResolvedValue([]);
+    vi.mocked(knownEditions).mockReset();
+    vi.mocked(knownEditions).mockReturnValue([]);
   });
 
-  it("converts the price of the page's own edition to USD", async () => {
-    pages({ [url("pl", "some-book")]: "31,21 zł" });
+  describe("the page's own edition comes first", () => {
+    it("converts its price to USD", async () => {
+      pages({ [url("pl", "some-book")]: "31,21 zł" });
 
-    expect(await bookPriceFor(store("pl"), book)).toEqual({
-      status: "loaded",
-      url: url("pl", "some-book"),
-      localPrice: "31,21 zł",
-      usd: { intValue: 780, formatted: "$7.80" },
+      expect(await bookPriceFor(store("pl"), book)).toEqual({
+        status: "loaded",
+        url: url("pl", "some-book"),
+        localPrice: "31,21 zł",
+        usd: { intValue: 780, formatted: "$7.80" },
+      });
+    });
+
+    it("needs neither a search nor other editions when it has a price", async () => {
+      vi.mocked(knownEditions).mockReturnValue(["some-book-1"]);
+      pages({
+        [url("de", "some-book")]: "37,89 zł",
+        [url("de", "some-book-1")]: "32,01 zł",
+      });
+
+      const price = await bookPriceFor(store("de"), book);
+
+      expect(price).toMatchObject({ url: url("de", "some-book") });
+      expect(pagesRead()).toEqual([url("de", "some-book")]);
+      expect(findEditions).not.toHaveBeenCalled();
     });
   });
 
-  it("searches the store for the book's editions", async () => {
-    pages({});
-    await bookPriceFor(store("at"), book);
+  describe("when the own edition has no price in the store", () => {
+    it("tries editions other stores' searches found, without searching", async () => {
+      vi.mocked(knownEditions).mockReturnValue(["some-book-1"]);
+      pages({ [url("fr", "some-book-1")]: "26,06 zł" });
 
-    expect(findEditions).toHaveBeenCalledWith("at", book);
-  });
-
-  it("shows the cheapest of several editions and links to it", async () => {
-    vi.mocked(findEditions).mockResolvedValue(["some-book-1"]);
-    pages({
-      [url("de", "some-book")]: "37,89 zł", // $9.47
-      [url("de", "some-book-1")]: "32,01 zł", // $8.00
+      expect(await bookPriceFor(store("fr"), book)).toMatchObject({
+        status: "loaded",
+        url: url("fr", "some-book-1"),
+      });
+      expect(findEditions).not.toHaveBeenCalled();
     });
 
-    const price = await bookPriceFor(store("de"), book);
+    it("searches the store as the last resort", async () => {
+      vi.mocked(findEditions).mockResolvedValue(["some-book-2"]);
+      pages({ [url("it", "some-book-2")]: "10,00 zł" });
 
-    expect(price).toMatchObject({
-      status: "loaded",
-      url: url("de", "some-book-1"),
-      usd: { intValue: 800 },
-    });
-  });
-
-  it("keeps the page's own edition when it is the cheapest", async () => {
-    vi.mocked(findEditions).mockResolvedValue(["some-book-1"]);
-    pages({
-      [url("fr", "some-book")]: "28,00 zł",
-      [url("fr", "some-book-1")]: "32,01 zł",
+      expect(await bookPriceFor(store("it"), book)).toMatchObject({
+        status: "loaded",
+        url: url("it", "some-book-2"),
+      });
+      expect(findEditions).toHaveBeenCalledWith("it", book);
     });
 
-    expect(await bookPriceFor(store("fr"), book)).toMatchObject({
-      url: url("fr", "some-book"),
+    it("reads an edition's page only once", async () => {
+      vi.mocked(knownEditions).mockReturnValue(["some-book", "some-book-1"]);
+      vi.mocked(findEditions).mockResolvedValue(["some-book-1", "some-book-2"]);
+      pages({});
+
+      await bookPriceFor(store("es"), book);
+
+      expect(pagesRead()).toEqual([
+        url("es", "some-book"),
+        url("es", "some-book-1"),
+        url("es", "some-book-2"),
+      ]);
     });
-  });
 
-  it("finds the price on another edition when the page's own isn't sold", async () => {
-    vi.mocked(findEditions).mockResolvedValue(["some-book-1"]);
-    pages({ [url("au", "some-book-1")]: "26,06 zł" });
+    it("takes the first edition that has a price", async () => {
+      vi.mocked(knownEditions).mockReturnValue(["a", "b"]);
+      pages({ [url("nl", "a")]: "40,00 zł", [url("nl", "b")]: "10,00 zł" });
 
-    expect(await bookPriceFor(store("au"), book)).toMatchObject({
-      status: "loaded",
-      url: url("au", "some-book-1"),
+      expect(await bookPriceFor(store("nl"), book)).toMatchObject({
+        url: url("nl", "a"),
+      });
     });
-  });
 
-  it("still checks the page's own edition when the search doesn't list it", async () => {
-    vi.mocked(findEditions).mockResolvedValue([]);
-    pages({ [url("it", "some-book")]: "10,00 zł" });
+    it("reports not-found, linking to the own edition, when nothing has a price", async () => {
+      vi.mocked(knownEditions).mockReturnValue(["some-book-1"]);
+      vi.mocked(findEditions).mockResolvedValue(["some-book-2"]);
+      pages({});
 
-    expect((await bookPriceFor(store("it"), book)).status).toBe("loaded");
-  });
-
-  it("reads each edition once even if the search lists the page's own", async () => {
-    vi.mocked(findEditions).mockResolvedValue(["some-book", "some-book-1"]);
-    pages({});
-
-    await bookPriceFor(store("es"), book);
-
-    expect(vi.mocked(extractPrice).mock.calls.map(([u]) => u)).toEqual([
-      url("es", "some-book"),
-      url("es", "some-book-1"),
-    ]);
-  });
-
-  it("reports not-found, linking to the own edition, when none has a price", async () => {
-    vi.mocked(findEditions).mockResolvedValue(["some-book-1"]);
-    pages({});
-
-    expect(await bookPriceFor(store("nl"), book)).toEqual({
-      status: "not-found",
-      url: url("nl", "some-book"),
+      expect(await bookPriceFor(store("at"), book)).toEqual({
+        status: "not-found",
+        url: url("at", "some-book"),
+      });
     });
   });
 
-  it("looks at a bounded number of editions", async () => {
-    vi.mocked(findEditions).mockResolvedValue(["a", "b", "c", "d", "e", "f"]);
-    pages({});
+  describe("limits", () => {
+    it("reads a bounded number of pages per store", async () => {
+      vi.mocked(knownEditions).mockReturnValue(["a", "b", "c", "d", "e", "f"]);
+      pages({});
 
-    await bookPriceFor(store("be"), book);
+      await bookPriceFor(store("be"), book);
 
-    expect(extractPrice).toHaveBeenCalledTimes(4);
-  });
-
-  it("answers from the cache the second time", async () => {
-    pages({ [url("pt", "some-book")]: "31,21 zł" });
-    await bookPriceFor(store("pt"), book);
-    vi.mocked(extractPrice).mockClear();
-    vi.mocked(findEditions).mockClear();
-
-    expect((await bookPriceFor(store("pt"), book)).status).toBe("loaded");
-    expect(extractPrice).not.toHaveBeenCalled();
-    expect(findEditions).not.toHaveBeenCalled();
-  });
-
-  it("caches per store and per book", async () => {
-    pages({
-      [url("ro", "some-book")]: "31,21 zł",
-      [url("ro", "other-book")]: "10,00 zł",
-    });
-    const first = await bookPriceFor(store("ro"), book);
-    const other = await bookPriceFor(store("ro"), {
-      ...book,
-      slug: "other-book",
+      expect(extractPrice).toHaveBeenCalledTimes(4);
     });
 
-    expect(first).toMatchObject({ url: url("ro", "some-book") });
-    expect(other).toMatchObject({ url: url("ro", "other-book") });
+    it("doesn't search once the limit is reached", async () => {
+      vi.mocked(knownEditions).mockReturnValue(["a", "b", "c", "d"]);
+      pages({});
+
+      await bookPriceFor(store("lu"), book);
+
+      expect(findEditions).not.toHaveBeenCalled();
+    });
   });
 
-  it("lets a failed lookup through and doesn't cache it", async () => {
-    vi.mocked(extractPrice).mockRejectedValueOnce(new Error("HTTP 503"));
-    await expect(bookPriceFor(store("fi"), book)).rejects.toThrow("HTTP 503");
+  describe("remembering", () => {
+    it("reads an edition's page once a day", async () => {
+      pages({ [url("pt", "some-book")]: "31,21 zł" });
+      await bookPriceFor(store("pt"), book);
+      vi.mocked(extractPrice).mockClear();
 
-    pages({ [url("fi", "some-book")]: "15,99 zł" });
-    expect((await bookPriceFor(store("fi"), book)).status).toBe("loaded");
+      expect((await bookPriceFor(store("pt"), book)).status).toBe("loaded");
+      expect(extractPrice).not.toHaveBeenCalled();
+      expect(findEditions).not.toHaveBeenCalled();
+    });
+
+    it("remembers that an edition isn't sold in a store", async () => {
+      pages({});
+      await bookPriceFor(store("ro"), book);
+      vi.mocked(extractPrice).mockClear();
+
+      expect((await bookPriceFor(store("ro"), book)).status).toBe("not-found");
+      expect(extractPrice).not.toHaveBeenCalled();
+    });
+
+    it("reuses prices when the book is opened from another edition's page", async () => {
+      vi.mocked(findEditions).mockResolvedValue(["some-book-1"]);
+      pages({ [url("fi", "some-book-1")]: "15,99 zł" });
+      await bookPriceFor(store("fi"), book);
+      vi.mocked(extractPrice).mockClear();
+      vi.mocked(findEditions).mockClear();
+
+      const price = await bookPriceFor(store("fi"), {
+        ...book,
+        slug: "some-book-1",
+      });
+
+      expect(price).toMatchObject({
+        status: "loaded",
+        url: url("fi", "some-book-1"),
+      });
+      expect(extractPrice).not.toHaveBeenCalled();
+      expect(findEditions).not.toHaveBeenCalled();
+    });
+
+    it("keeps stores and books apart", async () => {
+      pages({
+        [url("ee", "some-book")]: "31,21 zł",
+        [url("ee", "other-book")]: "10,00 zł",
+      });
+
+      const first = await bookPriceFor(store("ee"), book);
+      const other = await bookPriceFor(store("ee"), {
+        ...book,
+        slug: "other-book",
+      });
+
+      expect(first).toMatchObject({ url: url("ee", "some-book") });
+      expect(other).toMatchObject({ url: url("ee", "other-book") });
+    });
   });
 
-  it("fails when the search can't be loaded, instead of guessing", async () => {
-    vi.mocked(findEditions).mockRejectedValueOnce(new Error("HTTP 429"));
-    await expect(bookPriceFor(store("se"), book)).rejects.toThrow("HTTP 429");
-    expect(extractPrice).not.toHaveBeenCalled();
+  describe("failures", () => {
+    it("lets a failed page read through and doesn't remember it", async () => {
+      vi.mocked(extractPrice).mockRejectedValueOnce(new Error("HTTP 503"));
+      await expect(bookPriceFor(store("se"), book)).rejects.toThrow("HTTP 503");
+
+      pages({ [url("se", "some-book")]: "15,99 zł" });
+      expect((await bookPriceFor(store("se"), book)).status).toBe("loaded");
+    });
+
+    it("fails when the search can't be loaded, instead of guessing", async () => {
+      vi.mocked(findEditions).mockRejectedValueOnce(new Error("HTTP 429"));
+      pages({});
+
+      await expect(bookPriceFor(store("cy"), book)).rejects.toThrow("HTTP 429");
+    });
+
+    it("doesn't search when the own edition's page can't be loaded", async () => {
+      vi.mocked(extractPrice).mockRejectedValueOnce(new Error("HTTP 503"));
+
+      await expect(bookPriceFor(store("mt"), book)).rejects.toThrow("HTTP 503");
+      expect(findEditions).not.toHaveBeenCalled();
+    });
   });
 });

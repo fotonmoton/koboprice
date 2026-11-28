@@ -86,6 +86,16 @@ const normalize = (text: string) =>
 const authorsKey = (authors: string[]) =>
   authors.map(normalize).filter(Boolean).sort().join("|");
 
+// Identifies a book regardless of its edition: the same format, title and
+// authors (see isSameBook). Null when the title or authors are unknown, which
+// also means the book can't be searched for.
+export const bookKey = (book: Book): string | null => {
+  const title = normalize(book.title);
+  const authors = authorsKey(book.authors);
+
+  return title && authors ? `${book.format}:${title}|${authors}` : null;
+};
+
 // Is this result another edition of `book`? Deliberately strict: the same
 // format, the same title and the same authors. A result that doesn't match is
 // skipped, so the worst case is a store reported as "not found", never the

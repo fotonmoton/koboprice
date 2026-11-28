@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import type { Book } from "./book";
 import type { SearchResult } from "./searchResults";
-import { isSameBook, parseSearchResults } from "./searchResults";
+import { bookKey, isSameBook, parseSearchResults } from "./searchResults";
 
 const page = (html: string) =>
   new DOMParser().parseFromString(html, "text/html");
@@ -189,5 +189,44 @@ describe("isSameBook", () => {
     expect(
       isSameBook({ ...book, authors: [] }, candidate({ authors: [] })),
     ).toBe(false);
+  });
+});
+
+describe("bookKey", () => {
+  const book: Book = {
+    format: "ebook",
+    slug: "good-omens",
+    language: "en",
+    title: "Good Omens",
+    authors: ["Neil Gaiman", "Terry Pratchett"],
+  };
+
+  it("is the same for every edition of a book, whatever its page", () => {
+    expect(bookKey({ ...book, slug: "good-omens-1", language: "pl" })).toBe(
+      bookKey(book),
+    );
+  });
+
+  it("ignores case, punctuation and the order of the authors", () => {
+    expect(
+      bookKey({
+        ...book,
+        title: "GOOD  OMENS!",
+        authors: ["Terry Pratchett", "Neil Gaiman"],
+      }),
+    ).toBe(bookKey(book));
+  });
+
+  it("tells books and formats apart", () => {
+    expect(bookKey({ ...book, title: "Neverwhere" })).not.toBe(bookKey(book));
+    expect(bookKey({ ...book, authors: ["Neil Gaiman"] })).not.toBe(
+      bookKey(book),
+    );
+    expect(bookKey({ ...book, format: "audiobook" })).not.toBe(bookKey(book));
+  });
+
+  it("is null when the title or authors are unknown", () => {
+    expect(bookKey({ ...book, title: "" })).toBeNull();
+    expect(bookKey({ ...book, authors: [] })).toBeNull();
   });
 });

@@ -1,16 +1,26 @@
-import type { CacheablePrice } from "./bookPriceFor";
 import type { Rates } from "./rates";
 
-// Prices and rates are only valid for the day they were fetched, so the
-// cache holds nothing else: entries from other days are dropped on load.
-// Bump CACHE_VERSION whenever the stored shape changes; older data is ignored.
+// Everything cached is only valid for the day it was fetched, so entries from
+// other days are dropped on load. Bump CACHE_VERSION whenever the stored shape
+// changes; older data is ignored.
+//
+// What is kept, in the smallest pieces that don't change during the day:
+//  - the price of one edition in one store (or that it isn't sold there)
+//  - which editions of a book one store's search listed
+//  - the exchange rates
+// Which store is cheapest, and where to link, is worked out from these.
 const CACHE_KEY = "KOBOPRICE";
-const CACHE_VERSION = 2;
+const CACHE_VERSION = 3;
+
+type Dated<T> = T & { cachedAt: string };
 
 type CacheState = {
   version: number;
-  books: Record<string, { cachedAt: string; price: CacheablePrice }>;
-  rates: { cachedAt: string; rates: Rates } | null;
+  // key: "<store>:<format>:<slug>"; null: the edition has no price there
+  prices: Record<string, Dated<{ price: string | null }>>;
+  // key: "<book key>@<store>"
+  searches: Record<string, Dated<{ slugs: string[] }>>;
+  rates: Dated<{ rates: Rates }> | null;
 };
 
 // Local calendar day as yyyy-mm-dd.
@@ -22,19 +32,28 @@ export const today = () => {
 
 const empty = (): CacheState => ({
   version: CACHE_VERSION,
-  books: {},
+  prices: {},
+  searches: {},
   rates: null,
 });
+
+const fromToday = <T extends { cachedAt: string }>(
+  entries: Record<string, T> | undefined,
+  day: string,
+) =>
+  Object.fromEntries(
+    Object.entries(entries ?? {}).filter(([, entry]) => entry.cachedAt === day),
+  );
 
 const read = (): CacheState => {
   try {
     const stored = JSON.parse(localStorage.getItem(CACHE_KEY) ?? "null");
     if (stored?.version === CACHE_VERSION) {
       const day = today();
-      const books = Object.entries<CacheState["books"][string]>(stored.books);
       return {
         version: CACHE_VERSION,
-        books: Object.fromEntries(books.filter(([, b]) => b.cachedAt === day)),
+        prices: fromToday(stored.prices, day),
+        searches: fromToday(stored.searches, day),
         rates: stored.rates?.cachedAt === day ? stored.rates : null,
       };
     }
@@ -60,13 +79,54 @@ const persist = () => {
   }
 };
 
-// `key` identifies a book in a store, e.g. "pl:ebook:some-book"
-export const getBookPrice = (key: string): CacheablePrice | undefined =>
-  current().books[key]?.price;
+const priceKey = (store: string, format: string, slug: string) =>
+  `${store}:${format}:${slug}`;
 
-export const cacheBookPrice = (key: string, price: CacheablePrice) => {
-  current().books[key] = { cachedAt: today(), price };
+// The price text of an edition in a store, null when it has none there, and
+// undefined when we don't know yet.
+export const getEditionPrice = (
+  store: string,
+  format: string,
+  slug: string,
+): string | null | undefined =>
+  current().prices[priceKey(store, format, slug)]?.price;
+
+export const cacheEditionPrice = (
+  store: string,
+  format: string,
+  slug: string,
+  price: string | null,
+) => {
+  current().prices[priceKey(store, format, slug)] = {
+    cachedAt: today(),
+    price,
+  };
   persist();
+};
+
+// `bookKey` identifies a book regardless of the edition (see bookKey()).
+const searchKey = (bookKey: string, store: string) => `${bookKey}@${store}`;
+
+export const getSearch = (bookKey: string, store: string) =>
+  current().searches[searchKey(bookKey, store)]?.slugs;
+
+export const cacheSearch = (
+  bookKey: string,
+  store: string,
+  slugs: string[],
+) => {
+  current().searches[searchKey(bookKey, store)] = { cachedAt: today(), slugs };
+  persist();
+};
+
+// The editions of a book that any store's search has listed today.
+export const getKnownEditions = (bookKey: string): string[] => {
+  const prefix = `${bookKey}@`;
+  const slugs = Object.entries(current().searches)
+    .filter(([key]) => key.startsWith(prefix))
+    .flatMap(([, entry]) => entry.slugs);
+
+  return [...new Set(slugs)];
 };
 
 export const getRates = (): Rates | undefined => current().rates?.rates;

@@ -2,11 +2,13 @@ import type { Book } from "./book";
 import { searchPageUrl } from "./book";
 import { cacheSearch, getKnownEditions, getSearch } from "./cache";
 import { fetchDocument } from "./fetchDocument";
+import { guardedSearch } from "./searchGuard";
 import { bookKey, isSameBook, parseSearchResults } from "./searchResults";
 
 // Slugs of the editions of `book` that a store lists, found by searching the
 // store for the book's title and authors. A store is searched once a day for a
-// book. Rejects when the search can't be loaded.
+// book. Searches go through the search guard. Rejects when the search can't be
+// loaded.
 export const findEditions = async (
   store: string,
   book: Book,
@@ -18,7 +20,9 @@ export const findEditions = async (
   if (cached) return cached;
 
   const query = [book.title, ...book.authors].join(" ");
-  const page = await fetchDocument(searchPageUrl(store, book.language, query));
+  const page = await guardedSearch(() =>
+    fetchDocument(searchPageUrl(store, book.language, query)),
+  );
 
   const slugs = page
     ? parseSearchResults(page)

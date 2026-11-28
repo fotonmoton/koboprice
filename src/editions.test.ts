@@ -3,8 +3,14 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Book } from "./book";
 import { findEditions, knownEditions } from "./editions";
 import { fetchDocument } from "./fetchDocument";
+import { LookupError } from "./lookupError";
+import { guardedSearch } from "./searchGuard";
 
 vi.mock("./fetchDocument", () => ({ fetchDocument: vi.fn() }));
+// the guard has its own tests; here it just runs the search
+vi.mock("./searchGuard", () => ({
+  guardedSearch: vi.fn((search: () => unknown) => search()),
+}));
 
 const book: Book = {
   format: "ebook",
@@ -170,6 +176,49 @@ describe("findEditions", () => {
 
       expect(fetchDocument).toHaveBeenCalledTimes(2);
     });
+  });
+});
+
+describe("searching through the search guard", () => {
+  beforeEach(() => {
+    vi.mocked(fetchDocument).mockReset();
+    vi.mocked(guardedSearch).mockClear();
+  });
+
+  it("sends a search through the guard", async () => {
+    vi.mocked(fetchDocument).mockResolvedValue(listing("good-omens-1"));
+
+    await findEditions(freshStore(), book);
+
+    expect(guardedSearch).toHaveBeenCalledTimes(1);
+  });
+
+  it("doesn't bother the guard for a search it remembers", async () => {
+    vi.mocked(fetchDocument).mockResolvedValue(listing("good-omens-1"));
+    const store = freshStore();
+
+    await findEditions(store, book);
+    await findEditions(store, book);
+
+    expect(guardedSearch).toHaveBeenCalledTimes(1);
+  });
+
+  it("fails the store when the guard refuses, without searching", async () => {
+    vi.mocked(guardedSearch).mockRejectedValueOnce(new LookupError("blocked"));
+
+    await expect(findEditions(freshStore(), book)).rejects.toMatchObject({
+      kind: "blocked",
+    });
+    expect(fetchDocument).not.toHaveBeenCalled();
+  });
+
+  it("searches again once the guard lets it", async () => {
+    const store = freshStore();
+    vi.mocked(guardedSearch).mockRejectedValueOnce(new LookupError("blocked"));
+    await expect(findEditions(store, book)).rejects.toThrow();
+
+    vi.mocked(fetchDocument).mockResolvedValue(listing("good-omens-1"));
+    expect(await findEditions(store, book)).toEqual(["good-omens-1"]);
   });
 });
 

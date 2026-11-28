@@ -268,4 +268,16 @@
   .kp-offer-usd {
     @apply text-[15px] font-semibold group-data-[best]/offer:text-kp-red-text;
   }
+
+  /* ---- a store that isn't looked up yet ---- */
+
+  .kp-skeleton {
+    @apply flex w-full animate-kp-pulse items-center gap-3 px-3.5 py-3 motion-reduce:animate-none;
+  }
+  .kp-skeleton-chip {
+    @apply size-9 flex-none rounded-full bg-kp-raised;
+  }
+  .kp-skeleton-bar {
+    @apply block rounded-[6px] bg-kp-raised;
+  }
 }

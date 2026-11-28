@@ -41,6 +41,14 @@ const store = (
   offers,
 });
 
+const waiting = (countryCode: string): StoreRow => ({
+  countryCode,
+  countryName: countryCode.toUpperCase(),
+  currencyCode: "usd",
+  url: `https://example.test/${countryCode}`,
+  retrying: false,
+});
+
 const host = document.createElement("div");
 document.body.appendChild(host);
 
@@ -121,5 +129,30 @@ describe("PricePanel groups", () => {
 
     await act(() => triggers()[1].click());
     expect(expanded()).toEqual(["false", "false"]);
+  });
+});
+
+describe("PricePanel skeletons", () => {
+  const rows = [
+    store("pl", 700),
+    ...["de", "fr", "it", "es", "nl", "se", "no", "dk"].map(waiting),
+  ];
+
+  it("shows up to six placeholders for stores not looked up yet while loading", async () => {
+    await show("loading", rows);
+
+    expect(host.querySelectorAll(".kp-skeleton")).toHaveLength(6);
+  });
+
+  it("shows only as many as there are stores left", async () => {
+    await show("loading", [store("pl", 700), waiting("de"), waiting("fr")]);
+
+    expect(host.querySelectorAll(".kp-skeleton")).toHaveLength(2);
+  });
+
+  it("shows none once everything is loaded", async () => {
+    await show("done", rows);
+
+    expect(host.querySelectorAll(".kp-skeleton")).toHaveLength(0);
   });
 });

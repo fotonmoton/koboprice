@@ -6,6 +6,7 @@ import type { Offer } from "./PriceGroup";
 import { PriceGroup } from "./PriceGroup";
 import { PriceRow } from "./PriceRow";
 import { ScrollList } from "./ScrollList";
+import { SkeletonRow } from "./SkeletonRow";
 
 const IconButton = ({
   label,
@@ -38,6 +39,9 @@ export const PANEL_ID = "kp-panel";
 // The list is only there while loading and once loaded.
 export const showsList = (state: LoadState) =>
   state === "loading" || state === "done";
+
+// How many placeholder rows follow the loaded ones while loading.
+const SKELETONS = 6;
 
 // A store row, with the offers to list in it when it has several.
 type PanelRow = StoreRow & { offers?: Offer[] };
@@ -137,6 +141,11 @@ export const PricePanel = ({
               />
             ),
           )}
+          {state === "loading" &&
+            Array.from(
+              { length: Math.min(SKELETONS, rows.length - looked.length) },
+              (_, i) => <SkeletonRow key={`skeleton-${i}`} />,
+            )}
         </ScrollList>
       )}
     </div>

@@ -3,6 +3,7 @@
   "description": "Compare ebook & audiobook prices across all Kobo stores, sorted and converted to USD.",
   "version": "1.5.1",
   "manifest_version": 3,
+  "minimum_chrome_version": "88",
   "content_scripts": [
     {
       "js": ["dist/index.js"],
@@ -16,6 +17,7 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "koboprice@tertyshny.dev",
+      "strict_min_version": "109.0",
       "data_collection_permissions": {
         "required": ["none"]
       }

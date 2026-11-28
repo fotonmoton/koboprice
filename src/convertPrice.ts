@@ -1,6 +1,15 @@
 import currency from "currency.js";
 
-export const convertPrice = async (price, curr, rate) => {
+export type ConvertedPrice = {
+  intValue: number;
+  formatted: string;
+};
+
+export const convertPrice = async (
+  price: string,
+  curr: string,
+  rate: number,
+): Promise<ConvertedPrice> => {
   l("rate for", curr, "is", rate);
 
   let useVedic = false;

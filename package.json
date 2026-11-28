@@ -6,15 +6,16 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "typecheck": "tsc --noEmit",
     "lint": "biome check --write",
-    "bundle": "esbuild lib/index.js --bundle --minify --sourcemap --target=chrome58,firefox57,safari15 --outfile=dist/index.js",
+    "bundle": "esbuild src/index.tsx --bundle --minify --sourcemap --target=chrome58,firefox57,safari15 --outfile=dist/index.js",
     "watch-bundle": "npm run bundle -- --watch",
     "watch-ext": "web-ext run --start-url https://www.kobo.com/ww/en/ebook/foundation-the-foundation-trilogy-book-1-1",
     "watch": "concurrently npm:watch-bundle npm:watch-ext",
     "build-userscript": "cat userscript/koboprice.meta.js dist/index.js > userscript/koboprice.user.js",
     "build-ext": "web-ext build --ignore-files \"ui/**\"",
     "build-all": "npm run bundle && npm run build-userscript && rm -rf web-ext-artifacts && npm run build-ext",
-    "build-source": "zip -r koboprice-source.zip manifest.json package.json package-lock.json biome.json README.md icons/ img/ lib/ userscript/koboprice.meta.js -x '*/.*'"
+    "build-source": "zip -r koboprice-source.zip manifest.json package.json package-lock.json tsconfig.json biome.json README.md icons/ img/ src/ userscript/koboprice.meta.js -x '*/.*'"
   },
   "author": "",
   "license": "ISC",

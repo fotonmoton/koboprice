@@ -1,6 +1,7 @@
 import { CheckIcon, RotateCwIcon, TagsIcon } from "./icons";
 import { PANEL_ID } from "./PricePanel";
 import type { PillState } from "./pill";
+import { pillAriaLabel } from "./pill";
 
 // The collapsed button. Its round "lead" is a stack of one circle per state
 // that cross-fade (the button's data-s picks the visible one), followed by a
@@ -11,7 +12,6 @@ const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 type TriggerPillProps = {
   state: PillState;
   open: boolean;
-  ariaLabel: string;
   // 0..1
   progress: number;
   // the cheapest store, shown once everything is loaded
@@ -22,7 +22,6 @@ type TriggerPillProps = {
 export const TriggerPill = ({
   state,
   open,
-  ariaLabel,
   progress,
   best,
   onClick,
@@ -42,7 +41,7 @@ export const TriggerPill = ({
       data-s={state}
       aria-expanded={open}
       aria-controls={PANEL_ID}
-      aria-label={ariaLabel}
+      aria-label={pillAriaLabel(state, state === "loading" ? label : best?.usd)}
       onClick={onClick}
     >
       <span class="relative size-8 flex-none rounded-full">

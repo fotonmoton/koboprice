@@ -83,7 +83,14 @@ export const PricePanel = ({
 
         {(state === "loading" || state === "done") && (
           <>
-            <div class="kp-progress">
+            <div
+              class="kp-progress"
+              role="progressbar"
+              aria-label="Loading prices"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progress * 100)}
+            >
               <div
                 class="kp-progress-bar"
                 style={{ transform: `scaleX(${progress})` }}

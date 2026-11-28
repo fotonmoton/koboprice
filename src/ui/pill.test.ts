@@ -30,9 +30,21 @@ describe("pillState", () => {
 });
 
 describe("pillAriaLabel", () => {
+  it("names the button, and tells the progress or the best price", () => {
+    expect(pillAriaLabel("idle")).toBe("Kobo prices");
+    expect(pillAriaLabel("loading", "62%")).toBe("Kobo prices, loading 62%");
+    expect(pillAriaLabel("done", "$7.43")).toBe("Kobo prices, cheapest $7.43");
+  });
+
+  it("says when nothing was found, or the load failed", () => {
+    expect(pillAriaLabel("done")).toBe("Kobo prices, no prices found");
+    expect(pillAriaLabel("error")).toBe(
+      "Kobo prices, couldn't load, press to retry",
+    );
+  });
+
   it("says when the book is in the library", () => {
-    expect(pillAriaLabel(false)).toBe("Kobo prices");
-    expect(pillAriaLabel(true)).toBe(
+    expect(pillAriaLabel("owned")).toBe(
       "Kobo prices, this book is in your library",
     );
   });

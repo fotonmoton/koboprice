@@ -50,7 +50,7 @@ export const PriceRow = ({ row, best, onRetry }: PriceRowProps) => {
         target="_blank"
         rel="noopener"
         data-best={best ? "" : undefined}
-        aria-label={`${countryName} ${price.usd.formatted}, open store`}
+        aria-label={`${countryName} ${price.usd.formatted}, open store in a new tab`}
       >
         {chip}
         <span class="kp-row-text">
@@ -71,7 +71,7 @@ export const PriceRow = ({ row, best, onRetry }: PriceRowProps) => {
       href={url}
       target="_blank"
       rel="noopener"
-      aria-label={`${countryName}, no price found, open store`}
+      aria-label={`${countryName}, no price found, open store in a new tab`}
     >
       {chip}
       <span class="kp-row-text">

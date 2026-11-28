@@ -98,7 +98,7 @@ export const PriceGroup = ({
                 target="_blank"
                 rel="noopener"
                 data-best={best && offer === cheapest ? "" : undefined}
-                aria-label={`${countryName}, ${offer.edition}, ${offer.medium}, ${offer.usd.formatted}, open store`}
+                aria-label={`${countryName}, ${offer.edition}, ${offer.medium}, ${offer.usd.formatted}, open store in a new tab`}
               >
                 <span class="kp-row-text">
                   <span class="kp-offer-name">{offer.edition}</span>

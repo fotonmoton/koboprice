@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from "preact/hooks";
 import type { Book } from "../book";
 import { usePrices } from "../usePrices";
 import { PricePanel, showsList } from "./PricePanel";
-import { bestRow, pillAriaLabel, pillState } from "./pill";
+import { bestRow, pillState } from "./pill";
 import { TriggerPill } from "./TriggerPill";
 import { useDismiss } from "./useDismiss";
 import { useInLibrary } from "./useInLibrary";
@@ -37,7 +37,6 @@ export const App = ({ book }: { book: Book }) => {
         <TriggerPill
           state={pillState(state, owned)}
           open={open}
-          ariaLabel={pillAriaLabel(owned)}
           progress={progress}
           best={
             best && bestPrice

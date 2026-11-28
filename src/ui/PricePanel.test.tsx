@@ -2,9 +2,8 @@
 import { render } from "preact";
 import { act } from "preact/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { PricedOffer } from "../bookPriceFor";
 import type { StoreRow } from "../usePrices";
-import type { Offer } from "./PriceGroup";
-import { cheapestOffer } from "./PriceGroup";
 import { PricePanel } from "./PricePanel";
 
 const usd = (cents: number) => ({
@@ -12,21 +11,26 @@ const usd = (cents: number) => ({
   formatted: `$${(cents / 100).toFixed(2)}`,
 });
 
-const offer = (id: string, cents: number): Offer => ({
-  id,
-  edition: `Edition ${id}`,
-  medium: "Ebook",
+const offer = (
+  id: string,
+  cents: number,
+  format: "ebook" | "audiobook" = "ebook",
+): PricedOffer => ({
+  slug: id,
+  format,
+  label: `Edition ${id}`,
+  price: `${cents / 100} zł`,
   url: `https://example.test/${id}`,
-  localPrice: `${cents / 100} zł`,
   usd: usd(cents),
 });
 
-// a looked-up store; `offers` makes it a group in the list
+// A looked-up store. Its offers make it a group in the list when it has
+// several; they come cheapest first, the book's own medium first.
 const store = (
   countryCode: string,
   cents: number,
-  offers?: Offer[],
-): StoreRow & { offers?: Offer[] } => ({
+  offers: PricedOffer[] = [],
+): StoreRow => ({
   countryCode,
   countryName: countryCode.toUpperCase(),
   currencyCode: "usd",
@@ -37,10 +41,9 @@ const store = (
     url: `https://example.test/${countryCode}`,
     localPrice: `${cents / 100}`,
     usd: usd(cents),
-    offers: [],
+    offers,
     missingPages: [],
   },
-  offers,
 });
 
 const waiting = (countryCode: string): StoreRow => ({
@@ -88,12 +91,6 @@ afterEach(() => {
   render(null, host);
 });
 
-describe("cheapestOffer", () => {
-  it("picks the offer with the lowest price", () => {
-    expect(cheapestOffer([offer("a", 900), offer("b", 700)]).id).toBe("b");
-  });
-});
-
 describe("PricePanel groups", () => {
   it("shows a store with one price (or no offers listed) as a plain link", async () => {
     await show("done", [store("pl", 700), store("de", 800, [offer("a", 800)])]);
@@ -104,7 +101,7 @@ describe("PricePanel groups", () => {
 
   it("shows a store with several offers as a group with its cheapest price", async () => {
     await show("done", [
-      store("pl", 700, [offer("a", 900), offer("b", 700), offer("c", 1200)]),
+      store("pl", 700, [offer("b", 700), offer("a", 900), offer("c", 1200)]),
     ]);
 
     const [trigger] = triggers();
@@ -115,7 +112,7 @@ describe("PricePanel groups", () => {
 
   it("opens the cheapest store's group first, and marks its cheapest offer", async () => {
     await show("done", [
-      store("pl", 700, [offer("a", 900), offer("b", 700)]),
+      store("pl", 700, [offer("b", 700), offer("a", 900)]),
       store("de", 800, [offer("c", 800), offer("d", 1000)]),
     ]);
 
@@ -131,7 +128,7 @@ describe("PricePanel groups", () => {
 
   it("keeps one group open at a time, and closes an open one when clicked", async () => {
     await show("done", [
-      store("pl", 700, [offer("a", 900), offer("b", 700)]),
+      store("pl", 700, [offer("b", 700), offer("a", 900)]),
       store("de", 800, [offer("c", 800), offer("d", 1000)]),
     ]);
     const expanded = () =>
@@ -142,6 +139,56 @@ describe("PricePanel groups", () => {
 
     await act(() => triggers()[1].click());
     expect(expanded()).toEqual(["false", "false"]);
+  });
+});
+
+describe("PricePanel offers", () => {
+  const mixed = store("pl", 700, [
+    offer("book-1", 700),
+    offer("book-2", 900),
+    offer("audio-1", 500, "audiobook"),
+  ]);
+
+  it("names each offer by its edition and its medium, with both prices", async () => {
+    await show("done", [mixed]);
+
+    const links = [...host.querySelectorAll<HTMLAnchorElement>(".kp-offer")];
+    expect(links.map((a) => a.textContent)).toEqual([
+      "Edition book-1Ebook$7.007 zł",
+      "Edition book-2Ebook$9.009 zł",
+      "Edition audio-1Audiobook$5.005 zł",
+    ]);
+  });
+
+  it("counts the offers of both mediums", async () => {
+    await show("done", [mixed]);
+
+    expect(triggers()[0].textContent).toContain("3 prices");
+  });
+
+  it("marks the book's own medium's cheapest offer, even when the other medium is cheaper", async () => {
+    await show("done", [mixed]);
+
+    const marked = [...host.querySelectorAll(".kp-offer[data-best]")];
+    expect(marked.map((a) => a.getAttribute("href"))).toEqual([
+      "https://example.test/book-1",
+    ]);
+  });
+
+  it("describes an offer to a screen reader by store, edition, medium and price", async () => {
+    await show("done", [mixed]);
+
+    const [, , audiobook] = [...host.querySelectorAll(".kp-offer")];
+    expect(audiobook.getAttribute("aria-label")).toBe(
+      "PL, Edition audio-1, Audiobook, $5.00, open store in a new tab",
+    );
+  });
+
+  it("keeps a store with one offer a plain row", async () => {
+    await show("done", [store("de", 800, [offer("only", 800)])]);
+
+    expect(triggers()).toHaveLength(0);
+    expect(host.querySelectorAll("a.kp-row")).toHaveLength(1);
   });
 });
 

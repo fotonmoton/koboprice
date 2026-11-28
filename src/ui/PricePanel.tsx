@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { LoadState, StoreRow } from "../usePrices";
 import { HelpSheet } from "./HelpSheet";
 import { CircleHelpIcon, RefreshCwIcon, XIcon } from "./icons";
-import type { Offer } from "./PriceGroup";
 import { PriceGroup } from "./PriceGroup";
 import { PriceRow } from "./PriceRow";
 import { ScrollList } from "./ScrollList";
@@ -51,14 +50,11 @@ export const showsList = (state: LoadState) =>
 // How many placeholder rows follow the loaded ones while loading.
 const SKELETONS = 6;
 
-// A store row, with the offers to list in it when it has several.
-type PanelRow = StoreRow & { offers?: Offer[] };
-
 type PricePanelProps = {
   state: LoadState;
   // 0..1
   progress: number;
-  rows: PanelRow[];
+  rows: StoreRow[];
   onLoad: () => void;
   onRetry: (countryCode: string) => void;
   onClose: () => void;
@@ -159,12 +155,11 @@ export const PricePanel = ({
         {showsList(state) && (
           <ScrollList step={ROW_PITCH * 3}>
             {looked.map((row) =>
-              row.price?.status === "loaded" &&
-              (row.offers?.length ?? 0) > 1 ? (
+              row.price?.status === "loaded" && row.price.offers.length > 1 ? (
                 <PriceGroup
                   key={row.countryCode}
                   row={row}
-                  offers={row.offers ?? []}
+                  offers={row.price.offers}
                   best={row === best}
                   open={row.countryCode === openCode}
                   onToggle={() =>

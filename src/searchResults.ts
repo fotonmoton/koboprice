@@ -1,0 +1,93 @@
+import type { Book, BookFormat } from "./book";
+
+export type SearchResult = {
+  format: BookFormat;
+  slug: string;
+  title: string;
+  authors: string[];
+};
+
+const TITLE_LINK = 'a[data-testid="title"]';
+const AUTHOR_LINK = 'a[href*="/author/"]';
+const RESULT_PATH = /\/(ebook|audiobook)\/([^/?#]+)/;
+
+const clean = (text: string | null | undefined) =>
+  (text ?? "").replace(/\s+/g, " ").trim();
+
+const pathOf = (link: Element) =>
+  (link.getAttribute("href") ?? "").split("?")[0];
+
+// A product shows up more than once in the results (a variant per screen
+// size), so its container is the biggest block that only holds this product's
+// title links.
+const productContainer = (link: Element) => {
+  let container = link;
+
+  for (let parent = link.parentElement; parent; parent = parent.parentElement) {
+    const products = new Set(
+      [...parent.querySelectorAll(TITLE_LINK)].map(pathOf),
+    );
+    if (products.size > 1) break;
+    container = parent;
+  }
+
+  return container;
+};
+
+// The books on a Kobo search results page, in the order shown. The
+// "also available as audiobook" links inside a result are other products and
+// aren't results themselves.
+export const parseSearchResults = (page: ParentNode): SearchResult[] => {
+  const results: SearchResult[] = [];
+  const seen = new Set<string>();
+
+  for (const link of page.querySelectorAll(TITLE_LINK)) {
+    const match = pathOf(link).match(RESULT_PATH);
+    if (!match || seen.has(match[0])) continue;
+    seen.add(match[0]);
+
+    const names = [...productContainer(link).querySelectorAll(AUTHOR_LINK)].map(
+      (author) => clean(author.textContent),
+    );
+
+    results.push({
+      format: match[1] as BookFormat,
+      slug: match[2],
+      title: clean(link.textContent),
+      authors: [...new Set(names.filter(Boolean))],
+    });
+  }
+
+  return results;
+};
+
+// Same text apart from case, accents, punctuation and spacing.
+const normalize = (text: string) =>
+  text
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/['’‘`´]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+// The same people, in any order.
+const authorsKey = (authors: string[]) =>
+  authors.map(normalize).filter(Boolean).sort().join("|");
+
+// Is this result another edition of `book`? Deliberately strict: the same
+// format, the same title and the same authors. A result that doesn't match is
+// skipped, so the worst case is a store reported as "not found", never the
+// price of a different book.
+export const isSameBook = (book: Book, result: SearchResult) => {
+  const title = normalize(book.title);
+  const authors = authorsKey(book.authors);
+
+  return (
+    title !== "" &&
+    authors !== "" &&
+    result.format === book.format &&
+    normalize(result.title) === title &&
+    authorsKey(result.authors) === authors
+  );
+};

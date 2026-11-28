@@ -9,6 +9,7 @@ export type SearchResult = {
 
 const TITLE_LINK = 'a[data-testid="title"]';
 const AUTHOR_LINK = 'a[href*="/author/"]';
+const AUTHORS_BLOCK = '[data-testid="authors"]';
 const RESULT_PATH = /\/(ebook|audiobook)\/([^/?#]+)/;
 
 const clean = (text: string | null | undefined) =>
@@ -34,6 +35,20 @@ const productContainer = (link: Element) => {
   return container;
 };
 
+// The people a result lists as authors. The block that lists them is read when
+// there is one, because the rest of a result can link other people too (an
+// audiobook's narrator, for one); otherwise every author link in the result.
+const authorsOf = (container: Element) => {
+  const links = (root: ParentNode) => [...root.querySelectorAll(AUTHOR_LINK)];
+  const block = container.querySelector(AUTHORS_BLOCK);
+  const listed = block ? links(block) : [];
+  const names = (listed.length > 0 ? listed : links(container)).map((link) =>
+    clean(link.textContent),
+  );
+
+  return [...new Set(names.filter(Boolean))];
+};
+
 // The books on a Kobo search results page, in the order shown. The
 // "also available as audiobook" links inside a result are other products and
 // aren't results themselves.
@@ -46,15 +61,11 @@ export const parseSearchResults = (page: ParentNode): SearchResult[] => {
     if (!match || seen.has(match[0])) continue;
     seen.add(match[0]);
 
-    const names = [...productContainer(link).querySelectorAll(AUTHOR_LINK)].map(
-      (author) => clean(author.textContent),
-    );
-
     results.push({
       format: match[1] as BookFormat,
       slug: match[2],
       title: clean(link.textContent),
-      authors: [...new Set(names.filter(Boolean))],
+      authors: authorsOf(productContainer(link)),
     });
   }
 

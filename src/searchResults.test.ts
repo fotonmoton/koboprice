@@ -16,6 +16,7 @@ const result = (
   title: string,
   authors: string[],
   related?: string,
+  narrator?: string,
 ) => {
   const inner = `
     <a data-testid="title" href="https://www.kobo.com${path}?sId=abc&cPos=1">${title}</a>
@@ -25,6 +26,7 @@ const result = (
           `<a href="/author/${a.toLowerCase().replace(/\W+/g, "-")}">${a}</a>`,
       )
       .join(", ")}</div>
+    ${narrator ? `<p>Narrated by <a href="/author/${narrator.toLowerCase().replace(/\W+/g, "-")}">${narrator}</a></p>` : ""}
     ${related ? `<p data-testid="book-card-related-item">also available as <a data-testid="book-card-related-item-link" href="${related}">audiobook</a></p>` : ""}`;
   return `
     <div data-testid="book-card-search-result-items">
@@ -78,6 +80,28 @@ describe("parseSearchResults", () => {
       `<a data-testid="title" href="/us/en/series/foo">A Series</a>`,
     );
     expect(parseSearchResults(html)).toEqual([]);
+  });
+
+  it("reads the authors from their own block, not a narrator linked elsewhere in the result", () => {
+    const html = page(
+      result(
+        "/pl/en/audiobook/some-book-2",
+        "Some Book",
+        ["Ann Author"],
+        undefined,
+        "Nick Narrator",
+      ),
+    );
+    expect(parseSearchResults(html)[0].authors).toEqual(["Ann Author"]);
+  });
+
+  it("falls back to every author link in a result without an authors block", () => {
+    const html = page(`
+      <div>
+        <a data-testid="title" href="/pl/en/ebook/some-book">Some Book</a>
+        <p><a href="/author/ann-author">Ann Author</a></p>
+      </div>`);
+    expect(parseSearchResults(html)[0].authors).toEqual(["Ann Author"]);
   });
 
   it("copes with a page without results", () => {

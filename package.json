@@ -5,7 +5,7 @@
   "description": "find lowest price on Kobo",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "biome check --write",
     "bundle": "esbuild src/index.tsx --bundle --minify --sourcemap --target=chrome58,firefox57,safari15 --outfile=dist/index.js",

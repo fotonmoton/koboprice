@@ -238,9 +238,9 @@ describe("bookKey", () => {
 });
 
 // What a result shows besides its title, as kobo.com renders it (trimmed from
-// real pages, 2026-11-28): the price in a span next to its "Price" label, the
-// year and language, the series, and for an audiobook the narrator, whether
-// it is abridged and how long it is.
+// real pages, 2026-11-28): the price in a span next to its "Price" label and
+// the year. It has more that isn't read: the language, the series, and an
+// audiobook's narrator, whether it is abridged and how long it is.
 const detailed = (path: string, details: string) => `
   <div data-testid="book-card-search-result-items">
     <div data-testid="search-result-widget">
@@ -279,22 +279,15 @@ const audiobookDetails = `
   </div>`;
 
 describe("parseSearchResults details", () => {
-  it("reads an ebook's price, year, language and series", () => {
+  it("reads an ebook's price and year", () => {
     const [ebook] = parseSearchResults(
       page(detailed("/pl/en/ebook/foundation-1", ebookDetails)),
     );
 
-    expect(ebook).toMatchObject({
-      price: "37,89 zł",
-      year: "2018",
-      language: "EN",
-      series: "The Foundation Trilogy",
-    });
-    expect(ebook.narrators).toBeUndefined();
-    expect(ebook.length).toBeUndefined();
+    expect(ebook).toMatchObject({ price: "37,89 zł", year: "2018" });
   });
 
-  it("reads an audiobook's narrators, whether it is abridged and its length", () => {
+  it("reads an audiobook's price and year", () => {
     const [audiobook] = parseSearchResults(
       page(detailed("/us/en/audiobook/foundation-2", audiobookDetails)),
     );
@@ -303,12 +296,7 @@ describe("parseSearchResults details", () => {
       format: "audiobook",
       price: "$22.99 USD",
       year: "2010",
-      language: "EN",
-      narrators: ["Scott Brick", "Jane Doe"],
-      abridgement: "Unabridged",
-      length: "8 hours 38 min",
     });
-    expect(audiobook.series).toBeUndefined();
   });
 
   it("leaves out what a result doesn't show", () => {
@@ -318,8 +306,6 @@ describe("parseSearchResults details", () => {
 
     expect(bare.price).toBeUndefined();
     expect(bare.year).toBeUndefined();
-    expect(bare.series).toBeUndefined();
-    expect(bare.narrators).toBeUndefined();
   });
 
   it("reads the price to pay when the result also shows an old price", () => {

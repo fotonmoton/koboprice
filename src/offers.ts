@@ -7,35 +7,19 @@ export type EditionOffer = {
   // identifies the edition in the store's address
   slug: string;
   format: BookFormat;
-  // what sets this edition apart from the others, e.g. "2018 · The Foundation
-  // Trilogy" or "Scott Brick · 8 h 38 min · Unabridged"
+  // what sets this edition apart from the others, e.g. "2018 · Foundation"
   label: string;
   // as the store shows it
   price: string;
 };
 
-// "8 hours 38 min" -> "8 h 38 min" (other languages are left as they are)
-const shortLength = (length: string | undefined) =>
-  length?.replace(/\bhours?\b/g, "h");
-
-// Editions of a book are told apart by what a result shows: for an ebook its
-// year and series, for an audiobook who reads it, for how long, and whether
-// it is cut down.
-export const editionLabel = (result: SearchResult) => {
-  const parts =
-    result.format === "audiobook"
-      ? [
-          result.narrators?.join(", "),
-          shortLength(result.length),
-          result.abridgement,
-        ]
-      : [result.year, result.series];
-
-  return parts.filter(Boolean).join(" · ") || result.year || "Edition";
-};
+// Editions of a book are told apart by what a result shows: when it came out,
+// and its title.
+export const editionLabel = (result: SearchResult) =>
+  [result.year, result.title].filter(Boolean).join(" · ") || "Edition";
 
 // The offers a store's search results hold for `book`: its editions in either
-// medium that the store sells (a result without a price isn't sold there).
+// medium that the results give a price.
 // The medium of `book` comes first; within each medium the store's own order
 // is kept.
 export const offersOf = (

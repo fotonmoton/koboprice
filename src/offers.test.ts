@@ -11,7 +11,7 @@ const book: Book = {
   authors: ["Isaac Asimov"],
 };
 
-// the results of a store's search for Foundation (Worldwide, 2026-11-28)
+// the results of a store's search for Foundation (Worldwide, 2026-11-29)
 const result = (fields: Partial<SearchResult>): SearchResult => ({
   format: "ebook",
   slug: "foundation",
@@ -24,79 +24,50 @@ const trilogy = result({
   slug: "foundation-the-foundation-trilogy-book-1-1",
   price: "$5.49 USD",
   year: "2018",
-  series: "The Foundation Trilogy",
 });
 const classic = result({
   slug: "foundation-5",
   price: "$8.49 USD",
   year: "2004",
-  series: "Foundation",
 });
 const brick = result({
   format: "audiobook",
   slug: "foundation-apple-series-tie-in-edition",
   price: "$22.00 USD",
   year: "2010",
-  series: "Foundation",
-  narrators: ["Scott Brick"],
-  abridgement: "Unabridged",
-  length: "8 hours 38 min",
 });
 const hope = result({
   format: "audiobook",
   slug: "foundation-the-greatest-science-fiction-series",
   price: "$19.86 USD",
-  narrators: ["William Hope"],
-  abridgement: "Unabridged",
-  length: "8 hours 56 min",
+  year: "2019",
 });
 
 describe("editionLabel", () => {
-  it("tells an ebook by its year and series", () => {
-    expect(editionLabel(trilogy)).toBe("2018 · The Foundation Trilogy");
+  it("tells an edition by its year and title, an ebook and an audiobook alike", () => {
+    expect(editionLabel(trilogy)).toBe("2018 · Foundation");
     expect(editionLabel(classic)).toBe("2004 · Foundation");
+    expect(editionLabel(brick)).toBe("2010 · Foundation");
+    expect(editionLabel(hope)).toBe("2019 · Foundation");
   });
 
-  it("uses what an ebook has when it lacks the year or the series", () => {
-    expect(editionLabel(result({ year: "2018" }))).toBe("2018");
-    expect(editionLabel(result({ series: "Dune" }))).toBe("Dune");
+  it("leaves out what the result doesn't show", () => {
+    expect(editionLabel(result({}))).toBe("Foundation");
+    expect(editionLabel(result({ year: "2018" }))).toBe("2018 · Foundation");
   });
 
-  it("tells an audiobook by its narrators, length and whether it is abridged", () => {
-    expect(editionLabel(brick)).toBe("Scott Brick · 8 h 38 min · Unabridged");
-    expect(
-      editionLabel(
-        result({
-          format: "audiobook",
-          narrators: ["Scott Brick", "Jane Doe"],
-          length: "1 hour 5 min",
-        }),
-      ),
-    ).toBe("Scott Brick, Jane Doe · 1 h 5 min");
-  });
-
-  it("leaves a length in another language as it is", () => {
-    expect(
-      editionLabel(result({ format: "audiobook", length: "8 Std. 38 Min." })),
-    ).toBe("8 Std. 38 Min.");
-  });
-
-  it("falls back to the year, then to a plain word", () => {
-    expect(editionLabel(result({ format: "audiobook", year: "2010" }))).toBe(
-      "2010",
-    );
-    expect(editionLabel(result({ format: "audiobook" }))).toBe("Edition");
-    expect(editionLabel(result({}))).toBe("Edition");
+  it("falls back to a plain word when it shows nothing at all", () => {
+    expect(editionLabel(result({ title: "" }))).toBe("Edition");
   });
 });
 
 describe("offersOf", () => {
-  it("lists the editions the store sells with their prices and labels", () => {
+  it("lists the editions the results price, with their prices and labels", () => {
     expect(offersOf(book, [trilogy, classic])).toEqual([
       {
         slug: "foundation-the-foundation-trilogy-book-1-1",
         format: "ebook",
-        label: "2018 · The Foundation Trilogy",
+        label: "2018 · Foundation",
         price: "$5.49 USD",
       },
       {
@@ -108,10 +79,10 @@ describe("offersOf", () => {
     ]);
   });
 
-  it("skips an edition the store lists without a price", () => {
-    const unsold = result({ slug: "foundation-1", year: "2018" });
+  it("skips an edition whose result has no price", () => {
+    const unpriced = result({ slug: "foundation-1", year: "2018" });
 
-    expect(offersOf(book, [unsold, classic]).map((o) => o.slug)).toEqual([
+    expect(offersOf(book, [unpriced, classic]).map((o) => o.slug)).toEqual([
       "foundation-5",
     ]);
   });

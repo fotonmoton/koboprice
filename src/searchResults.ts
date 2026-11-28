@@ -12,14 +12,6 @@ export type SearchResult = {
   price?: string;
   // the year it was published, e.g. "2018"
   year?: string;
-  // the language's code, e.g. "EN"
-  language?: string;
-  // the series it belongs to, e.g. "The Foundation Trilogy"
-  series?: string;
-  // audiobooks only
-  narrators?: string[];
-  abridgement?: string;
-  length?: string;
 };
 
 const TITLE_LINK = 'a[data-testid="title"]';
@@ -30,10 +22,6 @@ const RESULT_PATH = /\/(ebook|audiobook)\/([^/?#]+)/;
 const PRICING = '[data-testid$="-pricing"]';
 // (sic: Kobo's own spelling)
 const YEAR = '[data-testid="book-card-pulication-year"] p';
-const LANGUAGE = '[data-testid="book-card-language-iso"] p';
-const SERIES = 'dd[data-testid="series-product-type-and-number"]';
-const NARRATORS = '[data-testid="narrators"]';
-const AUDIOBOOK_TYPE = '[data-testid="audiobook-type"] p';
 
 const clean = (text: string | null | undefined) =>
   (text ?? "").replace(/\s+/g, " ").trim();
@@ -116,16 +104,6 @@ const priceOf = (container: Element) => {
   }
 };
 
-const narratorsOf = (container: Element) => {
-  const links =
-    container
-      .querySelector(NARRATORS)
-      ?.parentElement?.querySelectorAll("dd a") ?? [];
-  const names = [...links].map(textOf).filter((name) => name !== undefined);
-
-  return names.length > 0 ? names : undefined;
-};
-
 // The books on a Kobo search results page, in the order shown. The
 // "also available as audiobook" links inside a result are other products and
 // aren't results themselves.
@@ -139,10 +117,6 @@ export const parseSearchResults = (page: ParentNode): SearchResult[] => {
     seen.add(match[0]);
 
     const container = productContainer(link);
-    const [abridgement, length] = [
-      ...container.querySelectorAll(AUDIOBOOK_TYPE),
-    ].map(textOf);
-
     results.push({
       format: match[1] as BookFormat,
       slug: match[2],
@@ -150,11 +124,6 @@ export const parseSearchResults = (page: ParentNode): SearchResult[] => {
       authors: authorsOf(container),
       price: priceOf(container),
       year: textOf(container.querySelector(YEAR)),
-      language: textOf(container.querySelector(LANGUAGE)),
-      series: textOf(container.querySelector(SERIES)),
-      narrators: narratorsOf(container),
-      abridgement,
-      length,
     });
   }
 

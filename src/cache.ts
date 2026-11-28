@@ -11,7 +11,7 @@ import type { Rates } from "./rates";
 //  - the exchange rates
 // Which store is cheapest, and where to link, is worked out from these.
 const CACHE_KEY = "KOBOPRICE";
-const CACHE_VERSION = 4;
+const CACHE_VERSION = 5;
 
 type Dated<T> = T & { cachedAt: string };
 
@@ -21,6 +21,9 @@ export type CachedSearch = {
   listed: string[];
   // the ones the store sells
   offers: EditionOffer[];
+  // pages of the results that couldn't be read (so the lists above may lack
+  // what was on them); empty when the search is complete
+  missingPages: number[];
 };
 
 type CacheState = {
@@ -121,7 +124,13 @@ export const getSearch = (
   store: string,
 ): CachedSearch | undefined => {
   const entry = current().searches[searchKey(bookKey, store)];
-  return entry && { listed: entry.listed, offers: entry.offers };
+  return (
+    entry && {
+      listed: entry.listed,
+      offers: entry.offers,
+      missingPages: entry.missingPages,
+    }
+  );
 };
 
 export const cacheSearch = (
@@ -133,6 +142,7 @@ export const cacheSearch = (
     cachedAt: today(),
     listed: search.listed,
     offers: search.offers,
+    missingPages: search.missingPages,
   };
   persist();
 };

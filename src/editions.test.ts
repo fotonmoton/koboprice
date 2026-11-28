@@ -4,12 +4,13 @@ import type { Book } from "./book";
 import { knownEditions, searchStore } from "./editions";
 import { fetchDocument } from "./fetchDocument";
 import { LookupError } from "./lookupError";
-import { guardedSearch } from "./searchGuard";
+import { blockSearches, guardedSearch } from "./searchGuard";
 
 vi.mock("./fetchDocument", () => ({ fetchDocument: vi.fn() }));
 // the guard has its own tests; here it just runs the search
 vi.mock("./searchGuard", () => ({
   guardedSearch: vi.fn((search: () => unknown) => search()),
+  blockSearches: vi.fn(),
 }));
 
 const book: Book = {
@@ -31,19 +32,24 @@ type Item = {
   year?: string;
 };
 
-const resultsPage = (items: Item[]) =>
+// `total` is the number of results the search has in all, which says how many
+// pages there are; a page that doesn't say has only itself.
+const resultsPage = (items: Item[], total?: number) =>
   new DOMParser().parseFromString(
-    items
-      .map(
-        (i) => `
+    (total
+      ? `<p data-testid="total-results-search">Showing 1 - 12 of ${total} Results</p>`
+      : "") +
+      items
+        .map(
+          (i) => `
           <div>
             <a data-testid="title" href="${i.path}">${i.title}</a>
             <div>${i.authors ?? authors}</div>
             ${i.year ? `<div data-testid="book-card-pulication-year"><p>${i.year}</p></div>` : ""}
             ${i.price ? `<div data-testid="x-pricing"><div><span><span>Price</span>${i.price}</span></div></div>` : ""}
           </div>`,
-      )
-      .join(""),
+        )
+        .join(""),
     "text/html",
   );
 
@@ -181,12 +187,13 @@ describe("searchStore", () => {
     expect(await searchStore(freshStore(), book)).toEqual({
       listed: [],
       offers: [],
+      missingPages: [],
     });
   });
 
   it("doesn't search for a book whose title or authors are unknown", async () => {
     const store = freshStore();
-    const nothing = { listed: [], offers: [] };
+    const nothing = { listed: [], offers: [], missingPages: [] };
 
     expect(await searchStore(store, { ...book, title: "" })).toEqual(nothing);
     expect(await searchStore(store, { ...book, authors: [] })).toEqual(nothing);
@@ -228,6 +235,7 @@ describe("searchStore", () => {
       expect(await searchStore(store, book)).toEqual({
         listed: [],
         offers: [],
+        missingPages: [],
       });
       expect(fetchDocument).toHaveBeenCalledTimes(1);
     });
@@ -253,6 +261,184 @@ describe("searchStore", () => {
       });
 
       expect(fetchDocument).toHaveBeenCalledTimes(2);
+    });
+  });
+});
+
+describe("searching every page of the results", () => {
+  const item = (slug: string, format = "ebook") => ({
+    path: `/pl/en/${format}/${slug}`,
+    title: "Good Omens",
+    price: "1,00 zł",
+  });
+  const query = "?query=Good%20Omens%20Neil%20Gaiman%20Terry%20Pratchett";
+  const pagesRequested = () =>
+    vi
+      .mocked(fetchDocument)
+      .mock.calls.map(
+        ([url]) => String(url).match(/pagenumber=(\d+)/)?.[1] ?? "1",
+      );
+
+  beforeEach(() => {
+    vi.mocked(fetchDocument).mockReset();
+    vi.mocked(guardedSearch).mockClear();
+    vi.mocked(blockSearches).mockClear();
+  });
+
+  it("reads as many pages as the results have, and puts them together", async () => {
+    vi.mocked(fetchDocument).mockImplementation(async (url) => {
+      const page = String(url).match(/pagenumber=(\d+)/)?.[1] ?? "1";
+      return page === "1"
+        ? resultsPage([item("good-omens-1")], 30)
+        : page === "2"
+          ? resultsPage([item("good-omens-10", "audiobook")])
+          : resultsPage([item("good-omens-2")]);
+    });
+    const store = freshStore();
+
+    const search = await searchStore(store, book);
+
+    expect(pagesRequested()).toEqual(["1", "2", "3"]);
+    expect(fetchDocument).toHaveBeenCalledWith(
+      `https://www.kobo.com/${store}/en/search${query}&pagenumber=3`,
+    );
+    expect(search.listed).toEqual([
+      "good-omens-1",
+      "good-omens-10",
+      "good-omens-2",
+    ]);
+    expect(slugsOf(search)).toEqual([
+      "good-omens-1",
+      "good-omens-2",
+      "good-omens-10",
+    ]);
+  });
+
+  it("reads one page when the results fit on it, or don't say how many there are", async () => {
+    vi.mocked(fetchDocument).mockResolvedValue(
+      resultsPage([item("good-omens-1")], 12),
+    );
+    await searchStore(freshStore(), book);
+    expect(pagesRequested()).toEqual(["1"]);
+
+    vi.mocked(fetchDocument).mockReset();
+    vi.mocked(fetchDocument).mockResolvedValue(resultsPage([item("a")]));
+    await searchStore(freshStore(), book);
+    expect(pagesRequested()).toEqual(["1"]);
+  });
+
+  it("asks for the later pages together, not one after the other", async () => {
+    const release: (() => void)[] = [];
+    vi.mocked(fetchDocument).mockImplementation((url) => {
+      const page = String(url).match(/pagenumber=(\d+)/)?.[1] ?? "1";
+      if (page === "1") return Promise.resolve(resultsPage([item("a")], 36));
+      return new Promise((resolve) =>
+        release.push(() => resolve(resultsPage([item(`b${page}`)]))),
+      );
+    });
+
+    const searching = searchStore(freshStore(), book);
+    await vi.waitFor(() => expect(pagesRequested()).toEqual(["1", "2", "3"]));
+    for (const done of release) done();
+
+    expect(slugsOf(await searching)).toEqual(["a", "b2", "b3"]);
+  });
+
+  it("is one turn in the search guard, however many pages it has", async () => {
+    vi.mocked(fetchDocument).mockResolvedValue(resultsPage([item("a")], 36));
+
+    await searchStore(freshStore(), book);
+
+    expect(fetchDocument).toHaveBeenCalledTimes(3);
+    expect(guardedSearch).toHaveBeenCalledTimes(1);
+  });
+
+  it("lists an edition once when two pages both show it", async () => {
+    vi.mocked(fetchDocument).mockResolvedValue(
+      resultsPage([item("good-omens-1")], 24),
+    );
+
+    expect(slugsOf(await searchStore(freshStore(), book))).toEqual([
+      "good-omens-1",
+    ]);
+  });
+
+  it("never reads more than ten pages of one store's results", async () => {
+    vi.mocked(fetchDocument).mockResolvedValue(
+      resultsPage([item("good-omens-1")], 5000),
+    );
+
+    await searchStore(freshStore(), book);
+
+    expect(fetchDocument).toHaveBeenCalledTimes(10);
+  });
+
+  describe("when a page can't be read", () => {
+    const failOnPage = (failing: number, error: Error) =>
+      vi.mocked(fetchDocument).mockImplementation(async (url) => {
+        const page = Number(String(url).match(/pagenumber=(\d+)/)?.[1] ?? 1);
+        if (page === failing) throw error;
+        return page === 1
+          ? resultsPage([item("a")], 36)
+          : resultsPage([item(`b${page}`)]);
+      });
+
+    it("keeps what the other pages hold, and says which page is missing", async () => {
+      failOnPage(2, new LookupError("timeout"));
+
+      const search = await searchStore(freshStore(), book);
+
+      expect(slugsOf(search)).toEqual(["a", "b3"]);
+      expect(search.listed).toEqual(["a", "b3"]);
+      expect(search.missingPages).toEqual([2]);
+    });
+
+    it("remembers the partial search, so it isn't searched again today", async () => {
+      failOnPage(3, new LookupError("network"));
+      const store = freshStore();
+
+      await searchStore(store, book);
+      const again = await searchStore(store, book);
+
+      expect(fetchDocument).toHaveBeenCalledTimes(3);
+      expect(slugsOf(again)).toEqual(["a", "b2"]);
+      expect(again.missingPages).toEqual([3]);
+    });
+
+    it("says no page is missing when all of them were read", async () => {
+      vi.mocked(fetchDocument).mockResolvedValue(resultsPage([item("a")], 24));
+
+      expect((await searchStore(freshStore(), book)).missingPages).toEqual([]);
+    });
+
+    it("tells the guard when Kobo refused a page, so no more searches are sent", async () => {
+      failOnPage(2, new LookupError("blocked", "HTTP 429"));
+
+      const search = await searchStore(freshStore(), book);
+
+      expect(blockSearches).toHaveBeenCalledTimes(1);
+      expect(slugsOf(search)).toEqual(["a", "b3"]);
+    });
+
+    it("doesn't tell the guard about a page that merely failed", async () => {
+      failOnPage(2, new LookupError("timeout"));
+
+      await searchStore(freshStore(), book);
+
+      expect(blockSearches).not.toHaveBeenCalled();
+    });
+
+    it("rejects when the first page can't be read: there is nothing to show", async () => {
+      const store = freshStore();
+      vi.mocked(fetchDocument).mockRejectedValueOnce(
+        new LookupError("timeout"),
+      );
+      await expect(searchStore(store, book)).rejects.toMatchObject({
+        kind: "timeout",
+      });
+
+      vi.mocked(fetchDocument).mockResolvedValue(resultsPage([item("a")]));
+      expect(slugsOf(await searchStore(store, book))).toEqual(["a"]);
     });
   });
 });

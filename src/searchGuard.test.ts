@@ -110,6 +110,23 @@ describe("search guard", () => {
       expect(waiting).not.toHaveBeenCalled();
     });
 
+    it("sends no more searches once told that one was refused, though it didn't throw", async () => {
+      const { guardedSearch, blockSearches } = await fresh();
+      const later = vi.fn(async () => "found");
+
+      await expect(
+        guardedSearch(async () => {
+          blockSearches();
+          return "what was got";
+        }),
+      ).resolves.toBe("what was got");
+
+      await expect(guardedSearch(later)).rejects.toMatchObject({
+        kind: "blocked",
+      });
+      expect(later).not.toHaveBeenCalled();
+    });
+
     it("searches again after a reset (a new load or a retry)", async () => {
       const { guardedSearch, resetSearchGuard, LookupError } = await fresh();
 

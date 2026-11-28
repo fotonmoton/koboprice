@@ -17,6 +17,13 @@ export const resetSearchGuard = () => {
   blocked = false;
 };
 
+// Tell the guard that Kobo refused a search whose answer is used all the same
+// (one page of several that failed): no more searches until a reset, as if the
+// search had thrown a "blocked" error.
+export const blockSearches = () => {
+  blocked = true;
+};
+
 // Runs `search` when it is its turn. Rejects with a "blocked" LookupError,
 // without calling `search`, when an earlier search was refused.
 export const guardedSearch = <T>(search: () => Promise<T>): Promise<T> => {

@@ -40,6 +40,7 @@ const pagesRead = () => vi.mocked(extractPrice).mock.calls.map(([u]) => u);
 // Each test uses its own store: prices are remembered for the day.
 // what a store's search found: these editions of the book, sold
 const found = (...slugs: string[]) => ({
+  missingPages: [] as number[],
   listed: slugs,
   offers: slugs.map((slug) => ({
     slug,

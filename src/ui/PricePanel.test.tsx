@@ -37,6 +37,8 @@ const store = (
     url: `https://example.test/${countryCode}`,
     localPrice: `${cents / 100}`,
     usd: usd(cents),
+    offers: [],
+    missingPages: [],
   },
   offers,
 });

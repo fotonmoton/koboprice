@@ -56,6 +56,8 @@ describe("bestRow", () => {
     url: "",
     localPrice: "",
     usd: { intValue: 743, formatted: "$7.43" },
+    offers: [],
+    missingPages: [],
   };
 
   it("is the first store that has a price", () => {

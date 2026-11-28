@@ -18,6 +18,8 @@ const loaded = (cents: number): Extract<StorePrice, { status: "loaded" }> => ({
   url: "",
   localPrice: "",
   usd: { intValue: cents, formatted: "" },
+  offers: [],
+  missingPages: [],
 });
 
 const codes = (rows: StoreRow[]) => rows.map((r) => r.countryCode);

@@ -4,6 +4,7 @@ import type { CachedSearch } from "./cache";
 import { cacheSearch, getKnownOffers, getSearch } from "./cache";
 import { fetchDocument } from "./fetchDocument";
 import { LookupError } from "./lookupError";
+import type { EditionOffer } from "./offers";
 import { offersOf } from "./offers";
 import { blockSearches, guardedSearch } from "./searchGuard";
 import {
@@ -98,15 +99,13 @@ export const searchStore = async (
   return search;
 };
 
-// Editions of `book` (in its own medium) that searches in other stores have
-// already turned up. Editions are the same everywhere, so another store is
-// likely to sell one.
-export const knownEditions = (book: Book): string[] => {
+// The offers for `book` (in its own medium) that searches in other stores have
+// already turned up, one per edition. Editions are the same everywhere, so
+// another store is likely to sell one.
+export const knownOffers = (book: Book): EditionOffer[] => {
   const key = bookKey(book);
 
   return key
-    ? getKnownOffers(key)
-        .filter((offer) => offer.format === book.format)
-        .map((offer) => offer.slug)
+    ? getKnownOffers(key).filter((offer) => offer.format === book.format)
     : [];
 };

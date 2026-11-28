@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Book } from "./book";
-import { knownEditions, searchStore } from "./editions";
+import { knownOffers, searchStore } from "./editions";
 import { fetchDocument } from "./fetchDocument";
 import { LookupError } from "./lookupError";
 import { blockSearches, guardedSearch } from "./searchGuard";
@@ -486,7 +486,7 @@ describe("searching through the search guard", () => {
   });
 });
 
-describe("knownEditions", () => {
+describe("knownOffers", () => {
   const other: Book = {
     ...book,
     title: "Neverwhere",
@@ -508,9 +508,28 @@ describe("knownEditions", () => {
     vi.mocked(fetchDocument).mockResolvedValueOnce(listing("good-omens-2"));
     await searchStore(freshStore(), book);
 
-    expect(knownEditions(book)).toEqual(
+    expect(knownOffers(book).map((offer) => offer.slug)).toEqual(
       expect.arrayContaining(["good-omens-1", "good-omens", "good-omens-2"]),
     );
+  });
+
+  it("brings the label and price each edition was listed with", async () => {
+    vi.mocked(fetchDocument).mockResolvedValueOnce(
+      resultsPage([
+        {
+          path: "/pl/en/ebook/labelled",
+          title: "Labelled Book",
+          price: "9,99 zł",
+          year: "2018",
+        },
+      ]),
+    );
+    const labelled: Book = { ...book, title: "Labelled Book" };
+    await searchStore(freshStore(), labelled);
+
+    expect(knownOffers(labelled)).toEqual([
+      { slug: "labelled", format: "ebook", label: "2018", price: "9,99 zł" },
+    ]);
   });
 
   it("only counts editions in the book's own medium", async () => {
@@ -531,14 +550,16 @@ describe("knownEditions", () => {
     );
     await searchStore(freshStore(), audiobookBook);
 
-    expect(knownEditions(audiobookBook)).toEqual(["ebook-1"]);
+    expect(knownOffers(audiobookBook).map((offer) => offer.slug)).toEqual([
+      "ebook-1",
+    ]);
   });
 
   it("knows nothing about a book that wasn't searched", () => {
-    expect(knownEditions({ ...book, title: "Never Searched" })).toEqual([]);
+    expect(knownOffers({ ...book, title: "Never Searched" })).toEqual([]);
   });
 
   it("knows nothing about a book that can't be searched", () => {
-    expect(knownEditions({ ...book, title: "" })).toEqual([]);
+    expect(knownOffers({ ...book, title: "" })).toEqual([]);
   });
 });

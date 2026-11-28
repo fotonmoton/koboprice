@@ -193,16 +193,41 @@
   @keyframes bob { 0%, 100% { transform: none; } 50% { transform: translateY(3px); } }
   @media (prefers-reduced-motion: reduce) { .list-wrap.can-down .more svg { animation: none; } }
   .more:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .row {
+  .row, .grp {
     display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px;
     opacity: 0; transform: translateY(8px);
     transition: opacity calc(75ms * var(--slow)) ease-out, transform calc(75ms * var(--slow)) ease-out;
   }
-  .open .row {
+  .open .row, .open .grp {
     opacity: 1; transform: none;
     transition: opacity calc(190ms * var(--slow)) ease-out, transform calc(270ms * var(--slow)) var(--ease);
     transition-delay: calc((80ms + var(--i) * 26ms) * var(--slow));
   }
+  .grp { display: block; padding: 0; gap: 0; border-radius: 22px; transition: opacity calc(75ms * var(--slow)) ease-out, transform calc(75ms * var(--slow)) ease-out, background-color 200ms ease; }
+  .open .grp { transition: opacity calc(190ms * var(--slow)) ease-out, transform calc(270ms * var(--slow)) var(--ease), background-color 200ms ease; transition-delay: calc((80ms + var(--i) * 26ms) * var(--slow)), calc((80ms + var(--i) * 26ms) * var(--slow)), 0s; }
+  .grp.exp { background: #1c1c1f; }
+  .grp .row, .open .grp .row { opacity: 1; transform: none; transition: background-color 150ms ease, transform 90ms ease-out; transition-delay: 0s; }
+  .row.trig { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .row.trig.best, .grp.exp .row.trig { background: #2c2c30; }
+  .row.trig:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .row.trig:active { transform: scale(.985); }
+  .chev { width: 14px; height: 14px; flex: none; margin-inline-start: -4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--muted); transition: transform 220ms var(--ease), color 150ms ease; }
+  .grp.exp .chev { transform: rotate(180deg); }
+  .row.best .chev { color: #ff5a4f; }
+  .sub { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows calc(260ms * var(--slow)) var(--ease), visibility 0s linear calc(260ms * var(--slow)); }
+  .grp.exp .sub { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+  .sub > div { overflow: hidden; min-height: 0; }
+  .sub-in { padding: 2px 0 0; }
+  a.offer:last-child { padding-bottom: 12px; border-radius: 16px 16px 22px 22px; }
+  a.offer { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 62px; color: inherit; text-decoration: none; border-radius: 16px; transition: background-color 150ms ease; }
+  a.offer:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  @media (hover: hover) { .row.trig:hover:not(.best):not(:active) { background: #212124; } .grp.exp .row.trig:hover { background: #333338; } a.offer:hover { background: #26262a; } }
+  a.offer .nm { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  a.offer .nm b { font-size: 14px; font-weight: 500; color: #f4f4f6; }
+  a.offer .nm small, a.offer .pp small { font-size: 12px; color: var(--muted); }
+  a.offer .pp { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-variant-numeric: tabular-nums; }
+  a.offer .pp b { font-size: 15px; font-weight: 600; }
+  a.offer.best .pp b { color: #ff5a4f; }
   a.row { color: inherit; text-decoration: none; cursor: pointer; }
   a.row:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
   .arr { width: 14px; height: 14px; flex: none; margin-inline-start: -4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: #6f6f78; transition: transform 150ms var(--ease), color 150ms ease; }
@@ -227,12 +252,12 @@
   .row .pr { font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums; }
   .row.best .pr { color: #ff5a4f; }
 
-  .row[hidden] { display: none; }
-  .row.fresh { animation: rowin 220ms var(--ease); }
+  .row[hidden], .grp[hidden] { display: none; }
+  .row.fresh, .grp.fresh { animation: rowin 220ms var(--ease); }
   @keyframes rowin { from { opacity: 0; transform: translateY(8px); } }
   .row .nm { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .row .nm b { font-weight: 500; }
-  .row .nm small { font-size: 12px; color: #6f6f78; font-variant-numeric: tabular-nums; }
+  .row .nm small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   button.row { width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
   button.row:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
   .row.fail .nm small, .row.fail .arr { color: var(--red-text); }
@@ -246,7 +271,7 @@
   .sk .nm { gap: 8px; }
   .sk .w1 { width: 90px; height: 10px; } .sk .w2 { width: 60px; height: 8px; } .sk .w3 { width: 48px; height: 12px; }
   @keyframes pulse { 50% { opacity: .5; } }
-  @media (prefers-reduced-motion: reduce) { .rows.loading .sk { animation: none; } .row.fresh { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .rows.loading .sk { animation: none; } .row.fresh, .grp.fresh { animation: none; } .sub, .chev { transition: none; } }
 
   .kp-scrim.on { opacity: .55; pointer-events: auto; }
   @media (min-width: 601px) { .kp-scrim { display: none; } }
@@ -254,7 +279,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     :root { --slow: .01; }
-    .row, .open .row { transform: none; }
+    .row, .open .row, .grp, .open .grp { transform: none; }
   }
 </style>
 </head>
@@ -320,18 +345,30 @@
     if (c[2] === "p0") return c[0] + Math.round(v).toLocaleString("en-US");
     return c[0] + v.toFixed(2);
   };
-  const ARR = '<svg class="arr" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
   const RETRY = '<svg class="arr" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>';
-  const nm = (d) => { const l = local(d[0], d[2]); return `<span class="nm"><b>${d[1]}</b>${l ? `<small>${l}</small>` : ""}</span>`; };
+  const CHEV = '<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+  const TPL = [["Ebook", "Standard edition", 0], ["Ebook", "Anniversary edition", 1.67], ["Ebook", "Illustrated edition", 2.9], ["Audiobook", "Unabridged · Kobo", 4.37]];
+  const COUNTS = [3, 3, 2, 4, 2, 2, 3, 2, 3];
+  const offersOf = (d, i) => {
+    const n = COUNTS[i] || 2 + (i % 3);
+    return (n === 2 ? [0, 3] : n === 3 ? [0, 1, 3] : [0, 1, 2, 3]).map((k) => ({ type: TPL[k][0], name: TPL[k][1], usd: +(d[2] + TPL[k][2]).toFixed(2) }));
+  };
   const usd = (d) => "$" + d[2].toFixed(2);
+  const money = (v) => "$" + v.toFixed(2);
+  let gid = 0;
   const okRow = (d, i) => {
-    const a = document.createElement("a");
-    a.className = "row" + (i === 0 ? " best" : "");
-    a.style.setProperty("--i", Math.min(i, 7));
-    a.href = `https://www.kobo.com/${d[0].toLowerCase()}/en/ebook/example`; a.target = "_blank"; a.rel = "noopener";
-    a.setAttribute("aria-label", `${d[1]} ${usd(d)}, open store`);
-    a.innerHTML = `<span class="cc">${d[0]}</span>${nm(d)}<span class="pr">${usd(d)}</span>${ARR}`;
-    return a;
+    const offers = offersOf(d, i), id = "sub" + gid++;
+    const g = document.createElement("div");
+    g.className = "grp" + (i === 0 ? " exp" : "");
+    g.style.setProperty("--i", Math.min(i, 7));
+    const links = offers.map((o, k) => {
+      const l = local(d[0], o.usd);
+      return `<a class="offer${i === 0 && k === 0 ? " best" : ""}" href="https://www.kobo.com/${d[0].toLowerCase()}/en/${o.type === "Ebook" ? "ebook" : "audiobook"}/example" target="_blank" rel="noopener" aria-label="${d[1]}, ${o.name}, ${o.type}, ${money(o.usd)}, open store"><span class="nm"><b>${o.name}</b><small>${o.type}</small></span><span class="pp"><b>${money(o.usd)}</b>${l ? `<small>${l}</small>` : ""}</span></a>`;
+    }).join("");
+    g.innerHTML = `<button type="button" class="row trig${i === 0 ? " best" : ""}" aria-expanded="${i === 0}" aria-controls="${id}" aria-label="${d[1]}, from ${usd(d)}, ${offers.length} prices"><span class="cc">${d[0]}</span><span class="nm"><b>${d[1]}</b><small>${offers.length} prices</small></span><span class="pr">${usd(d)}</span>${CHEV}</button><div class="sub" id="${id}"><div><div class="sub-in">${links}</div></div></div>`;
+    const t = g.firstChild;
+    t.addEventListener("click", () => toggleGroup(g));
+    return g;
   };
   const failRow = (d, i) => {
     const b = document.createElement("button");
@@ -386,6 +423,16 @@
     requestAnimationFrame(updateScroll);
   };
 
+  const toggleGroup = (g) => {
+    const on = !g.classList.contains("exp");
+    rows.querySelectorAll(".grp.exp").forEach((o) => { if (o !== g) { o.classList.remove("exp"); o.querySelector(".trig").setAttribute("aria-expanded", "false"); } });
+    g.classList.toggle("exp", on);
+    g.querySelector(".trig").setAttribute("aria-expanded", on);
+    const slow = +getComputedStyle(document.documentElement).getPropertyValue("--slow") || 1, t0 = performance.now();
+    const tick = () => { updateScroll(); if (performance.now() - t0 < 300 * slow) requestAnimationFrame(tick); };
+    tick();
+    if (on) rows.scrollTo({ top: Math.max(0, g.offsetTop - 4), behavior: "smooth" });
+  };
   const mobile = () => matchMedia("(max-width: 600px)").matches;
   let isOpen = false, hinted = false;
 

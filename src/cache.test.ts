@@ -20,10 +20,9 @@ const freshCache = async (storage: unknown) => {
   return import("./cache");
 };
 
-// A store's search that listed these editions, all priced.
+// A store's search that found these editions, all priced.
 const search = (...slugs: string[]) => ({
   missingPages: [] as number[],
-  listed: slugs,
   offers: slugs.map((slug) => ({
     slug,
     format: "ebook" as const,
@@ -94,7 +93,7 @@ describe("cache", () => {
   });
 
   describe("searches", () => {
-    it("remembers what a store's search listed, even nothing", async () => {
+    it("remembers what a store's search found, even nothing", async () => {
       const cache = await freshCache(memoryStorage());
       cache.cacheSearch(BOOK, "pl", search("good-omens-1", "good-omens"));
       cache.cacheSearch(BOOK, "au", search());
@@ -103,14 +102,13 @@ describe("cache", () => {
         search("good-omens-1", "good-omens"),
       );
       expect(cache.getSearch(BOOK, "au")).toEqual({
-        listed: [],
         offers: [],
         missingPages: [],
       });
       expect(cache.getSearch(BOOK, "de")).toBeUndefined();
     });
 
-    it("knows the editions any store's search has listed", async () => {
+    it("knows the editions any store's search has found", async () => {
       const cache = await freshCache(memoryStorage());
       cache.cacheSearch(BOOK, "pl", search("good-omens-1", "good-omens"));
       cache.cacheSearch(BOOK, "au", search("good-omens-1"));
@@ -134,23 +132,6 @@ describe("cache", () => {
       });
 
       expect(cache.getSearch(BOOK, "pl")?.missingPages).toEqual([2, 4]);
-    });
-
-    it("keeps the listed editions apart from the ones that are sold", async () => {
-      const cache = await freshCache(memoryStorage());
-      cache.cacheSearch(BOOK, "de", {
-        missingPages: [],
-        listed: ["good-omens-1", "good-omens"],
-        offers: search("good-omens").offers,
-      });
-
-      expect(cache.getSearch(BOOK, "de")?.listed).toEqual([
-        "good-omens-1",
-        "good-omens",
-      ]);
-      expect(cache.getSearch(BOOK, "de")?.offers.map((o) => o.slug)).toEqual([
-        "good-omens",
-      ]);
     });
 
     it("knows each edition's offer once, with the label and medium it was listed with", async () => {
@@ -197,7 +178,7 @@ describe("cache", () => {
 
   it("drops entries from other days", async () => {
     const stale = {
-      version: 5,
+      version: 6,
       prices: {
         "pl:ebook:good-omens": { cachedAt: "2026-11-27", price: "37,89 zł" },
       },
@@ -216,7 +197,7 @@ describe("cache", () => {
 
   it("keeps today's entries and drops only the old ones", async () => {
     const mixed = {
-      version: 5,
+      version: 6,
       prices: {
         "pl:ebook:a": { cachedAt: "2026-11-28", price: "1,00 zł" },
         "pl:ebook:b": { cachedAt: "2026-11-27", price: "2,00 zł" },
@@ -234,9 +215,9 @@ describe("cache", () => {
 
   it("ignores data stored in an older shape", async () => {
     // version 2: whole books; 3: searches listed only slugs; 4: searches
-    // didn't say which pages were missing
+    // didn't say which pages were missing; 5: searches listed unpriced editions
     const old = {
-      version: 4,
+      version: 5,
       prices: { "pl:ebook:good-omens": { cachedAt: "2026-11-28", price: "1" } },
       searches: { "x@pl": { cachedAt: "2026-11-28", slugs: ["good-omens"] } },
       rates: null,

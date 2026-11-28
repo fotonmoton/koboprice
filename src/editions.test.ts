@@ -130,7 +130,7 @@ describe("searchStore", () => {
     ]);
   });
 
-  it("lists an edition the store has no price for, but doesn't offer it", async () => {
+  it("doesn't offer an edition whose result has no price", async () => {
     vi.mocked(fetchDocument).mockResolvedValue(
       resultsPage([
         { path: "/de/en/ebook/good-omens-1", title: "Good Omens" },
@@ -144,7 +144,6 @@ describe("searchStore", () => {
 
     const search = await searchStore(freshStore(), book);
 
-    expect(search.listed).toEqual(["good-omens-1", "good-omens"]);
     expect(slugsOf(search)).toEqual(["good-omens"]);
   });
 
@@ -178,14 +177,12 @@ describe("searchStore", () => {
     const search = await searchStore(freshStore(), book);
 
     expect(slugsOf(search)).toEqual(["good-omens-1", "good-omens-10"]);
-    expect(search.listed).toEqual(["good-omens-10", "good-omens-1"]);
   });
 
   it("finds nothing when the search page doesn't exist", async () => {
     vi.mocked(fetchDocument).mockResolvedValue(null);
 
     expect(await searchStore(freshStore(), book)).toEqual({
-      listed: [],
       offers: [],
       missingPages: [],
     });
@@ -193,7 +190,7 @@ describe("searchStore", () => {
 
   it("doesn't search for a book whose title or authors are unknown", async () => {
     const store = freshStore();
-    const nothing = { listed: [], offers: [], missingPages: [] };
+    const nothing = { offers: [], missingPages: [] };
 
     expect(await searchStore(store, { ...book, title: "" })).toEqual(nothing);
     expect(await searchStore(store, { ...book, authors: [] })).toEqual(nothing);
@@ -233,7 +230,6 @@ describe("searchStore", () => {
 
       await searchStore(store, book);
       expect(await searchStore(store, book)).toEqual({
-        listed: [],
         offers: [],
         missingPages: [],
       });
@@ -302,11 +298,6 @@ describe("searching every page of the results", () => {
     expect(fetchDocument).toHaveBeenCalledWith(
       `https://www.kobo.com/${store}/en/search${query}&pagenumber=3`,
     );
-    expect(search.listed).toEqual([
-      "good-omens-1",
-      "good-omens-10",
-      "good-omens-2",
-    ]);
     expect(slugsOf(search)).toEqual([
       "good-omens-1",
       "good-omens-2",
@@ -389,7 +380,6 @@ describe("searching every page of the results", () => {
       const search = await searchStore(freshStore(), book);
 
       expect(slugsOf(search)).toEqual(["a", "b3"]);
-      expect(search.listed).toEqual(["a", "b3"]);
       expect(search.missingPages).toEqual([2]);
     });
 
@@ -528,7 +518,12 @@ describe("knownOffers", () => {
     await searchStore(freshStore(), labelled);
 
     expect(knownOffers(labelled)).toEqual([
-      { slug: "labelled", format: "ebook", label: "2018", price: "9,99 zł" },
+      {
+        slug: "labelled",
+        format: "ebook",
+        label: "2018",
+        price: "9,99 zł",
+      },
     ]);
   });
 

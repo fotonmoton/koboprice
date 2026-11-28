@@ -46,13 +46,11 @@ const offer = (
   label = `label of ${slug}`,
 ): EditionOffer => ({ slug, format, label, price });
 
-// What a store's search found. By default it lists the book's own edition, so
-// that its page isn't read.
+// What a store's search found.
 const searched = (
   offers: EditionOffer[],
-  options: { listed?: string[]; missingPages?: number[] } = {},
+  options: { missingPages?: number[] } = {},
 ) => ({
-  listed: options.listed ?? ["some-book", ...offers.map((o) => o.slug)],
   offers,
   missingPages: options.missingPages ?? [],
 });
@@ -218,7 +216,7 @@ describe("bookPriceFor", () => {
   });
 
   describe("the page's own edition", () => {
-    it("isn't read when the results list it", async () => {
+    it("isn't read when the results offer it", async () => {
       vi.mocked(searchStore).mockResolvedValue(
         searched([offer("some-book", "30,00 zł")]),
       );
@@ -228,23 +226,9 @@ describe("bookPriceFor", () => {
       expect(extractPrice).not.toHaveBeenCalled();
     });
 
-    it("isn't read when the results list it without a price: it isn't sold there", async () => {
+    it("is read when the results don't offer it, and joins the offers", async () => {
       vi.mocked(searchStore).mockResolvedValue(
-        searched([offer("some-book-1", "20,00 zł")], {
-          listed: ["some-book", "some-book-1"],
-        }),
-      );
-
-      await bookPriceFor(store("fi"), book);
-
-      expect(extractPrice).not.toHaveBeenCalled();
-    });
-
-    it("is read when the results don't list it, and joins the offers", async () => {
-      vi.mocked(searchStore).mockResolvedValue(
-        searched([offer("some-book-1", "40,00 zł")], {
-          listed: ["some-book-1"],
-        }),
+        searched([offer("some-book-1", "40,00 zł")]),
       );
       pages({ [url("gr", "some-book")]: "30,00 zł" });
 
@@ -265,9 +249,7 @@ describe("bookPriceFor", () => {
 
     it("is left out when its page has no price", async () => {
       vi.mocked(searchStore).mockResolvedValue(
-        searched([offer("some-book-1", "40,00 zł")], {
-          listed: ["some-book-1"],
-        }),
+        searched([offer("some-book-1", "40,00 zł")]),
       );
 
       const price = await bookPriceFor(store("ie"), book);
@@ -276,8 +258,8 @@ describe("bookPriceFor", () => {
       expect(price.status === "loaded" && price.offers).toHaveLength(1);
     });
 
-    it("is the store's only offer when the book can't be searched", async () => {
-      vi.mocked(searchStore).mockResolvedValue(searched([], { listed: [] }));
+    it("is the store's only offer when the results have nothing", async () => {
+      vi.mocked(searchStore).mockResolvedValue(searched([]));
       pages({ [url("lu", "some-book")]: "31,21 zł" });
 
       expect(await bookPriceFor(store("lu"), book)).toMatchObject({
@@ -288,7 +270,7 @@ describe("bookPriceFor", () => {
     });
 
     it("is read once a day", async () => {
-      vi.mocked(searchStore).mockResolvedValue(searched([], { listed: [] }));
+      vi.mocked(searchStore).mockResolvedValue(searched([]));
       pages({ [url("mt", "some-book")]: "31,21 zł" });
       await bookPriceFor(store("mt"), book);
       vi.mocked(extractPrice).mockClear();
@@ -384,7 +366,7 @@ describe("bookPriceFor", () => {
   });
 
   it("keeps stores and books apart", async () => {
-    vi.mocked(searchStore).mockResolvedValue(searched([], { listed: [] }));
+    vi.mocked(searchStore).mockResolvedValue(searched([]));
     pages({
       [url("dk", "some-book")]: "31,21 zł",
       [url("dk", "other-book")]: "10,00 zł",

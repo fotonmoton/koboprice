@@ -83,15 +83,14 @@ const offerWithoutSearch = async (
 };
 
 // The page's own edition can be on a page of the results that wasn't read, or
-// not among them at all. When the results don't list it, its page says whether
-// the store sells it. (A result without a price is listed too: that edition
-// isn't sold there.)
+// not among them, or its result can lack a price we could read. When the
+// results don't offer it, its page says whether the store sells it.
 const ownOffer = async (
   store: string,
   book: Book,
   search: StoreSearch,
 ): Promise<EditionOffer[]> => {
-  if (search.listed.includes(book.slug)) return [];
+  if (search.offers.some((offer) => offer.slug === book.slug)) return [];
 
   const price = await editionPrice(store, book, book.slug);
 

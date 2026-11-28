@@ -97,7 +97,10 @@ const textOf = (element: Element | null | undefined) =>
   clean(element?.textContent) || undefined;
 
 // The price a result shows. Its label ("Price") is a span inside the span that
-// holds the amount, so the amount is the text that is not in the label.
+// holds the amount, so the amount is the text that is not in the label. A
+// result with a discount has an "Old Price" span before it, whose amount is in
+// a span of its own and so isn't text of the outer span: that one is skipped,
+// and the price that is read is the one to pay.
 const priceOf = (container: Element) => {
   for (const outer of container.querySelectorAll(`${PRICING} span`)) {
     if (![...outer.children].some((child) => child.tagName === "SPAN"))
@@ -108,7 +111,8 @@ const priceOf = (container: Element) => {
       .map((node) => node.textContent)
       .join("");
 
-    return clean(own) || undefined;
+    const amount = clean(own);
+    if (amount) return amount;
   }
 };
 

@@ -7,19 +7,17 @@ import type { Rates } from "./rates";
 //
 // What is kept, in the smallest pieces that don't change during the day:
 //  - the price of one edition in one store (or that it isn't sold there)
-//  - what one store's search for a book listed: its editions and their offers
+//  - what one store's search for a book found: its offers
 //  - the exchange rates
 // Which store is cheapest, and where to link, is worked out from these.
 const CACHE_KEY = "KOBOPRICE";
-const CACHE_VERSION = 5;
+const CACHE_VERSION = 6;
 
 type Dated<T> = T & { cachedAt: string };
 
 // What a store's search found for a book.
 export type CachedSearch = {
-  // every result that is the same book, in any medium, priced or not
-  listed: string[];
-  // the ones the store sells
+  // the editions of the book the store prices, in either medium
   offers: EditionOffer[];
   // pages of the results that couldn't be read (so the lists above may lack
   // what was on them); empty when the search is complete
@@ -126,7 +124,6 @@ export const getSearch = (
   const entry = current().searches[searchKey(bookKey, store)];
   return (
     entry && {
-      listed: entry.listed,
       offers: entry.offers,
       missingPages: entry.missingPages,
     }
@@ -140,7 +137,6 @@ export const cacheSearch = (
 ) => {
   current().searches[searchKey(bookKey, store)] = {
     cachedAt: today(),
-    listed: search.listed,
     offers: search.offers,
     missingPages: search.missingPages,
   };

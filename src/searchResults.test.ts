@@ -322,6 +322,36 @@ describe("parseSearchResults details", () => {
     expect(bare.narrators).toBeUndefined();
   });
 
+  it("reads the price to pay when the result also shows an old price", () => {
+    // Australia and Germany, 2026-11-29: a discounted edition shows its old
+    // price first, with the amount in a span of its own
+    const discounted = (amount: string, old: string) =>
+      `<div data-testid="e32aaa0f-pricing"><div><div>
+        <span><span>Old Price:</span><span>${old}</span></span>
+        <span><span>Price</span>${amount}</span>
+      </div><div><button>Add to cart</button></div></div></div>`;
+
+    const [australia] = parseSearchResults(
+      page(
+        detailed(
+          "/au/en/ebook/foundation-5",
+          discounted("$8.99 AUD", "$11.99 AUD"),
+        ),
+      ),
+    );
+    const [germany] = parseSearchResults(
+      page(
+        detailed(
+          "/de/en/ebook/foundation-6",
+          discounted("6,39&nbsp;€", "7,78&nbsp;€"),
+        ),
+      ),
+    );
+
+    expect(australia.price).toBe("$8.99 AUD");
+    expect(germany.price).toBe("6,39 €");
+  });
+
   it("reads the price when the label is in another language", () => {
     const [ebook] = parseSearchResults(
       page(

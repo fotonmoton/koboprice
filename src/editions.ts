@@ -7,15 +7,10 @@ import { LookupError } from "./lookupError";
 import type { EditionOffer } from "./offers";
 import { offersOf } from "./offers";
 import { blockSearches, guardedSearch } from "./searchGuard";
-import {
-  bookKey,
-  isSameWork,
-  parseSearchResults,
-  resultPages,
-} from "./searchResults";
+import { bookKey, parseSearchResults, resultPages } from "./searchResults";
 
-// What a store's search for a book found: the editions it listed (any medium,
-// priced or not), the offers it sells, and the pages that couldn't be read.
+// What a store's search for a book found: its offers, and the pages of the
+// results that couldn't be read.
 export type StoreSearch = CachedSearch;
 
 // A search has as many pages as it has results, 12 to a page. This is a safety
@@ -36,7 +31,7 @@ export const searchStore = async (
   book: Book,
 ): Promise<StoreSearch> => {
   const key = bookKey(book);
-  if (!key) return { listed: [], offers: [], missingPages: [] };
+  if (!key) return { offers: [], missingPages: [] };
 
   const cached = getSearch(key, store);
   if (cached) return cached;
@@ -86,13 +81,7 @@ export const searchStore = async (
         .map((result) => [result.slug, result]),
     ).values(),
   ];
-  const search = {
-    listed: results
-      .filter((result) => isSameWork(book, result))
-      .map((result) => result.slug),
-    offers: offersOf(book, results),
-    missingPages,
-  };
+  const search = { offers: offersOf(book, results), missingPages };
 
   cacheSearch(key, store, search);
 

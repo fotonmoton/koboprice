@@ -108,6 +108,7 @@ export const PricePanel = ({
             <>
               <div
                 class="kp-progress"
+                data-loading={state === "loading" ? "" : undefined}
                 role="progressbar"
                 aria-label="Loading prices"
                 aria-valuemin={0}

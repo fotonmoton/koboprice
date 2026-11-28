@@ -142,6 +142,29 @@ describe("PricePanel groups", () => {
   });
 });
 
+describe("PricePanel progress bar", () => {
+  const bar = () => host.querySelector(".kp-progress");
+
+  it("shows activity while loading, so it doesn't look stuck", async () => {
+    await show("loading", []);
+
+    expect(bar()?.hasAttribute("data-loading")).toBe(true);
+  });
+
+  it("stops showing it once everything is loaded", async () => {
+    await show("done", []);
+
+    expect(bar()?.hasAttribute("data-loading")).toBe(false);
+  });
+
+  it("is a progress bar with the share that is done", async () => {
+    await show("loading", []);
+
+    expect(bar()?.getAttribute("role")).toBe("progressbar");
+    expect(bar()?.getAttribute("aria-valuenow")).toBe("50");
+  });
+});
+
 describe("PricePanel offers", () => {
   const mixed = store("pl", 700, [
     offer("book-1", 700),

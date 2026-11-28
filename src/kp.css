@@ -112,7 +112,24 @@
     @apply kp-btn-white h-9 flex-none px-4 text-[14px];
   }
   .kp-progress {
-    @apply h-1.5 flex-1 animate-kp-swap overflow-hidden rounded-[3px] bg-kp-line motion-reduce:animate-none;
+    @apply relative h-1.5 flex-1 animate-kp-swap overflow-hidden rounded-[3px] bg-kp-line motion-reduce:animate-none;
+  }
+  /* While loading a highlight keeps crossing the bar, so it is plain that
+     the search is running even when the bar hasn't moved for a few seconds
+     (or hasn't started: the first store takes a while). It shows on the dark
+     track and on the white fill alike. */
+  .kp-progress::after {
+    content: "";
+    @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-kp-muted to-transparent opacity-0 transition-opacity duration-200;
+  }
+  .kp-progress[data-loading]::after {
+    @apply animate-kp-sweep opacity-100;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kp-progress[data-loading]::after {
+      animation: none;
+      opacity: 0;
+    }
   }
   .kp-progress-bar {
     @apply h-full w-full origin-left rounded-[3px] bg-white transition-transform duration-200 ease-linear motion-reduce:transition-none;

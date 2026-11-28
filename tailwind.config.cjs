@@ -57,6 +57,11 @@ module.exports = {
           from: { opacity: "0", transform: "translateY(8px) scale(0.9)" },
         },
         "kp-swap": { from: { opacity: "0", transform: "translateY(4px)" } },
+        // a highlight crossing the progress bar, a third of its width wide
+        "kp-sweep": {
+          from: { transform: "translateX(-100%)" },
+          to: { transform: "translateX(300%)" },
+        },
         "kp-fade": { from: { opacity: "0" } },
         "kp-rise": { from: { transform: "translateY(16px) scale(0.96)" } },
         "kp-pulse": { "50%": { opacity: "0.5" } },
@@ -65,6 +70,7 @@ module.exports = {
         "kp-bob": "kp-bob 700ms cubic-bezier(0.32,0.72,0,1) 900ms 2", // "more" chevron
         "kp-pop": "kp-pop 320ms cubic-bezier(0.32,0.72,0,1)", // button/panel swap
         "kp-swap": "kp-swap 180ms ease-out", // header content swap
+        "kp-sweep": "kp-sweep 1.5s cubic-bezier(0.4,0,0.2,1) infinite", // progress bar, while loading
         // newly loaded row: the fade and the rise have their own easing but end together
         "kp-rowin":
           "kp-fade 560ms cubic-bezier(0.4,0,0.2,1), kp-rise 560ms cubic-bezier(0.25,1,0.5,1)",

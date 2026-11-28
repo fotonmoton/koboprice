@@ -207,4 +207,65 @@
   .kp-arrow {
     @apply -ms-1 size-3.5 flex-none text-kp-faint transition group-hover/row:-translate-y-[3px] group-hover/row:translate-x-[3px] group-hover/row:text-white group-data-[best]/row:text-kp-red-text motion-reduce:transition-none;
   }
+
+  .kp-row-meta {
+    @apply text-[12px] tabular-nums text-kp-muted;
+  }
+
+  /* ---- a store with several offers: a row that opens a list of them ---- */
+
+  .kp-group {
+    @apply block rounded-kp-pill transition-colors duration-200 group-data-[open]/grp:bg-kp-pill motion-reduce:transition-none;
+  }
+  .kp-group-trigger {
+    @apply kp-row cursor-pointer data-[best]:bg-kp-lifted data-[best]:hover:bg-kp-lifted group-data-[open]/grp:bg-kp-lifted group-data-[open]/grp:hover:bg-kp-lifted-hover;
+  }
+  .kp-chevron {
+    @apply -ms-1 size-3.5 flex-none text-kp-muted transition-[transform,color] duration-200 ease-kp group-data-[best]/row:text-kp-red-text group-data-[open]/grp:rotate-180 motion-reduce:transition-none;
+  }
+
+  /* the offers open by growing from 0 to their height; while closed they are
+     `visibility: hidden` (switched after the close) so their links are skipped */
+  .kp-sub {
+    @apply grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 260ms cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s linear 260ms;
+  }
+  .group\/grp[data-open] .kp-sub {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kp-sub {
+      transition: none;
+    }
+  }
+  .kp-sub-clip {
+    @apply min-h-0 overflow-hidden;
+  }
+  .kp-sub-list {
+    @apply pt-0.5;
+  }
+
+  /* an offer lines up with the store's name: 14 padding + 36 chip + 12 gap */
+  .kp-offer {
+    @apply flex items-center gap-3 rounded-[16px] py-2.5 pl-[62px] pr-3.5 text-inherit no-underline transition-colors duration-150 last:rounded-b-[22px] last:pb-3 hover:bg-kp-offer-hover motion-reduce:transition-none;
+    @apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white;
+  }
+  .kp-offer-name {
+    @apply text-[14px] font-medium text-kp-soft;
+  }
+  .kp-offer-meta {
+    @apply text-[12px] text-kp-muted;
+  }
+  .kp-offer-prices {
+    @apply flex flex-col items-end gap-0.5 tabular-nums;
+  }
+  .kp-offer-usd {
+    @apply text-[15px] font-semibold group-data-[best]/offer:text-kp-red-text;
+  }
 }

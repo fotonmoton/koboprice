@@ -1,6 +1,9 @@
 import type { ComponentChildren } from "preact";
+import { useState } from "preact/hooks";
 import type { LoadState, StoreRow } from "../usePrices";
 import { CircleAlertIcon, RefreshCwIcon, XIcon } from "./icons";
+import type { Offer } from "./PriceGroup";
+import { PriceGroup } from "./PriceGroup";
 import { PriceRow } from "./PriceRow";
 import { ScrollList } from "./ScrollList";
 
@@ -36,11 +39,14 @@ export const PANEL_ID = "kp-panel";
 export const showsList = (state: LoadState) =>
   state === "loading" || state === "done";
 
+// A store row, with the offers to list in it when it has several.
+type PanelRow = StoreRow & { offers?: Offer[] };
+
 type PricePanelProps = {
   state: LoadState;
   // 0..1
   progress: number;
-  rows: StoreRow[];
+  rows: PanelRow[];
   onLoad: () => void;
   onRetry: (countryCode: string) => void;
   onClose: () => void;
@@ -56,6 +62,10 @@ export const PricePanel = ({
 }: PricePanelProps) => {
   const looked = rows.filter((row) => row.price);
   const best = looked.find((row) => row.price?.status === "loaded");
+
+  // One group is open at a time. Until one is picked, it is the cheapest store's.
+  const [picked, setPicked] = useState<string | null>();
+  const openCode = picked === undefined ? best?.countryCode : picked;
 
   return (
     <div id={PANEL_ID} role="dialog" aria-label="Kobo prices" class="kp-panel">
@@ -104,14 +114,29 @@ export const PricePanel = ({
 
       {showsList(state) && (
         <ScrollList step={ROW_PITCH * 3}>
-          {looked.map((row) => (
-            <PriceRow
-              key={row.countryCode}
-              row={row}
-              best={row === best}
-              onRetry={onRetry}
-            />
-          ))}
+          {looked.map((row) =>
+            row.price?.status === "loaded" && (row.offers?.length ?? 0) > 1 ? (
+              <PriceGroup
+                key={row.countryCode}
+                row={row}
+                offers={row.offers ?? []}
+                best={row === best}
+                open={row.countryCode === openCode}
+                onToggle={() =>
+                  setPicked(
+                    row.countryCode === openCode ? null : row.countryCode,
+                  )
+                }
+              />
+            ) : (
+              <PriceRow
+                key={row.countryCode}
+                row={row}
+                best={row === best}
+                onRetry={onRetry}
+              />
+            ),
+          )}
         </ScrollList>
       )}
     </div>

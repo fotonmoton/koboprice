@@ -32,6 +32,9 @@ module.exports = {
           "red-tint": "#3a1513", // error circle
           "hover-row": "#212124",
           "hover-best": "#2d2d31",
+          lifted: "#2c2c30", // an open store group's row, and the cheapest group's
+          "lifted-hover": "#333338",
+          "offer-hover": "#26262a", // an offer inside an open group
           "hover-white": "#e6e6e8", // hover of the white Load / Retry buttons
         },
       },

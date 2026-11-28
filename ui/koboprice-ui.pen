@@ -79,6 +79,7 @@
                   "name": "Label",
                   "fill": "#FFFFFF",
                   "content": "Prices",
+                  "lineHeight": 1.2,
                   "fontFamily": "$font",
                   "fontSize": 15,
                   "fontWeight": "600"
@@ -91,6 +92,7 @@
               "name": "Caption",
               "fill": "$ink-muted",
               "content": "Idle",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 12,
               "fontWeight": "500"
@@ -175,6 +177,7 @@
                   "name": "Label",
                   "fill": "#FFFFFF",
                   "content": "62%",
+                  "lineHeight": 1.2,
                   "fontFamily": "$font",
                   "fontSize": 15,
                   "fontWeight": "600"
@@ -187,6 +190,7 @@
               "name": "Caption",
               "fill": "$ink-muted",
               "content": "Loading",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 12,
               "fontWeight": "500"
@@ -270,6 +274,7 @@
                   "name": "Label",
                   "fill": "#FFFFFF",
                   "content": "100%",
+                  "lineHeight": 1.2,
                   "fontFamily": "$font",
                   "fontSize": 15,
                   "fontWeight": "600"
@@ -282,6 +287,7 @@
               "name": "Caption",
               "fill": "$ink-muted",
               "content": "Loading 100%",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 12,
               "fontWeight": "500"
@@ -342,6 +348,7 @@
                       "name": "Code",
                       "fill": "#FFFFFF",
                       "content": "PL",
+                      "lineHeight": 1.2,
                       "fontFamily": "$font",
                       "fontSize": 11,
                       "fontWeight": "700"
@@ -354,6 +361,7 @@
                   "name": "Label",
                   "fill": "#FFFFFF",
                   "content": "$7.43",
+                  "lineHeight": 1.2,
                   "fontFamily": "$font",
                   "fontSize": 15,
                   "fontWeight": "600"
@@ -366,6 +374,7 @@
               "name": "Caption",
               "fill": "$ink-muted",
               "content": "Done",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 12,
               "fontWeight": "500"
@@ -438,6 +447,7 @@
                   "name": "Label",
                   "fill": "#FFFFFF",
                   "content": "Owned",
+                  "lineHeight": 1.2,
                   "fontFamily": "$font",
                   "fontSize": 15,
                   "fontWeight": "600"
@@ -450,6 +460,7 @@
               "name": "Caption",
               "fill": "$ink-muted",
               "content": "In library · still opens list",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 12,
               "fontWeight": "500"
@@ -522,6 +533,7 @@
                   "name": "Label",
                   "fill": "#FF5A4F",
                   "content": "Retry",
+                  "lineHeight": 1.2,
                   "fontFamily": "$font",
                   "fontSize": 15,
                   "fontWeight": "600"
@@ -534,6 +546,7 @@
               "name": "Caption",
               "fill": "$ink-muted",
               "content": "Error",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 12,
               "fontWeight": "500"
@@ -727,6 +740,7 @@
                   "name": "Code",
                   "fill": "#FFFFFF",
                   "content": "PL",
+                  "lineHeight": 1.2,
                   "fontFamily": "$font",
                   "fontSize": 11,
                   "fontWeight": "700"
@@ -739,6 +753,7 @@
               "name": "Label",
               "fill": "#FFFFFF",
               "content": "$7.43",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 15,
               "fontWeight": "600"
@@ -968,6 +983,29 @@
                 },
                 {
                   "type": "frame",
+                  "id": "Ldt7c",
+                  "name": "Icon Button help",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "k0JGw",
+                      "name": "circle-question-mark",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "circle-question-mark",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
                   "id": "Dj5NG",
                   "name": "Icon Button x",
                   "width": 36,
@@ -1041,6 +1079,7 @@
                               "name": "Code",
                               "fill": "#FFFFFF",
                               "content": "PL",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 11,
                               "fontWeight": "700"
@@ -1061,6 +1100,7 @@
                               "name": "Country",
                               "fill": "#F4F4F6",
                               "content": "Poland",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 15,
                               "fontWeight": "500"
@@ -1071,6 +1111,7 @@
                               "name": "Local Price",
                               "fill": "#A4A4AC",
                               "content": "3 prices",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 12,
                               "fontWeight": "normal"
@@ -1090,6 +1131,7 @@
                               "name": "Price",
                               "fill": "#FF5A4F",
                               "content": "$7.43",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 17,
                               "fontWeight": "600"
@@ -1149,6 +1191,7 @@
                                   "name": "Edition",
                                   "fill": "#F4F4F6",
                                   "content": "Standard edition",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 14,
                                   "fontWeight": "500"
@@ -1159,6 +1202,7 @@
                                   "name": "Medium",
                                   "fill": "#A4A4AC",
                                   "content": "Ebook",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -1179,6 +1223,7 @@
                                   "name": "Price",
                                   "fill": "#FF5A4F",
                                   "content": "$7.43",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 15,
                                   "fontWeight": "600"
@@ -1189,6 +1234,7 @@
                                   "name": "Local Price",
                                   "fill": "#A4A4AC",
                                   "content": "31,21 zł",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -1225,6 +1271,7 @@
                                   "name": "Edition",
                                   "fill": "#F4F4F6",
                                   "content": "Anniversary edition",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 14,
                                   "fontWeight": "500"
@@ -1235,6 +1282,7 @@
                                   "name": "Medium",
                                   "fill": "#A4A4AC",
                                   "content": "Ebook",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -1255,6 +1303,7 @@
                                   "name": "Price",
                                   "fill": "#FFFFFF",
                                   "content": "$9.10",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 15,
                                   "fontWeight": "600"
@@ -1265,6 +1314,7 @@
                                   "name": "Local Price",
                                   "fill": "#A4A4AC",
                                   "content": "38,40 zł",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -1301,6 +1351,7 @@
                                   "name": "Edition",
                                   "fill": "#F4F4F6",
                                   "content": "Unabridged · Kobo",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 14,
                                   "fontWeight": "500"
@@ -1311,6 +1362,7 @@
                                   "name": "Medium",
                                   "fill": "#A4A4AC",
                                   "content": "Audiobook",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -1331,6 +1383,7 @@
                                   "name": "Price",
                                   "fill": "#FFFFFF",
                                   "content": "$11.80",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 15,
                                   "fontWeight": "600"
@@ -1341,6 +1394,7 @@
                                   "name": "Local Price",
                                   "fill": "#A4A4AC",
                                   "content": "49,90 zł",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -1384,6 +1438,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "TR",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -1404,6 +1459,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "Türkiye",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -1414,6 +1470,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "3 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -1433,6 +1490,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$7.81",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -1482,6 +1540,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "CA",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -1502,6 +1561,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "Canada",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -1512,6 +1572,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "2 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -1531,6 +1592,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$8.02",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -1580,6 +1642,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "US",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -1600,6 +1663,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "United States",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -1610,6 +1674,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "4 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -1629,6 +1694,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$8.21",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -1678,6 +1744,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "IN",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -1698,6 +1765,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "India",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -1708,6 +1776,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "2 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -1727,6 +1796,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$8.40",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -1776,6 +1846,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "ZA",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -1796,6 +1867,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "South Africa",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -1806,6 +1878,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "2 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -1825,6 +1898,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$8.41",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -2116,6 +2190,7 @@
                   "name": "Code",
                   "fill": "#FFFFFF",
                   "content": "PL",
+                  "lineHeight": 1.2,
                   "fontFamily": "$font",
                   "fontSize": 11,
                   "fontWeight": "700"
@@ -2128,6 +2203,7 @@
               "name": "Label",
               "fill": "#FFFFFF",
               "content": "$7.43",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 15,
               "fontWeight": "600"
@@ -2400,6 +2476,29 @@
                 },
                 {
                   "type": "frame",
+                  "id": "AId87",
+                  "name": "Icon Button help",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "RPQDz",
+                      "name": "circle-question-mark",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "circle-question-mark",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
                   "id": "n2u6w4",
                   "name": "Icon Button x",
                   "width": 36,
@@ -2473,6 +2572,7 @@
                               "name": "Code",
                               "fill": "#FFFFFF",
                               "content": "PL",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 11,
                               "fontWeight": "700"
@@ -2493,6 +2593,7 @@
                               "name": "Country",
                               "fill": "#F4F4F6",
                               "content": "Poland",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 15,
                               "fontWeight": "500"
@@ -2503,6 +2604,7 @@
                               "name": "Local Price",
                               "fill": "#A4A4AC",
                               "content": "3 prices",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 12,
                               "fontWeight": "normal"
@@ -2522,6 +2624,7 @@
                               "name": "Price",
                               "fill": "#FF5A4F",
                               "content": "$7.43",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 17,
                               "fontWeight": "600"
@@ -2581,6 +2684,7 @@
                                   "name": "Edition",
                                   "fill": "#F4F4F6",
                                   "content": "Standard edition",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 14,
                                   "fontWeight": "500"
@@ -2591,6 +2695,7 @@
                                   "name": "Medium",
                                   "fill": "#A4A4AC",
                                   "content": "Ebook",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -2611,6 +2716,7 @@
                                   "name": "Price",
                                   "fill": "#FF5A4F",
                                   "content": "$7.43",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 15,
                                   "fontWeight": "600"
@@ -2621,6 +2727,7 @@
                                   "name": "Local Price",
                                   "fill": "#A4A4AC",
                                   "content": "31,21 zł",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -2657,6 +2764,7 @@
                                   "name": "Edition",
                                   "fill": "#F4F4F6",
                                   "content": "Anniversary edition",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 14,
                                   "fontWeight": "500"
@@ -2667,6 +2775,7 @@
                                   "name": "Medium",
                                   "fill": "#A4A4AC",
                                   "content": "Ebook",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -2687,6 +2796,7 @@
                                   "name": "Price",
                                   "fill": "#FFFFFF",
                                   "content": "$9.10",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 15,
                                   "fontWeight": "600"
@@ -2697,6 +2807,7 @@
                                   "name": "Local Price",
                                   "fill": "#A4A4AC",
                                   "content": "38,40 zł",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -2733,6 +2844,7 @@
                                   "name": "Edition",
                                   "fill": "#F4F4F6",
                                   "content": "Unabridged · Kobo",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 14,
                                   "fontWeight": "500"
@@ -2743,6 +2855,7 @@
                                   "name": "Medium",
                                   "fill": "#A4A4AC",
                                   "content": "Audiobook",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -2763,6 +2876,7 @@
                                   "name": "Price",
                                   "fill": "#FFFFFF",
                                   "content": "$11.80",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 15,
                                   "fontWeight": "600"
@@ -2773,6 +2887,7 @@
                                   "name": "Local Price",
                                   "fill": "#A4A4AC",
                                   "content": "49,90 zł",
+                                  "lineHeight": 1.2,
                                   "fontFamily": "$font",
                                   "fontSize": 12,
                                   "fontWeight": "normal"
@@ -2816,6 +2931,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "TR",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -2836,6 +2952,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "Türkiye",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -2846,6 +2963,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "3 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -2865,6 +2983,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$7.81",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -2914,6 +3033,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "CA",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -2934,6 +3054,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "Canada",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -2944,6 +3065,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "2 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -2963,6 +3085,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$8.02",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -3012,6 +3135,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "US",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -3032,6 +3156,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "United States",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -3042,6 +3167,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "4 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -3061,6 +3187,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$8.21",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -3110,6 +3237,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "IN",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -3130,6 +3258,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "India",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -3140,6 +3269,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "2 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -3159,6 +3289,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$8.40",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -3208,6 +3339,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "ZA",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -3228,6 +3360,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "South Africa",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -3238,6 +3371,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "2 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -3257,6 +3391,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$8.41",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -3306,6 +3441,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "AU",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -3326,6 +3462,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "Australia",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -3336,6 +3473,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "3 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -3355,6 +3493,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$8.60",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -3404,6 +3543,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "HK",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -3424,6 +3564,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "Hong Kong",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -3434,6 +3575,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "2 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -3453,6 +3595,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$8.79",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -3502,6 +3645,7 @@
                           "name": "Code",
                           "fill": "#A4A4AC",
                           "content": "JP",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 11,
                           "fontWeight": "700"
@@ -3522,6 +3666,7 @@
                           "name": "Country",
                           "fill": "#F4F4F6",
                           "content": "Japan",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "500"
@@ -3532,6 +3677,7 @@
                           "name": "Local Price",
                           "fill": "#A4A4AC",
                           "content": "3 prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 12,
                           "fontWeight": "normal"
@@ -3551,6 +3697,7 @@
                           "name": "Price",
                           "fill": "#FFFFFF",
                           "content": "$8.80",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 17,
                           "fontWeight": "600"
@@ -3724,9 +3871,33 @@
                           "name": "Label",
                           "fill": "#0B0B0C",
                           "content": "Load prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 15,
                           "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "j29q0e",
+                      "name": "Icon Button help",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "PAMkQ",
+                          "name": "circle-question-mark",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "circle-question-mark",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
                         }
                       ]
                     },
@@ -3763,6 +3934,7 @@
               "name": "Caption",
               "fill": "#6F6F78",
               "content": "Idle · manual load",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 12,
               "fontWeight": "500"
@@ -3859,6 +4031,29 @@
                     },
                     {
                       "type": "frame",
+                      "id": "W0w9vu",
+                      "name": "Icon Button help",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "pespk",
+                          "name": "circle-question-mark",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "circle-question-mark",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
                       "id": "kCwgj",
                       "name": "Icon Button x",
                       "width": 36,
@@ -3923,6 +4118,7 @@
                               "name": "Code",
                               "fill": "#FFFFFF",
                               "content": "PL",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 11,
                               "fontWeight": "700"
@@ -3943,6 +4139,7 @@
                               "name": "Country",
                               "fill": "#F4F4F6",
                               "content": "Poland",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 15,
                               "fontWeight": "500"
@@ -3951,8 +4148,9 @@
                               "type": "text",
                               "id": "V8R8b",
                               "name": "Local Price",
-                              "fill": "#6F6F78",
-                              "content": "31,21 zł",
+                              "fill": "#A4A4AC",
+                              "content": "3 prices",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 12,
                               "fontWeight": "normal"
@@ -3972,6 +4170,7 @@
                               "name": "Price",
                               "fill": "#FF5A4F",
                               "content": "$7.43",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 17,
                               "fontWeight": "600"
@@ -3982,7 +4181,7 @@
                               "name": "Open Arrow",
                               "width": 14,
                               "height": 14,
-                              "icon": "arrow-up-right",
+                              "icon": "chevron-down",
                               "library": "lucide",
                               "fill": "#FF5A4F"
                             }
@@ -4021,6 +4220,7 @@
                               "name": "Code",
                               "fill": "#A4A4AC",
                               "content": "TR",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 11,
                               "fontWeight": "700"
@@ -4041,6 +4241,7 @@
                               "name": "Country",
                               "fill": "#F4F4F6",
                               "content": "Türkiye",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 15,
                               "fontWeight": "500"
@@ -4049,8 +4250,9 @@
                               "type": "text",
                               "id": "YsbCq",
                               "name": "Local Price",
-                              "fill": "#6F6F78",
-                              "content": "328,02 ₺",
+                              "fill": "#A4A4AC",
+                              "content": "3 prices",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 12,
                               "fontWeight": "normal"
@@ -4070,6 +4272,7 @@
                               "name": "Price",
                               "fill": "#FFFFFF",
                               "content": "$7.81",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 17,
                               "fontWeight": "600"
@@ -4080,9 +4283,9 @@
                               "name": "Open Arrow",
                               "width": 14,
                               "height": 14,
-                              "icon": "arrow-up-right",
+                              "icon": "chevron-down",
                               "library": "lucide",
-                              "fill": "#6F6F78"
+                              "fill": "#A4A4AC"
                             }
                           ]
                         }
@@ -4119,6 +4322,7 @@
                               "name": "Code",
                               "fill": "#A4A4AC",
                               "content": "CA",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 11,
                               "fontWeight": "700"
@@ -4139,6 +4343,7 @@
                               "name": "Country",
                               "fill": "#F4F4F6",
                               "content": "Canada",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 15,
                               "fontWeight": "500"
@@ -4147,8 +4352,9 @@
                               "type": "text",
                               "id": "UMr8L",
                               "name": "Local Price",
-                              "fill": "#6F6F78",
-                              "content": "C$11.07",
+                              "fill": "#A4A4AC",
+                              "content": "2 prices",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 12,
                               "fontWeight": "normal"
@@ -4168,6 +4374,7 @@
                               "name": "Price",
                               "fill": "#FFFFFF",
                               "content": "$8.02",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 17,
                               "fontWeight": "600"
@@ -4178,9 +4385,9 @@
                               "name": "Open Arrow",
                               "width": 14,
                               "height": 14,
-                              "icon": "arrow-up-right",
+                              "icon": "chevron-down",
                               "library": "lucide",
-                              "fill": "#6F6F78"
+                              "fill": "#A4A4AC"
                             }
                           ]
                         }
@@ -4411,6 +4618,7 @@
               "name": "Caption",
               "fill": "#6F6F78",
               "content": "Loading · rows stream in",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 12,
               "fontWeight": "500"
@@ -4467,37 +4675,21 @@
                       "name": "Error Message",
                       "width": "fill_container",
                       "gap": 10,
+                      "padding": [
+                        0,
+                        0,
+                        0,
+                        6
+                      ],
                       "alignItems": "center",
                       "children": [
-                        {
-                          "type": "frame",
-                          "id": "L5o2x",
-                          "name": "Error Icon",
-                          "width": 36,
-                          "height": 36,
-                          "fill": "#3A1513",
-                          "cornerRadius": 18,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "M3D9C",
-                              "name": "Alert",
-                              "width": 16,
-                              "height": 16,
-                              "icon": "circle-alert",
-                              "library": "lucide",
-                              "fill": "$accent"
-                            }
-                          ]
-                        },
                         {
                           "type": "text",
                           "id": "OX4fy",
                           "name": "Message",
                           "fill": "#F4F4F6",
                           "content": "Couldn't load prices",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 14,
                           "fontWeight": "500"
@@ -4524,9 +4716,33 @@
                           "name": "Label",
                           "fill": "#0B0B0C",
                           "content": "Retry",
+                          "lineHeight": 1.2,
                           "fontFamily": "$font",
                           "fontSize": 14,
                           "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "D7FBsL",
+                      "name": "Icon Button help",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "lBYKv",
+                          "name": "circle-question-mark",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "circle-question-mark",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
                         }
                       ]
                     },
@@ -4563,6 +4779,7 @@
               "name": "Caption",
               "fill": "#6F6F78",
               "content": "Error · whole load failed",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 12,
               "fontWeight": "500"
@@ -4628,7 +4845,7 @@
                           "id": "gHW2q",
                           "name": "Fill",
                           "fill": "#FFFFFF",
-                          "width": 230,
+                          "width": 74,
                           "height": 6
                         }
                       ]
@@ -4651,6 +4868,29 @@
                           "width": 16,
                           "height": 16,
                           "icon": "rotate-cw",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HZm8C",
+                      "name": "Icon Button help",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "VCAOi",
+                          "name": "circle-question-mark",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "circle-question-mark",
                           "library": "lucide",
                           "fill": "#FFFFFF"
                         }
@@ -4722,6 +4962,7 @@
                               "name": "Code",
                               "fill": "#FFFFFF",
                               "content": "PL",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 11,
                               "fontWeight": "700"
@@ -4742,6 +4983,7 @@
                               "name": "Country",
                               "fill": "#F4F4F6",
                               "content": "Poland",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 15,
                               "fontWeight": "500"
@@ -4752,6 +4994,7 @@
                               "name": "Local Price",
                               "fill": "#A4A4AC",
                               "content": "3 prices",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 12,
                               "fontWeight": "normal"
@@ -4771,6 +5014,7 @@
                               "name": "Price",
                               "fill": "#FF5A4F",
                               "content": "$7.43",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 17,
                               "fontWeight": "600"
@@ -4820,6 +5064,7 @@
                               "name": "Code",
                               "fill": "#A4A4AC",
                               "content": "TR",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 11,
                               "fontWeight": "700"
@@ -4840,6 +5085,7 @@
                               "name": "Country",
                               "fill": "#F4F4F6",
                               "content": "Türkiye",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 15,
                               "fontWeight": "500"
@@ -4850,6 +5096,7 @@
                               "name": "Local Price",
                               "fill": "#A4A4AC",
                               "content": "3 prices",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 12,
                               "fontWeight": "normal"
@@ -4869,6 +5116,7 @@
                               "name": "Price",
                               "fill": "#FFFFFF",
                               "content": "$7.81",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 17,
                               "fontWeight": "600"
@@ -4918,6 +5166,7 @@
                               "name": "Code",
                               "fill": "#A4A4AC",
                               "content": "CA",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 11,
                               "fontWeight": "700"
@@ -4938,6 +5187,7 @@
                               "name": "Country",
                               "fill": "#F4F4F6",
                               "content": "Canada",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 15,
                               "fontWeight": "500"
@@ -4948,6 +5198,7 @@
                               "name": "Local Price",
                               "fill": "#FF5A4F",
                               "content": "Couldn't load",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 12,
                               "fontWeight": "normal"
@@ -4967,6 +5218,7 @@
                               "name": "Price",
                               "fill": "#FF5A4F",
                               "content": "Retry",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 14,
                               "fontWeight": "600"
@@ -5016,6 +5268,7 @@
                               "name": "Code",
                               "fill": "#A4A4AC",
                               "content": "US",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 11,
                               "fontWeight": "700"
@@ -5036,6 +5289,7 @@
                               "name": "Country",
                               "fill": "#F4F4F6",
                               "content": "United States",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 15,
                               "fontWeight": "500"
@@ -5046,6 +5300,7 @@
                               "name": "Local Price",
                               "fill": "#A4A4AC",
                               "content": "4 prices",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 12,
                               "fontWeight": "normal"
@@ -5065,6 +5320,7 @@
                               "name": "Price",
                               "fill": "#FFFFFF",
                               "content": "$8.21",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 17,
                               "fontWeight": "600"
@@ -5114,6 +5370,7 @@
                               "name": "Code",
                               "fill": "#A4A4AC",
                               "content": "IN",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 11,
                               "fontWeight": "700"
@@ -5134,6 +5391,7 @@
                               "name": "Country",
                               "fill": "#F4F4F6",
                               "content": "India",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 15,
                               "fontWeight": "500"
@@ -5144,6 +5402,7 @@
                               "name": "Local Price",
                               "fill": "#A4A4AC",
                               "content": "2 prices",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 12,
                               "fontWeight": "normal"
@@ -5163,6 +5422,7 @@
                               "name": "Price",
                               "fill": "#FFFFFF",
                               "content": "$8.40",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 17,
                               "fontWeight": "600"
@@ -5212,6 +5472,7 @@
                               "name": "Code",
                               "fill": "#A4A4AC",
                               "content": "ZA",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 11,
                               "fontWeight": "700"
@@ -5232,6 +5493,7 @@
                               "name": "Country",
                               "fill": "#F4F4F6",
                               "content": "South Africa",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 15,
                               "fontWeight": "500"
@@ -5242,6 +5504,7 @@
                               "name": "Local Price",
                               "fill": "#A4A4AC",
                               "content": "2 prices",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 12,
                               "fontWeight": "normal"
@@ -5261,6 +5524,7 @@
                               "name": "Price",
                               "fill": "#FFFFFF",
                               "content": "$8.41",
+                              "lineHeight": 1.2,
                               "fontFamily": "$font",
                               "fontSize": 17,
                               "fontWeight": "600"
@@ -5318,9 +5582,3138 @@
               "name": "Caption",
               "fill": "#6F6F78",
               "content": "Done · one store failed",
+              "lineHeight": 1.2,
               "fontFamily": "$font",
               "fontSize": 12,
               "fontWeight": "500"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "b70Ja",
+      "x": 1360,
+      "y": 1220,
+      "name": "Desktop / Help",
+      "clip": true,
+      "width": 1280,
+      "height": 800,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "padding": 28,
+      "justifyContent": "end",
+      "alignItems": "end",
+      "children": [
+        {
+          "type": "frame",
+          "id": "aOfnZ",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 0,
+          "name": "Page Mock",
+          "clip": true,
+          "width": 1280,
+          "height": 800,
+          "fill": "#FFFFFF",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "OACwq",
+              "x": 0,
+              "y": 0,
+              "name": "Top Bar",
+              "fill": "#F4F4F6",
+              "width": 1280,
+              "height": 60
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "t6L3Hu",
+              "x": 160,
+              "y": 20,
+              "name": "Logo",
+              "fill": "#DADADF",
+              "width": 70,
+              "height": 20
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 10,
+              "id": "lLYan",
+              "x": 160,
+              "y": 120,
+              "name": "Cover",
+              "fill": "#E6E6EA",
+              "width": 260,
+              "height": 390
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 8,
+              "id": "kl5cl",
+              "x": 470,
+              "y": 130,
+              "name": "Title",
+              "fill": "#E6E6EA",
+              "width": 420,
+              "height": 30
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "JGcW5",
+              "x": 470,
+              "y": 176,
+              "name": "Author",
+              "fill": "#EEEEF1",
+              "width": 220,
+              "height": 16
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 24,
+              "id": "XcpiG",
+              "x": 470,
+              "y": 250,
+              "name": "Buy Button",
+              "fill": "#DADADF",
+              "width": 200,
+              "height": 48
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "bgdtG",
+              "x": 470,
+              "y": 340,
+              "name": "Text Line 0",
+              "fill": "#EEEEF1",
+              "width": 560,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "K4jmD6",
+              "x": 470,
+              "y": 366,
+              "name": "Text Line 1",
+              "fill": "#EEEEF1",
+              "width": 560,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "WjMHG",
+              "x": 470,
+              "y": 392,
+              "name": "Text Line 2",
+              "fill": "#EEEEF1",
+              "width": 560,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "TEMQk",
+              "x": 470,
+              "y": 418,
+              "name": "Text Line 3",
+              "fill": "#EEEEF1",
+              "width": 300,
+              "height": 12
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ylcqk",
+          "name": "Panel",
+          "clip": true,
+          "width": 360,
+          "height": 513,
+          "fill": "#141416",
+          "cornerRadius": 32,
+          "stroke": "#2A2A2E",
+          "strokeWidth": 1,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#00000024",
+            "offset": {
+              "x": 0,
+              "y": 24
+            },
+            "blur": 60
+          },
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 12,
+          "children": [
+            {
+              "type": "frame",
+              "id": "KqGIr",
+              "name": "Top Bar",
+              "width": "fill_container",
+              "gap": 10,
+              "padding": [
+                4,
+                4,
+                0,
+                8
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "L5XeR",
+                  "name": "Track",
+                  "width": "fill_container",
+                  "height": 6,
+                  "fill": "#2A2A2E",
+                  "cornerRadius": 3,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3,
+                      "id": "SLpRY",
+                      "name": "Fill",
+                      "fill": "#FFFFFF",
+                      "width": "fill_container",
+                      "height": 6
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RaNsh",
+                  "name": "Icon Button refresh-cw",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "Q2p2w",
+                      "name": "refresh-cw",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "refresh-cw",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jQzD5",
+                  "name": "Icon Button help",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "GoezK",
+                      "name": "circle-question-mark",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "circle-question-mark",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vaDIr",
+                  "name": "Icon Button x",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "h1HhC",
+                      "name": "x",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "x",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lp8Gs",
+              "name": "List",
+              "clip": true,
+              "width": "fill_container",
+              "height": 341,
+              "layout": "vertical",
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "w16aKT",
+                  "name": "Group Poland (open)",
+                  "width": "fill_container",
+                  "fill": "#1C1C1F",
+                  "cornerRadius": 22,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "OL6rp",
+                      "name": "Row Poland",
+                      "width": "fill_container",
+                      "fill": "#2C2C30",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "gJRrK",
+                          "name": "Code Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "$accent",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "IJGjf",
+                              "name": "Code",
+                              "fill": "#FFFFFF",
+                              "content": "PL",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FYucI",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "u8YKcm",
+                              "name": "Country",
+                              "fill": "#F4F4F6",
+                              "content": "Poland",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "X80Ld",
+                              "name": "Local Price",
+                              "fill": "#A4A4AC",
+                              "content": "3 prices",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YHXvC",
+                          "name": "Price Block",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "M70Mo",
+                              "name": "Price",
+                              "fill": "#FF5A4F",
+                              "content": "$7.43",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "xuJlo",
+                              "name": "Open Arrow",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "chevron-up",
+                              "library": "lucide",
+                              "fill": "#FF5A4F"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Fk8bJ",
+                      "name": "Sublist",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "padding": [
+                        2,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "pxeLN",
+                          "name": "Offer Standard edition",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "padding": [
+                            10,
+                            14,
+                            10,
+                            62
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "fxs5B",
+                              "name": "Name Block",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Comwn",
+                                  "name": "Edition",
+                                  "fill": "#F4F4F6",
+                                  "content": "Standard edition",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "AlM3t",
+                                  "name": "Medium",
+                                  "fill": "#A4A4AC",
+                                  "content": "Ebook",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GNaKw",
+                              "name": "Price Block",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "PI2dw",
+                                  "name": "Price",
+                                  "fill": "#FF5A4F",
+                                  "content": "$7.43",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "WstxA",
+                                  "name": "Local Price",
+                                  "fill": "#A4A4AC",
+                                  "content": "31,21 zł",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "f6XxXA",
+                          "name": "Offer Anniversary edition",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "padding": [
+                            10,
+                            14,
+                            10,
+                            62
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "eInfZ",
+                              "name": "Name Block",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Jckqn",
+                                  "name": "Edition",
+                                  "fill": "#F4F4F6",
+                                  "content": "Anniversary edition",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "vewcG",
+                                  "name": "Medium",
+                                  "fill": "#A4A4AC",
+                                  "content": "Ebook",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Rh0Zd",
+                              "name": "Price Block",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "V6TPq",
+                                  "name": "Price",
+                                  "fill": "#FFFFFF",
+                                  "content": "$9.10",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "p86xJ",
+                                  "name": "Local Price",
+                                  "fill": "#A4A4AC",
+                                  "content": "38,40 zł",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Hih7c",
+                          "name": "Offer Unabridged · Kobo",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "padding": [
+                            10,
+                            14,
+                            12,
+                            62
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Es0js",
+                              "name": "Name Block",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "U4LvDF",
+                                  "name": "Edition",
+                                  "fill": "#F4F4F6",
+                                  "content": "Unabridged · Kobo",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "TyVt2",
+                                  "name": "Medium",
+                                  "fill": "#A4A4AC",
+                                  "content": "Audiobook",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "yR8ez",
+                              "name": "Price Block",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "UXahj",
+                                  "name": "Price",
+                                  "fill": "#FFFFFF",
+                                  "content": "$11.80",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Q5CNA",
+                                  "name": "Local Price",
+                                  "fill": "#A4A4AC",
+                                  "content": "49,90 zł",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "YIMK3",
+                  "name": "Row Türkiye",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Ve1JG",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "MEEYL",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "TR",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yrYj1",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pzsvE",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Türkiye",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "fUTxT",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "3 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "i8W0o",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "y595n",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$7.81",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "eeCWO",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "g5A94",
+                  "name": "Row Canada",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "f5GaS6",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "u9QJI",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "CA",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Y5MCW3",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "FKBZx",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Canada",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "q4PZpt",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "2 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "q92y0",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "u3GRO",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.02",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "Whl1Y",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "LUWQm",
+                  "name": "Row United States",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "l9Pwty",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "YbKSl",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "US",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "w9dOFL",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ls7pk",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "United States",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "V16Ode",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "4 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fhmPs",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "VH7xo",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.21",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "o3Njf",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "J4RFI",
+                  "name": "Row India",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "HA06z",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "yQDfI",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "IN",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "B1p3wN",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UEdg3",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "India",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "usI9W",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "2 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "b5ing8",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "m8c8N",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.40",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "gjUIq",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Z9Pbs",
+                  "name": "Row South Africa",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "qHW7H",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "H6W8ZZ",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "ZA",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Nhf4Z",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Or79X",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "South Africa",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Xwapz",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "2 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "g0ZtF",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "IiTUx",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.41",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "BMJTU",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "e0udA",
+                  "layoutPosition": "absolute",
+                  "x": 0,
+                  "y": 285,
+                  "name": "Bottom Fade",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#14141600",
+                        "position": 0
+                      },
+                      {
+                        "color": "#141416",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 336,
+                  "height": 56
+                },
+                {
+                  "type": "frame",
+                  "id": "YXjWN",
+                  "layoutPosition": "absolute",
+                  "x": 152,
+                  "y": 301,
+                  "name": "More Button",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#232326",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#00000066",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 14
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "j8UqGR",
+                      "name": "Chevron Down",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-down",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "WYuol",
+              "layoutPosition": "absolute",
+              "x": 352,
+              "y": 120,
+              "name": "Scrollbar Thumb",
+              "fill": "#5F5F68",
+              "width": 4,
+              "height": 38
+            },
+            {
+              "type": "frame",
+              "id": "eyi3I",
+              "layoutPosition": "absolute",
+              "x": 0,
+              "y": 0,
+              "name": "Help Scrim",
+              "width": 360,
+              "height": 513,
+              "fill": "#000000A6",
+              "layout": "vertical",
+              "padding": 8,
+              "justifyContent": "end",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "BaonE",
+                  "name": "Help Sheet",
+                  "width": "fill_container",
+                  "fill": "#232326",
+                  "cornerRadius": 26,
+                  "stroke": "#33333A",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "a2gvX",
+                      "name": "Title",
+                      "fill": "#FFFFFF",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Prices differ by country",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font",
+                      "fontSize": 20,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dSvYd",
+                      "name": "Why",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "C0Dwyb",
+                          "name": "Lead",
+                          "fill": "#F4F4F6",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Kobo has a separate store for each country, and the same book can cost different amounts in each.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "GkurP",
+                          "name": "Detail",
+                          "fill": "#C4C4CC",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Some books are listed more than once, for example by different publishers, and each listing is sold only in some countries. So “No price found” can simply mean that listing isn’t sold there.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "ruj6I",
+                      "name": "Check by hand",
+                      "fill": "#C4C4CC",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "To check by hand, open that country’s Kobo store, search for the title and author, and pick the one with the same format, ebook or audiobook.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Jh9rW",
+                      "name": "Tip",
+                      "width": "fill_container",
+                      "fill": "#2C2C30",
+                      "cornerRadius": 16,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "YfF1h",
+                          "name": "Tip Text",
+                          "fill": "#F4F4F6",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "If Kobo pauses our lookups, wait a few minutes and try again.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "h6y6WX",
+                      "name": "Got it Button",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 22,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "c2PoUA",
+                          "name": "Label",
+                          "fill": "#0B0B0C",
+                          "content": "Got it",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "J73vt",
+      "x": 470,
+      "y": 2847,
+      "name": "Mobile / Help",
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "#FFFFFF",
+      "layout": "vertical",
+      "justifyContent": "end",
+      "children": [
+        {
+          "type": "frame",
+          "id": "Mb9wW",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 0,
+          "name": "Page Mock",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "#FFFFFF",
+          "layout": "none",
+          "children": [
+            {
+              "type": "rectangle",
+              "id": "VDnMM",
+              "x": 0,
+              "y": 0,
+              "name": "Top Bar",
+              "fill": "#F4F4F6",
+              "width": 390,
+              "height": 100
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "XVhV7",
+              "x": 20,
+              "y": 56,
+              "name": "Logo",
+              "fill": "#DADADF",
+              "width": 70,
+              "height": 20
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 10,
+              "id": "SMWzW",
+              "x": 95,
+              "y": 120,
+              "name": "Cover",
+              "fill": "#E6E6EA",
+              "width": 200,
+              "height": 300
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 8,
+              "id": "h2fpW",
+              "x": 30,
+              "y": 450,
+              "name": "Title",
+              "fill": "#E6E6EA",
+              "width": 330,
+              "height": 26
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "PoRaJ",
+              "x": 30,
+              "y": 490,
+              "name": "Author",
+              "fill": "#EEEEF1",
+              "width": 180,
+              "height": 14
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 24,
+              "id": "o3wL3",
+              "x": 30,
+              "y": 530,
+              "name": "Buy Button",
+              "fill": "#DADADF",
+              "width": 330,
+              "height": 48
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "iGmFs",
+              "x": 30,
+              "y": 610,
+              "name": "Text Line 0",
+              "fill": "#EEEEF1",
+              "width": 330,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "iTim1",
+              "x": 30,
+              "y": 634,
+              "name": "Text Line 1",
+              "fill": "#EEEEF1",
+              "width": 330,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "GXa48",
+              "x": 30,
+              "y": 658,
+              "name": "Text Line 2",
+              "fill": "#EEEEF1",
+              "width": 330,
+              "height": 12
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 6,
+              "id": "gW3Zn",
+              "x": 30,
+              "y": 682,
+              "name": "Text Line 3",
+              "fill": "#EEEEF1",
+              "width": 200,
+              "height": 12
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "id": "XnRRA",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 0,
+          "name": "Scrim",
+          "fill": "#0B0B0C99",
+          "width": 390,
+          "height": 844
+        },
+        {
+          "type": "frame",
+          "id": "o2Rym",
+          "name": "Sheet",
+          "width": "fill_container",
+          "fill": "#141416",
+          "cornerRadius": [
+            32,
+            32,
+            0,
+            0
+          ],
+          "stroke": "#2A2A2E",
+          "strokeWidth": 1,
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#00000024",
+            "offset": {
+              "x": 0,
+              "y": 24
+            },
+            "blur": 60
+          },
+          "layout": "vertical",
+          "gap": 8,
+          "padding": [
+            10,
+            12,
+            28,
+            12
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "bxs9D",
+              "name": "Grabber Zone",
+              "width": "fill_container",
+              "padding": [
+                0,
+                0,
+                8,
+                0
+              ],
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": 2,
+                  "id": "jDvHr",
+                  "name": "Grabber",
+                  "fill": "$night-line",
+                  "width": 40,
+                  "height": 4
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Imh6k",
+              "name": "Top Bar",
+              "width": "fill_container",
+              "gap": 10,
+              "padding": [
+                4,
+                4,
+                0,
+                8
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "MBQEZ",
+                  "name": "Track",
+                  "width": "fill_container",
+                  "height": 6,
+                  "fill": "#2A2A2E",
+                  "cornerRadius": 3,
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 3,
+                      "id": "hjywF",
+                      "name": "Fill",
+                      "fill": "#FFFFFF",
+                      "width": "fill_container",
+                      "height": 6
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "e2L6mD",
+                  "name": "Icon Button refresh-cw",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "oAzqA",
+                      "name": "refresh-cw",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "refresh-cw",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "s8HssU",
+                  "name": "Icon Button help",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "pIy83",
+                      "name": "circle-question-mark",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "circle-question-mark",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PVkRy",
+                  "name": "Icon Button x",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "chOhx",
+                      "name": "x",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "x",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "x54vcA",
+              "name": "List",
+              "clip": true,
+              "width": "fill_container",
+              "height": 527,
+              "layout": "vertical",
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "hq70K",
+                  "name": "Group Poland (open)",
+                  "width": "fill_container",
+                  "fill": "#1C1C1F",
+                  "cornerRadius": 22,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MiLsI",
+                      "name": "Row Poland",
+                      "width": "fill_container",
+                      "fill": "#2C2C30",
+                      "cornerRadius": 20,
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "TBcOC",
+                          "name": "Code Chip",
+                          "width": 36,
+                          "height": 36,
+                          "fill": "$accent",
+                          "cornerRadius": 18,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tfJO1",
+                              "name": "Code",
+                              "fill": "#FFFFFF",
+                              "content": "PL",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "IvYxe",
+                          "name": "Name Block",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 2,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "q8mI83",
+                              "name": "Country",
+                              "fill": "#F4F4F6",
+                              "content": "Poland",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font",
+                              "fontSize": 15,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "dSJO4",
+                              "name": "Local Price",
+                              "fill": "#A4A4AC",
+                              "content": "3 prices",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Pgwii",
+                          "name": "Price Block",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Zgsjo",
+                              "name": "Price",
+                              "fill": "#FF5A4F",
+                              "content": "$7.43",
+                              "lineHeight": 1.2,
+                              "fontFamily": "$font",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "cWlTF",
+                              "name": "Open Arrow",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "chevron-up",
+                              "library": "lucide",
+                              "fill": "#FF5A4F"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kDAPl",
+                      "name": "Sublist",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "padding": [
+                        2,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "s7lJal",
+                          "name": "Offer Standard edition",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "padding": [
+                            10,
+                            14,
+                            10,
+                            62
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "LoPW4",
+                              "name": "Name Block",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "VZicR",
+                                  "name": "Edition",
+                                  "fill": "#F4F4F6",
+                                  "content": "Standard edition",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "NU2CL",
+                                  "name": "Medium",
+                                  "fill": "#A4A4AC",
+                                  "content": "Ebook",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "s7nEey",
+                              "name": "Price Block",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "xHUa0",
+                                  "name": "Price",
+                                  "fill": "#FF5A4F",
+                                  "content": "$7.43",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "U1m6ms",
+                                  "name": "Local Price",
+                                  "fill": "#A4A4AC",
+                                  "content": "31,21 zł",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "n2S3e2",
+                          "name": "Offer Anniversary edition",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "padding": [
+                            10,
+                            14,
+                            10,
+                            62
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "WQ6Hz",
+                              "name": "Name Block",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "p2XIMS",
+                                  "name": "Edition",
+                                  "fill": "#F4F4F6",
+                                  "content": "Anniversary edition",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Ovlir",
+                                  "name": "Medium",
+                                  "fill": "#A4A4AC",
+                                  "content": "Ebook",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "FHf9e",
+                              "name": "Price Block",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cTJQQ",
+                                  "name": "Price",
+                                  "fill": "#FFFFFF",
+                                  "content": "$9.10",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "LTp6W",
+                                  "name": "Local Price",
+                                  "fill": "#A4A4AC",
+                                  "content": "38,40 zł",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pCckC",
+                          "name": "Offer Unabridged · Kobo",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "padding": [
+                            10,
+                            14,
+                            12,
+                            62
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "NAshS",
+                              "name": "Name Block",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "rRlMS",
+                                  "name": "Edition",
+                                  "fill": "#F4F4F6",
+                                  "content": "Unabridged · Kobo",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BVx6h",
+                                  "name": "Medium",
+                                  "fill": "#A4A4AC",
+                                  "content": "Audiobook",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "t2tic",
+                              "name": "Price Block",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "mVYOx",
+                                  "name": "Price",
+                                  "fill": "#FFFFFF",
+                                  "content": "$11.80",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 15,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "APmpa",
+                                  "name": "Local Price",
+                                  "fill": "#A4A4AC",
+                                  "content": "49,90 zł",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "$font",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "k0mpQZ",
+                  "name": "Row Türkiye",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "cIt26",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "p9JxRg",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "TR",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bxa3O",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "k1kPxt",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Türkiye",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "T7tUpP",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "3 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HB176",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "F0Vo4",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$7.81",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "NkzDd",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o70KlN",
+                  "name": "Row Canada",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "SDwae",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "yhhwq",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "CA",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DvhHS",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "G33Q3H",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Canada",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "CmgGM",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "2 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hGyaG",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eKzdM",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.02",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "C01F2N",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Z6GtQn",
+                  "name": "Row United States",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "XUEet",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "s4vLE0",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "US",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "UnQzS",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "gqWtZ",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "United States",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "IGveQ",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "4 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "U6dwL",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "SQrV0",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.21",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "Gjmg2",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "d3diW",
+                  "name": "Row India",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "p9NgTT",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "t7rDjR",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "IN",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ZMMGY",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iCdqe",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "India",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iixjX",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "2 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LsHpz",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "SgGjN",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.40",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "c1LSA8",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "WZqD5",
+                  "name": "Row South Africa",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Rj0Ys",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "YSdFS",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "ZA",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ehCGs",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "mLhKt",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "South Africa",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "n9V5P",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "2 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "n7p5LE",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "c2Zpo",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.41",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "uPEFh",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QFGEo",
+                  "name": "Row Australia",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "SzF9o",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "CvhmU",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "AU",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ERYTL",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "cEYIx",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Australia",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "byBpN",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "3 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "o77mQ",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bEB31",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.60",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "Z6mCL",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "x7xwi",
+                  "name": "Row Hong Kong",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "RlEv0",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "BPXOP",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "HK",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "H8ieg",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "SaQ7v",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Hong Kong",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "nOAx8",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "2 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "erMPF",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Q49f7",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.79",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "wGzrM",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TMenq",
+                  "name": "Row Japan",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 20,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "g9EdUJ",
+                      "name": "Code Chip",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#232326",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UN2wr",
+                          "name": "Code",
+                          "fill": "#A4A4AC",
+                          "content": "JP",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KUVfD",
+                      "name": "Name Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "a4zZ9w",
+                          "name": "Country",
+                          "fill": "#F4F4F6",
+                          "content": "Japan",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "IT2Q6",
+                          "name": "Local Price",
+                          "fill": "#A4A4AC",
+                          "content": "3 prices",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "q9sIp",
+                      "name": "Price Block",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "cDXFo",
+                          "name": "Price",
+                          "fill": "#FFFFFF",
+                          "content": "$8.80",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "NGLqW",
+                          "name": "Open Arrow",
+                          "width": 14,
+                          "height": 14,
+                          "icon": "chevron-down",
+                          "library": "lucide",
+                          "fill": "#A4A4AC"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "JBcAD",
+                  "layoutPosition": "absolute",
+                  "x": 0,
+                  "y": 471,
+                  "name": "Bottom Fade",
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 180,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#14141600",
+                        "position": 0
+                      },
+                      {
+                        "color": "#141416",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 366,
+                  "height": 56
+                },
+                {
+                  "type": "frame",
+                  "id": "R4kBH",
+                  "layoutPosition": "absolute",
+                  "x": 167,
+                  "y": 487,
+                  "name": "More Button",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#232326",
+                  "cornerRadius": 16,
+                  "effect": {
+                    "type": "shadow",
+                    "shadowType": "outer",
+                    "color": "#00000066",
+                    "offset": {
+                      "x": 0,
+                      "y": 6
+                    },
+                    "blur": 14
+                  },
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "K5rME9",
+                      "name": "Chevron Down",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-down",
+                      "library": "lucide",
+                      "fill": "#FFFFFF"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "ntWZT",
+              "layoutPosition": "absolute",
+              "x": 382,
+              "y": 138,
+              "name": "Scrollbar Thumb",
+              "fill": "#5F5F68",
+              "width": 4,
+              "height": 38
+            },
+            {
+              "type": "frame",
+              "id": "ZXa2P",
+              "layoutPosition": "absolute",
+              "x": 0,
+              "y": 0,
+              "name": "Help Scrim",
+              "width": 390,
+              "height": 633,
+              "fill": "#000000A6",
+              "cornerRadius": [
+                32,
+                32,
+                0,
+                0
+              ],
+              "layout": "vertical",
+              "padding": [
+                8,
+                8,
+                28,
+                8
+              ],
+              "justifyContent": "end",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "TgYp9",
+                  "name": "Help Sheet",
+                  "width": "fill_container",
+                  "fill": "#232326",
+                  "cornerRadius": 26,
+                  "stroke": "#33333A",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "VLInD",
+                      "name": "Title",
+                      "fill": "#FFFFFF",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Prices differ by country",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font",
+                      "fontSize": 20,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "lekKg",
+                      "name": "Why",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "D6hINt",
+                          "name": "Lead",
+                          "fill": "#F4F4F6",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Kobo has a separate store for each country, and the same book can cost different amounts in each.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "NZj5o",
+                          "name": "Detail",
+                          "fill": "#C4C4CC",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Some books are listed more than once, for example by different publishers, and each listing is sold only in some countries. So “No price found” can simply mean that listing isn’t sold there.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "wDtGq",
+                      "name": "Check by hand",
+                      "fill": "#C4C4CC",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "To check by hand, open that country’s Kobo store, search for the title and author, and pick the one with the same format, ebook or audiobook.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "SWNoE",
+                      "name": "Tip",
+                      "width": "fill_container",
+                      "fill": "#2C2C30",
+                      "cornerRadius": 16,
+                      "padding": [
+                        12,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QEyyk",
+                          "name": "Tip Text",
+                          "fill": "#F4F4F6",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "If Kobo pauses our lookups, wait a few minutes and try again.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$font",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "D9bnG",
+                      "name": "Got it Button",
+                      "width": "fill_container",
+                      "height": 44,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 22,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "qrBWX",
+                          "name": "Label",
+                          "fill": "#0B0B0C",
+                          "content": "Got it",
+                          "lineHeight": 1.2,
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -5366,7 +8759,7 @@
     },
     "font": {
       "type": "string",
-      "value": "Inter"
+      "value": "system-ui"
     },
     "night": {
       "type": "color",

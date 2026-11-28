@@ -146,8 +146,7 @@
   .load-btn:focus-visible, .retry-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .load-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .errmsg { flex: 1; min-width: 0; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #f4f4f6; }
-  .errmsg .eic { width: 36px; height: 36px; border-radius: 50%; background: var(--red-tint); color: var(--red); display: grid; place-items: center; flex: none; }
-  .errmsg .eic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .errmsg { padding-inline-start: 6px; white-space: nowrap; }
   .kp-btn:disabled { opacity: .4; cursor: default; }
   .kp-panel:not([data-s="loading"]):not([data-s="done"]) .list-wrap { display: none; }
   @property --mt { syntax: "<length>"; inherits: false; initial-value: 0px; }
@@ -274,6 +273,20 @@
   @keyframes pulse { 50% { opacity: .5; } }
   @media (prefers-reduced-motion: reduce) { .rows.loading .sk { animation: none; } .row.fresh, .grp.fresh { animation: none; } .sub, .chev { transition: none; } }
 
+  .kp-panel.helping { min-height: var(--help-h, 0); }
+  .help { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px; background: #000000a6; border-radius: 32px; opacity: 0; visibility: hidden; transition: opacity 180ms ease, visibility 0s linear 180ms; }
+  .helping .help { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .help-card { background: var(--raised); border: 1px solid var(--line); border-radius: 26px; padding: 18px; display: grid; gap: 16px; transform: translateY(10px); transition: transform 240ms var(--ease); }
+  .helping .help-card { transform: none; }
+  .help-card h2 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; font-weight: 600; color: #fff; text-wrap: balance; }
+  .help-card p { margin: 0; font-size: 14px; line-height: 1.5; color: #c4c4cc; text-wrap: pretty; }
+  .help-card .why { display: grid; gap: 8px; }
+  .help-card .intro { font-size: 15px; line-height: 1.45; color: #f4f4f6; }
+  .help-card .tip { background: #2c2c30; border-radius: 16px; padding: 12px 14px; color: #f4f4f6; }
+  .help-ok { height: 44px; border: 0; border-radius: 22px; background: #fff; color: var(--ink); font: 600 15px var(--font); cursor: pointer; transition: background-color 150ms ease, transform 150ms var(--ease); }
+  .help-ok:hover { background: #e6e6e8; } .help-ok:active { transform: scale(.96); }
+  .help-ok:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .help, .help-card { transition: none; } }
   .kp-scrim.on { opacity: .55; pointer-events: auto; }
   @media (min-width: 601px) { .kp-scrim { display: none; } }
   @media (max-width: 600px) { .kp-shell { right: 8px; bottom: 8px; } }
@@ -314,15 +327,28 @@
     <div class="kp-panel" id="panel" data-s="idle" role="dialog" aria-label="Kobo prices">
       <div class="top">
         <button class="load-btn" id="load" type="button">Load prices</button>
-        <div class="errmsg"><span class="eic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span><span>Couldn't load prices</span></div>
+        <div class="errmsg"><span>Couldn't load prices</span></div>
         <button class="retry-btn" id="retry" type="button">Retry</button>
         <div class="track"><i id="bar"></i></div>
         <button class="kp-btn" aria-label="Reload prices" id="reload"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg></button>
+        <button class="kp-btn" aria-label="How this works" id="help" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
         <button class="kp-btn" aria-label="Close" id="close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="list-wrap" id="wrap"><div class="rows" id="rows"></div>
         <div class="sb" aria-hidden="true"><i id="thumb"></i></div>
         <button class="more" id="more" aria-label="Scroll for more stores"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      <div class="help" id="helpview" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="help-card">
+          <h2 id="help-title">Prices differ by country</h2>
+          <div class="why">
+            <p class="intro">Kobo has a separate store for each country, and the same book can cost different amounts in&nbsp;each.</p>
+            <p>Some books are listed more than once, for example by different publishers, and each listing is sold only in some countries. So “No price found” can simply mean that listing isn’t sold there.</p>
+          </div>
+          <p>To check by hand, open that country’s Kobo store, search for the title and author, and pick the one with the same format, ebook or audiobook.</p>
+          <p class="tip">If Kobo pauses our lookups, wait a few minutes and try again.</p>
+          <button class="help-ok" id="helpok" type="button">Got it</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -446,6 +472,19 @@
     shell.style.height = panel.offsetHeight + 2 + "px";
   };
 
+  const helpview = $("helpview"), helpbtn = $("help");
+  const setInert = (on) => { for (const el of [panel.querySelector(".top"), wrap]) on ? el.setAttribute("inert", "") : el.removeAttribute("inert"); };
+  const openHelp = () => {
+    if (panel.classList.contains("helping")) return;
+    panel.style.setProperty("--help-h", helpview.firstElementChild.offsetHeight + 16 + "px");
+    panel.classList.add("helping"); setInert(true);
+    setTimeout(() => $("helpok").focus({ preventScroll: true }), 60);
+  };
+  const closeHelp = (refocus = true) => {
+    if (!panel.classList.contains("helping")) return;
+    panel.classList.remove("helping"); setInert(false);
+    if (refocus) helpbtn.focus({ preventScroll: true });
+  };
   const open = () => {
     if (isOpen) return; isOpen = true;
     shell.classList.add("open"); fitList(); sizeOpen();
@@ -455,6 +494,7 @@
   };
   const close = () => {
     if (!isOpen) return; isOpen = false;
+    closeHelp(false);
     shell.classList.remove("hint");
     shell.classList.remove("open"); scrim.classList.remove("on"); pill.setAttribute("aria-expanded", "false");
     sizeClosed(); pill.focus({ preventScroll: true });
@@ -462,9 +502,11 @@
 
   $("close").addEventListener("click", close);
   scrim.addEventListener("click", close);
-  addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { if (panel.classList.contains("helping")) closeHelp(); else close(); } });
+  helpbtn.addEventListener("click", openHelp);
+  $("helpok").addEventListener("click", () => closeHelp());
   document.addEventListener("pointerdown", (e) => { if (isOpen && !shell.contains(e.target) && !mobile()) close(); });
-  addEventListener("resize", () => (isOpen ? sizeOpen() : sizeClosed()));
+  addEventListener("resize", () => { if (panel.classList.contains("helping")) panel.style.setProperty("--help-h", helpview.firstElementChild.offsetHeight + 16 + "px"); isOpen ? sizeOpen() : sizeClosed(); });
   new ResizeObserver(() => { if (!isOpen) sizeClosed(); }).observe(pill);
 
   let state = "idle", loaded = 0, timer, failNext = false, partial = false, owned = false;

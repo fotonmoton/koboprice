@@ -54,3 +54,7 @@ npm run typecheck        # check the types
 npm run lint             # check and fix the code style
 npm run watch            # rebuild on changes and run Firefox with the extension
 ```
+
+## AI policy
+
+This project is developed with the help of AI coding assistants. Every change is reviewed and committed by me, and the result is tested by hand against kobo.com. Contributions that were written with AI are welcome if you have read, understood and tested them, and say so in the pull request.

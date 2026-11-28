@@ -29,7 +29,6 @@
   },
   "dependencies": {
     "currency.js": "^2.0.4",
-    "date-fns": "^4.4.0",
     "preact": "^11.2.0"
   }
 }

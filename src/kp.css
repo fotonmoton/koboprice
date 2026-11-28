@@ -100,22 +100,22 @@
     @apply flex flex-none items-center gap-2.5 pb-2 pl-2 pr-1 pt-1;
   }
   .kp-load-btn {
-    @apply kp-btn-white h-11 flex-1 animate-kp-swap text-[15px];
+    @apply kp-btn-white h-11 flex-1 animate-kp-swap text-[15px] motion-reduce:animate-none;
   }
   .kp-retry-btn {
     @apply kp-btn-white h-9 flex-none px-4 text-[14px];
   }
   .kp-progress {
-    @apply h-1.5 flex-1 animate-kp-swap overflow-hidden rounded-[3px] bg-kp-line;
+    @apply h-1.5 flex-1 animate-kp-swap overflow-hidden rounded-[3px] bg-kp-line motion-reduce:animate-none;
   }
   .kp-progress-bar {
     @apply h-full w-full origin-left rounded-[3px] bg-white transition-transform duration-200 ease-linear motion-reduce:transition-none;
   }
   .kp-alert-dot {
-    @apply grid size-9 flex-none animate-kp-swap place-items-center rounded-full bg-kp-red-tint text-kp-red;
+    @apply grid size-9 flex-none animate-kp-swap place-items-center rounded-full bg-kp-red-tint text-kp-red motion-reduce:animate-none;
   }
   .kp-alert-text {
-    @apply min-w-0 flex-1 animate-kp-swap text-[14px] font-medium text-kp-soft;
+    @apply min-w-0 flex-1 animate-kp-swap text-[14px] font-medium text-kp-soft motion-reduce:animate-none;
   }
 
   /* ---- the list ---- */
@@ -166,7 +166,7 @@
     @apply size-4 motion-reduce:animate-none;
   }
   .kp-bob {
-    @apply group-data-[open]/shell:animate-kp-bob;
+    @apply group-data-[open]/shell:animate-kp-bob motion-reduce:!animate-none;
   }
 
   /* ---- a store's row ---- */

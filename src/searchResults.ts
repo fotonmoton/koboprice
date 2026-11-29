@@ -144,14 +144,21 @@ const normalize = (text: string) =>
 const authorsKey = (authors: string[]) =>
   authors.map(normalize).filter(Boolean).sort().join("|");
 
-// Identifies a book regardless of its edition: its format, and its title and
-// authors the way isSameWork compares them. Null when the title or authors are
-// unknown, which also means the book can't be searched for.
-export const bookKey = (book: Book): string | null => {
-  const title = normalize(book.title);
-  const authors = authorsKey(book.authors);
+// Identifies a work, in any medium and edition: its title and authors. Null
+// when either is unknown.
+const workKey = ({ title, authors }: { title: string; authors: string[] }) => {
+  const key = [normalize(title), authorsKey(authors)];
 
-  return title && authors ? `${book.format}:${title}|${authors}` : null;
+  return key.every(Boolean) ? key.join("|") : null;
+};
+
+// Identifies a book regardless of its edition: its format and its work. Null
+// when the title or authors are unknown, which also means the book can't be
+// searched for.
+export const bookKey = (book: Book): string | null => {
+  const work = workKey(book);
+
+  return work && `${book.format}:${work}`;
 };
 
 // Is this result the same work as `book`: the same title and the same
@@ -159,13 +166,7 @@ export const bookKey = (book: Book): string | null => {
 // is skipped, so the worst case is a store reported as "not found", never the
 // price of a different book.
 export const isSameWork = (book: Book, result: SearchResult) => {
-  const title = normalize(book.title);
-  const authors = authorsKey(book.authors);
+  const work = workKey(book);
 
-  return (
-    title !== "" &&
-    authors !== "" &&
-    normalize(result.title) === title &&
-    authorsKey(result.authors) === authors
-  );
+  return work !== null && workKey(result) === work;
 };

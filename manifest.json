@@ -1,7 +1,7 @@
 {
   "name": "Kobo Price",
   "description": "Compare ebook & audiobook prices across all Kobo stores, sorted and converted to USD.",
-  "version": "1.5.1",
+  "version": "2.0.0",
   "manifest_version": 3,
   "minimum_chrome_version": "88",
   "content_scripts": [

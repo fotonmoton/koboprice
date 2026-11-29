@@ -2,7 +2,7 @@
 
 Compare ebook and audiobook prices across all Kobo country stores.
 
-![The Kobo Price panel open on a book page](./img/example.png)
+![Every Kobo store, cheapest first: the Kobo Price panel](./store/chrome/1-cheapest-first.png)
 
 ## Installation
 

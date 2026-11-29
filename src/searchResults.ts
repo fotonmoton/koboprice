@@ -1,4 +1,5 @@
 import type { Book, BookFormat } from "./book";
+import { AUTHOR_LINK, authorNames, clean } from "./book";
 
 // A book in the search results. Besides who it is, a result shows what sets
 // this edition apart and what it costs: kept as the page shows it, and only
@@ -15,16 +16,12 @@ export type SearchResult = {
 };
 
 const TITLE_LINK = 'a[data-testid="title"]';
-const AUTHOR_LINK = 'a[href*="/author/"]';
 const AUTHORS_BLOCK = '[data-testid="authors"]';
 const RESULT_PATH = /\/(ebook|audiobook)\/([^/?#]+)/;
 
 const PRICING = '[data-testid$="-pricing"]';
 // (sic: Kobo's own spelling)
 const YEAR = '[data-testid="book-card-pulication-year"] p';
-
-const clean = (text: string | null | undefined) =>
-  (text ?? "").replace(/\s+/g, " ").trim();
 
 const pathOf = (link: Element) =>
   (link.getAttribute("href") ?? "").split("?")[0];
@@ -53,11 +50,7 @@ const authorsOf = (container: Element) => {
   const links = (root: ParentNode) => [...root.querySelectorAll(AUTHOR_LINK)];
   const block = container.querySelector(AUTHORS_BLOCK);
   const listed = block ? links(block) : [];
-  const names = (listed.length > 0 ? listed : links(container)).map((link) =>
-    clean(link.textContent),
-  );
-
-  return [...new Set(names.filter(Boolean))];
+  return authorNames(listed.length > 0 ? listed : links(container));
 };
 
 const TOTAL = '[data-testid="total-results-search"]';

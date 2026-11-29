@@ -15,13 +15,21 @@ export type Book = {
   authors: string[];
 };
 
-const AUTHOR_LINK = 'a[href*="/author/"]';
+// A link to an author, on a book page and in search results alike. Both are
+// read the same way, so that a book and its search results name the same
+// people.
+export const AUTHOR_LINK = 'a[href*="/author/"]';
 
 // "/pl/en/ebook/some-book" -> language "en", format "ebook", slug "some-book"
 const BOOK_PATH = /^\/[a-z]{2}\/([a-z]{2})\/(ebook|audiobook)\/([^/?#]+)/;
 
-const clean = (text: string | null | undefined) =>
+export const clean = (text: string | null | undefined) =>
   (text ?? "").replace(/\s+/g, " ").trim();
+
+// The names in author links, each once.
+export const authorNames = (links: Iterable<Element>) => [
+  ...new Set([...links].map((link) => clean(link.textContent)).filter(Boolean)),
+];
 
 const readTitle = (page: ParentNode) =>
   clean(page.querySelector("h1")?.textContent);
@@ -37,11 +45,7 @@ const readAuthors = (page: ParentNode) => {
     if (scope?.tagName === "BODY" || scope?.tagName === "HTML") return [];
   }
 
-  const names = [...(scope?.querySelectorAll(AUTHOR_LINK) ?? [])].map((link) =>
-    clean(link.textContent),
-  );
-
-  return [...new Set(names.filter(Boolean))];
+  return authorNames(scope?.querySelectorAll(AUTHOR_LINK) ?? []);
 };
 
 // Reads the book from a Kobo product page. Null when `pathname` isn't one.

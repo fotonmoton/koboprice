@@ -1,13 +1,26 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+vi.mock("./fetchDocument", () => ({ fetchDocument: vi.fn() }));
+
 // The guard keeps its state per module instance, so every test gets a fresh
-// one, and the LookupError class has to come from the same module instance.
+// one, and the LookupError class and the fetch have to come from the same
+// module instance.
 const fresh = async () => {
   vi.resetModules();
   const guard = await import("./searchGuard");
   const { LookupError } = await import("./lookupError");
-  return { ...guard, LookupError };
+  const { fetchDocument } = await import("./fetchDocument");
+  // Kobo refuses the next page asked for
+  const refuse = () =>
+    vi
+      .mocked(fetchDocument)
+      .mockRejectedValueOnce(new LookupError("blocked", "HTTP 429"));
+  return { ...guard, LookupError, refuse };
 };
+
+// a search that reads one page
+const readPage = (fetchPage: (url: string) => Promise<unknown>) =>
+  fetchPage("https://www.kobo.com/pl/en/search?query=x");
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -76,14 +89,13 @@ describe("search guard", () => {
 
   describe("when Kobo refuses a search", () => {
     it("sends no more searches, and says why", async () => {
-      const { guardedSearch, LookupError } = await fresh();
+      const { guardedSearch, refuse } = await fresh();
       const later = vi.fn(async () => "found");
 
-      await expect(
-        guardedSearch(async () => {
-          throw new LookupError("blocked", "HTTP 429");
-        }),
-      ).rejects.toMatchObject({ kind: "blocked" });
+      refuse();
+      await expect(guardedSearch(readPage)).rejects.toMatchObject({
+        kind: "blocked",
+      });
 
       await expect(guardedSearch(later)).rejects.toMatchObject({
         kind: "blocked",
@@ -93,12 +105,11 @@ describe("search guard", () => {
     });
 
     it("also stops the searches already waiting their turn", async () => {
-      const { guardedSearch, LookupError } = await fresh();
+      const { guardedSearch, refuse } = await fresh();
       const waiting = vi.fn(async () => "found");
 
-      const refused = guardedSearch(async () => {
-        throw new LookupError("blocked");
-      });
+      refuse();
+      const refused = guardedSearch(readPage);
       const queued = guardedSearch(waiting);
       const assertions = Promise.all([
         expect(refused).rejects.toMatchObject({ kind: "blocked" }),
@@ -110,13 +121,14 @@ describe("search guard", () => {
       expect(waiting).not.toHaveBeenCalled();
     });
 
-    it("sends no more searches once told that one was refused, though it didn't throw", async () => {
-      const { guardedSearch, blockSearches } = await fresh();
+    it("sends no more searches after a refused page, though the search went on without it", async () => {
+      const { guardedSearch, refuse } = await fresh();
       const later = vi.fn(async () => "found");
 
+      refuse();
       await expect(
-        guardedSearch(async () => {
-          blockSearches();
+        guardedSearch(async (fetchPage) => {
+          await readPage(fetchPage).catch(() => {});
           return "what was got";
         }),
       ).resolves.toBe("what was got");
@@ -128,13 +140,10 @@ describe("search guard", () => {
     });
 
     it("searches again after a reset (a new load or a retry)", async () => {
-      const { guardedSearch, resetSearchGuard, LookupError } = await fresh();
+      const { guardedSearch, resetSearchGuard, refuse } = await fresh();
 
-      await expect(
-        guardedSearch(async () => {
-          throw new LookupError("blocked");
-        }),
-      ).rejects.toThrow();
+      refuse();
+      await expect(guardedSearch(readPage)).rejects.toThrow();
 
       resetSearchGuard();
 
@@ -144,14 +153,12 @@ describe("search guard", () => {
     });
   });
 
-  it("keeps searching after other kinds of failure", async () => {
+  it("keeps searching after a page fails another way", async () => {
     const { guardedSearch, LookupError } = await fresh();
+    const { fetchDocument } = await import("./fetchDocument");
+    vi.mocked(fetchDocument).mockRejectedValueOnce(new LookupError("timeout"));
 
-    await expect(
-      guardedSearch(async () => {
-        throw new LookupError("timeout");
-      }),
-    ).rejects.toThrow();
+    await expect(guardedSearch(readPage)).rejects.toThrow();
 
     const next = guardedSearch(async () => "found");
     await vi.advanceTimersByTimeAsync(1_000);

@@ -2,11 +2,9 @@ import type { Book } from "./book";
 import { searchPageUrl } from "./book";
 import type { CachedSearch } from "./cache";
 import { cacheSearch, getKnownOffers, getSearch } from "./cache";
-import { fetchDocument } from "./fetchDocument";
-import { LookupError } from "./lookupError";
 import type { EditionOffer } from "./offers";
 import { offersOf } from "./offers";
-import { blockSearches, guardedSearch } from "./searchGuard";
+import { guardedSearch } from "./searchGuard";
 import { bookKey, parseSearchResults, resultPages } from "./searchResults";
 
 // What a store's search for a book found: its offers, and the pages of the
@@ -40,35 +38,21 @@ export const searchStore = async (
   const pageUrl = (page: number) =>
     searchPageUrl(store, book.language, query, page);
 
-  const { pages, missingPages } = await guardedSearch(async () => {
-    const first = await fetchDocument(pageUrl(1));
+  const { pages, missingPages } = await guardedSearch(async (fetchPage) => {
+    const first = await fetchPage(pageUrl(1));
     if (!first) return { pages: [], missingPages: [] };
 
     const count = Math.min(resultPages(first), MAX_PAGES);
     const later = await Promise.allSettled(
-      Array.from({ length: count - 1 }, (_, i) =>
-        fetchDocument(pageUrl(i + 2)),
-      ),
+      Array.from({ length: count - 1 }, (_, i) => fetchPage(pageUrl(i + 2))),
     );
 
     const pages = [first];
     const missingPages: number[] = [];
 
     later.forEach((outcome, i) => {
-      if (outcome.status === "fulfilled") {
-        if (outcome.value) pages.push(outcome.value);
-        return;
-      }
-
-      missingPages.push(i + 2);
-      // the guard learns of a refusal from a search that throws; this one
-      // doesn't, because the pages that were read are used
-      if (
-        outcome.reason instanceof LookupError &&
-        outcome.reason.kind === "blocked"
-      ) {
-        blockSearches();
-      }
+      if (outcome.status === "rejected") missingPages.push(i + 2);
+      else if (outcome.value) pages.push(outcome.value);
     });
 
     return { pages, missingPages };

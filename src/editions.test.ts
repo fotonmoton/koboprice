@@ -4,14 +4,19 @@ import type { Book } from "./book";
 import { knownOffers, searchStore } from "./editions";
 import { fetchDocument } from "./fetchDocument";
 import { LookupError } from "./lookupError";
-import { blockSearches, guardedSearch } from "./searchGuard";
+import { guardedSearch } from "./searchGuard";
 
 vi.mock("./fetchDocument", () => ({ fetchDocument: vi.fn() }));
-// the guard has its own tests; here it just runs the search
-vi.mock("./searchGuard", () => ({
-  guardedSearch: vi.fn((search: () => unknown) => search()),
-  blockSearches: vi.fn(),
-}));
+// the guard has its own tests; here it just runs the search, which reads its
+// pages straight from fetchDocument
+vi.mock("./searchGuard", async () => {
+  const { fetchDocument } = await import("./fetchDocument");
+  return {
+    guardedSearch: vi.fn((search: (fetch: typeof fetchDocument) => unknown) =>
+      search(fetchDocument),
+    ),
+  };
+});
 
 const book: Book = {
   format: "ebook",
@@ -278,7 +283,6 @@ describe("searching every page of the results", () => {
   beforeEach(() => {
     vi.mocked(fetchDocument).mockReset();
     vi.mocked(guardedSearch).mockClear();
-    vi.mocked(blockSearches).mockClear();
   });
 
   it("reads as many pages as the results have, and puts them together", async () => {
@@ -399,23 +403,6 @@ describe("searching every page of the results", () => {
       vi.mocked(fetchDocument).mockResolvedValue(resultsPage([item("a")], 24));
 
       expect((await searchStore(freshStore(), book)).missingPages).toEqual([]);
-    });
-
-    it("tells the guard when Kobo refused a page, so no more searches are sent", async () => {
-      failOnPage(2, new LookupError("blocked", "HTTP 429"));
-
-      const search = await searchStore(freshStore(), book);
-
-      expect(blockSearches).toHaveBeenCalledTimes(1);
-      expect(slugsOf(search)).toEqual(["a", "b3"]);
-    });
-
-    it("doesn't tell the guard about a page that merely failed", async () => {
-      failOnPage(2, new LookupError("timeout"));
-
-      await searchStore(freshStore(), book);
-
-      expect(blockSearches).not.toHaveBeenCalled();
     });
 
     it("rejects when the first page can't be read: there is nothing to show", async () => {

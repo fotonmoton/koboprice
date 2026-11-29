@@ -8,7 +8,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "biome check --write",
-    "bundle": "npm run css && esbuild src/index.tsx --bundle --loader:.css=text --minify --sourcemap --target=chrome58,firefox57,safari15 --outfile=dist/index.js",
+    "bundle": "npm run css && esbuild src/index.tsx --bundle --loader:.css=text --minify --sourcemap --target=chrome88,firefox109,safari15 --outfile=dist/index.js",
     "watch-bundle": "npm run bundle -- --watch",
     "watch-ext": "web-ext run --start-url https://www.kobo.com/ww/en/ebook/foundation-the-foundation-trilogy-book-1-1",
     "watch": "concurrently npm:watch-css npm:watch-bundle npm:watch-ext",

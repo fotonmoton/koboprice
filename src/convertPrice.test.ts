@@ -84,6 +84,20 @@ describe("convertPrice conversion", () => {
   it("rounds to the cent", () => {
     expect(convertPrice("£14.59", 0.75).formatted).toBe("$19.45");
   });
+
+  it("rounds an exact half cent up, though floats put it just below", () => {
+    // 9605 / 1.36 = 7062.5
+    expect(convertPrice("96.05 €", 1.36).intValue).toBe(7063);
+  });
+
+  it("uses every decimal of the rate", () => {
+    // 7780 / 0.931234567 = 8354.501
+    expect(convertPrice("77,80 €", 0.931234567).intValue).toBe(8355);
+  });
+
+  it("formats big amounts with thousands commas", () => {
+    expect(convertPrice("PHP1,290,000.00", 1).formatted).toBe("$1,290,000.00");
+  });
 });
 
 // Formats the real stores haven't shown in the sample but could: big amounts,
@@ -101,6 +115,7 @@ const otherFormats: [string, string, number][] = [
   ["Swiss apostrophe", "CHF 1'234.50", 123450],
   ["a trailing symbol", "129,00kr", 12900],
   ["a leading code", "PHP350.66", 35066],
+  ["a leading code and a trailing symbol", "PHP1000,00$", 100000],
   ["zero", "0,00\u00a0zł", 0],
 ];
 

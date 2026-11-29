@@ -1,4 +1,3 @@
-import currency from "currency.js";
 import { LookupError } from "./lookupError";
 
 export type ConvertedPrice = {
@@ -32,6 +31,11 @@ const amountIn = (price: string): string | null => {
   return fraction.length <= 2 ? `${whole}.${fraction}` : `${whole}${fraction}`;
 };
 
+const USD = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
+
 // Turns the price text as Kobo shows it into USD, given how many units of its
 // currency make one USD. Throws a "parse" LookupError when there is no amount.
 export const convertPrice = (price: string, rate: number): ConvertedPrice => {
@@ -40,12 +44,14 @@ export const convertPrice = (price: string, rate: number): ConvertedPrice => {
   if (amount === null)
     throw new LookupError("parse", `no amount in "${price}"`);
 
-  const converted = currency(amount).divide(rate);
+  // To the nearest cent. Rounding to 4 places first drops the float noise, so
+  // that an exact half cent rounds up: 9605 / 1.36 is 7062.5, which floats
+  // make 7062.4999…
+  const cents = Math.round(Number(amount) * 100);
+  const intValue = Math.round(Number((cents / rate).toFixed(4)));
+  const formatted = USD.format(intValue / 100);
 
-  l("converted price", price, "at", rate, converted);
+  l("converted price", price, "at", rate, formatted);
 
-  return {
-    intValue: converted.intValue,
-    formatted: converted.format(),
-  };
+  return { intValue, formatted };
 };

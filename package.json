@@ -32,7 +32,6 @@
     "web-ext": "^10.8.0"
   },
   "dependencies": {
-    "currency.js": "^2.0.4",
     "preact": "^11.2.0"
   },
   "browserslist": [

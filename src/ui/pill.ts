@@ -1,4 +1,4 @@
-import type { LoadState, StoreRow } from "../usePrices";
+import type { LoadState } from "../usePrices";
 
 // What the collapsed button shows. "owned" (the book is already in the
 // person's library) only changes how an idle or finished load looks: the
@@ -25,7 +25,3 @@ export const pillAriaLabel = (state: PillState, detail?: string) =>
     owned: "Kobo prices, this book is in your library",
     error: "Kobo prices, couldn't load, press to retry",
   })[state];
-
-// The cheapest store that has a price: rows come sorted, cheapest first.
-export const bestRow = (rows: StoreRow[]) =>
-  rows.find((row) => row.price?.status === "loaded");

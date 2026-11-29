@@ -2,13 +2,13 @@ import { useCallback, useRef, useState } from "preact/hooks";
 import type { Book } from "../book";
 import { usePrices } from "../usePrices";
 import { PricePanel, showsList } from "./PricePanel";
-import { bestRow, pillState } from "./pill";
+import { pillState } from "./pill";
 import { TriggerPill } from "./TriggerPill";
 import { useDismiss } from "./useDismiss";
 import { useInLibrary } from "./useInLibrary";
 
 export const App = ({ book }: { book: Book }) => {
-  const { rows, progress, state, load, retry } = usePrices(book);
+  const { rows, best, progress, state, load, retry } = usePrices(book);
   const [open, setOpen] = useState(false);
 
   const [helping, setHelping] = useState(false);
@@ -23,9 +23,6 @@ export const App = ({ book }: { book: Book }) => {
   useDismiss(open, close, shell, helping ? closeHelp : close);
 
   const owned = useInLibrary();
-
-  const best = bestRow(rows);
-  const bestPrice = best?.price?.status === "loaded" ? best.price : undefined;
 
   return (
     <>
@@ -46,10 +43,10 @@ export const App = ({ book }: { book: Book }) => {
           open={open}
           progress={progress}
           best={
-            best && bestPrice
+            best
               ? {
                   code: best.countryCode.toUpperCase(),
-                  usd: bestPrice.usd.formatted,
+                  usd: best.price.usd.formatted,
                 }
               : undefined
           }
@@ -60,6 +57,7 @@ export const App = ({ book }: { book: Book }) => {
           state={state}
           progress={progress}
           rows={rows}
+          best={best}
           onLoad={load}
           onRetry={retry}
           onClose={close}

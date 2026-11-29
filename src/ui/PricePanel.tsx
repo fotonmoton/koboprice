@@ -1,6 +1,6 @@
 import type { ComponentChildren, Ref } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
-import type { LoadState, StoreRow } from "../usePrices";
+import type { LoadState, PricedRow, StoreRow } from "../usePrices";
 import { HelpSheet } from "./HelpSheet";
 import { CircleHelpIcon, RefreshCwIcon, XIcon } from "./icons";
 import { PriceGroup } from "./PriceGroup";
@@ -55,6 +55,8 @@ type PricePanelProps = {
   // 0..1
   progress: number;
   rows: StoreRow[];
+  // the cheapest store, one of `rows`
+  best?: PricedRow;
   onLoad: () => void;
   onRetry: (countryCode: string) => void;
   onClose: () => void;
@@ -68,6 +70,7 @@ export const PricePanel = ({
   state,
   progress,
   rows,
+  best,
   onLoad,
   onRetry,
   onClose,
@@ -76,7 +79,6 @@ export const PricePanel = ({
   onHelpClose,
 }: PricePanelProps) => {
   const looked = rows.filter((row) => row.price);
-  const best = looked.find((row) => row.price?.status === "loaded");
 
   // One group is open at a time. Until one is picked, it is the cheapest store's.
   const [picked, setPicked] = useState<string | null>();

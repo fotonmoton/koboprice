@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Book } from "./book";
 import type { StorePrice } from "./bookPriceFor";
 import type { StoreRow } from "./usePrices";
-import { sortRows, storeRow } from "./usePrices";
+import { bestRow, sortRows, storeRow } from "./usePrices";
 
 const row = (code: string, price?: StorePrice): StoreRow => ({
   countryCode: code,
@@ -59,6 +59,23 @@ describe("sortRows", () => {
     const rows = [row("a", loaded(900)), row("b", loaded(300))];
     sortRows(rows);
     expect(codes(rows)).toEqual(["a", "b"]);
+  });
+});
+
+describe("bestRow", () => {
+  it("is the first store that has a price", () => {
+    const rows = [
+      row("a", { status: "failed", kind: "timeout", message: "x" }),
+      row("b", loaded(743)),
+      row("c", loaded(743)),
+    ];
+    expect(bestRow(rows)?.countryCode).toBe("b");
+  });
+
+  it("is nothing when no store has a price", () => {
+    expect(
+      bestRow([row("a"), row("b", { status: "not-found", url: "" })]),
+    ).toBeUndefined();
   });
 });
 

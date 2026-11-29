@@ -46,6 +46,15 @@ export const sortRows = (rows: StoreRow[]): StoreRow[] =>
     )
     .map(({ row }) => row);
 
+// A store whose price was found.
+export type PricedRow = StoreRow & {
+  price: Extract<StorePrice, { status: "loaded" }>;
+};
+
+// The cheapest store that has a price, in rows sorted by sortRows.
+export const bestRow = (rows: StoreRow[]) =>
+  rows.find((row): row is PricedRow => row.price?.status === "loaded");
+
 export const storeRow = (
   country: Country,
   book: Book,
@@ -128,5 +137,8 @@ export const usePrices = (book: Book) => {
   // 0..1, how many stores have reported back
   const progress = Object.keys(prices).length / COUNTRIES.length;
 
-  return { rows, progress, state, error, load, retry };
+  // the cheapest store, once one has a price
+  const best = useMemo(() => bestRow(rows), [rows]);
+
+  return { rows, best, progress, state, error, load, retry };
 };

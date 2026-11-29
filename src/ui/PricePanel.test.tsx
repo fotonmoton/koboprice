@@ -4,6 +4,7 @@ import { act } from "preact/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PricedOffer } from "../bookPriceFor";
 import type { StoreRow } from "../usePrices";
+import { bestRow } from "../usePrices";
 import { PricePanel } from "./PricePanel";
 
 const usd = (cents: number) => ({
@@ -72,6 +73,7 @@ const show = (
         state={state}
         progress={0.5}
         rows={rows}
+        best={bestRow(rows)}
         onLoad={() => {}}
         onRetry={() => {}}
         onClose={() => {}}

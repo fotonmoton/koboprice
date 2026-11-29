@@ -6,9 +6,26 @@ import { LookupError, toFailure } from "./lookupError";
 // looks like a DoS and triggers captchas.
 const CONCURRENCY = 2;
 
+// Looks one country up. A lookup that throws is reported as a failed price.
+export const lookUp = async (
+  country: Country,
+  fetchPrice: (country: Country) => Promise<StorePrice>,
+): Promise<StorePrice> => {
+  try {
+    return await fetchPrice(country);
+  } catch (error) {
+    l(
+      "failed to load price for",
+      country.countryCode,
+      error instanceof LookupError ? error.detail : error,
+    );
+    return { status: "failed", ...toFailure(error) };
+  }
+};
+
 // Looks up every country with at most `concurrency` lookups in flight and
-// reports each result as soon as it is known. A lookup that throws is reported
-// as a failed price instead of stopping the others.
+// reports each result as soon as it is known. A lookup that fails doesn't stop
+// the others.
 export const loadPrices = async (
   countries: Country[],
   fetchPrice: (country: Country) => Promise<StorePrice>,
@@ -20,20 +37,7 @@ export const loadPrices = async (
   const worker = async () => {
     while (next < countries.length) {
       const country = countries[next++];
-      let price: StorePrice;
-
-      try {
-        price = await fetchPrice(country);
-      } catch (error) {
-        l(
-          "failed to load price for",
-          country.countryCode,
-          error instanceof LookupError ? error.detail : error,
-        );
-        price = { status: "failed", ...toFailure(error) };
-      }
-
-      onPrice(country, price);
+      onPrice(country, await lookUp(country, fetchPrice));
     }
   };
 

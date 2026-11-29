@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { StorePrice } from "./bookPriceFor";
 import type { Country } from "./countries";
-import { loadPrices } from "./loadPrices";
+import { loadPrices, lookUp } from "./loadPrices";
 import { LookupError } from "./lookupError";
 
 const countries = (count: number): Country[] =>
@@ -17,6 +17,36 @@ const notFound = (country: Country): StorePrice => ({
 });
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+describe("lookUp", () => {
+  const [country] = countries(1);
+
+  it("gives the store's price", async () => {
+    expect(await lookUp(country, async (c) => notFound(c))).toEqual(
+      notFound(country),
+    );
+  });
+
+  it("gives a failed price, and logs the technical detail, when the lookup throws", async () => {
+    const log = vi.spyOn(globalThis, "l");
+
+    const price = await lookUp(country, async () => {
+      throw new LookupError("blocked", "HTTP 429");
+    });
+
+    expect(price).toEqual({
+      status: "failed",
+      kind: "blocked",
+      message: "Kobo is limiting lookups, try again in a few minutes",
+    });
+    expect(log).toHaveBeenCalledWith(
+      "failed to load price for",
+      "c0",
+      "HTTP 429",
+    );
+    log.mockRestore();
+  });
+});
 
 describe("loadPrices", () => {
   it("reports every country once", async () => {

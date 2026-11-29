@@ -5,7 +5,7 @@ import type { StorePrice } from "./bookPriceFor";
 import { bookPriceFor } from "./bookPriceFor";
 import type { Country } from "./countries";
 import { COUNTRIES } from "./countries";
-import { loadPrices } from "./loadPrices";
+import { loadPrices, lookUp } from "./loadPrices";
 import { toFailure } from "./lookupError";
 import { getRate } from "./rates";
 import { resetSearchGuard } from "./searchGuard";
@@ -102,13 +102,7 @@ export const usePrices = (book: Book) => {
       resetSearchGuard();
       setRetrying((current) => [...current, countryCode]);
 
-      let price: StorePrice;
-      try {
-        price = await bookPriceFor(country, book);
-      } catch (e) {
-        l("failed to load price for", countryCode, e);
-        price = { status: "failed", ...toFailure(e) };
-      }
+      const price = await lookUp(country, (c) => bookPriceFor(c, book));
 
       setPrices((current) => ({ ...current, [countryCode]: price }));
       setRetrying((current) => current.filter((code) => code !== countryCode));

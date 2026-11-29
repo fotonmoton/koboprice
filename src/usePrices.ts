@@ -2,13 +2,17 @@ import { useCallback, useMemo, useState } from "preact/hooks";
 import type { Book } from "./book";
 import { bookPageUrl } from "./book";
 import type { StorePrice } from "./bookPriceFor";
-import { bookPriceFor } from "./bookPriceFor";
 import type { Country } from "./countries";
 import { COUNTRIES } from "./countries";
-import { loadPrices, lookUp } from "./loadPrices";
+import { forEachLimited } from "./forEachLimited";
+import { lookUp } from "./lookUp";
 import { toFailure } from "./lookupError";
 import { getRate } from "./rates";
 import { resetSearchGuard } from "./searchGuard";
+
+// Few stores at a time, on purpose: hammering Kobo with every store at once
+// looks like a DoS and triggers captchas.
+const CONCURRENCY = 2;
 
 // "error": the load couldn't even start (no exchange rates), see `error`
 export type LoadState = "idle" | "loading" | "done" | "error";
@@ -70,15 +74,38 @@ export const storeRow = (
       : bookPageUrl(country.countryCode, book),
 });
 
+// What we know about a store during a load: its price once it has reported
+// back, and whether it is being looked up right now.
+type Lookup = { price?: StorePrice; looking: boolean };
+
 export const usePrices = (book: Book) => {
-  const [prices, setPrices] = useState<Record<string, StorePrice>>({});
-  const [retrying, setRetrying] = useState<string[]>([]);
+  const [lookups, setLookups] = useState<Record<string, Lookup>>({});
   const [state, setState] = useState<LoadState>("idle");
   const [error, setError] = useState<string>();
 
+  // Looks one store up and keeps what it finds; a failure is kept as the
+  // store's price, so this never throws.
+  const lookUpStore = useCallback(
+    async (country: Country) => {
+      const set = (lookup: Partial<Lookup>) =>
+        setLookups((current) => ({
+          ...current,
+          [country.countryCode]: {
+            ...current[country.countryCode],
+            looking: false,
+            ...lookup,
+          },
+        }));
+
+      set({ looking: true });
+      set({ price: await lookUp(country, book) });
+    },
+    [book],
+  );
+
   const load = useCallback(async () => {
     resetSearchGuard();
-    setPrices({});
+    setLookups({});
     setError(undefined);
     setState("loading");
 
@@ -91,16 +118,11 @@ export const usePrices = (book: Book) => {
       return;
     }
 
-    await loadPrices(
-      COUNTRIES,
-      (country) => bookPriceFor(country, book),
-      (country, price) =>
-        setPrices((current) => ({ ...current, [country.countryCode]: price })),
-    );
+    await forEachLimited(COUNTRIES, CONCURRENCY, lookUpStore);
 
     setState("done");
     l("DONE");
-  }, [book]);
+  }, [lookUpStore]);
 
   // Looks one store up again, e.g. after it timed out or Kobo limited us.
   const retry = useCallback(
@@ -109,33 +131,26 @@ export const usePrices = (book: Book) => {
       if (!country) return;
 
       resetSearchGuard();
-      setRetrying((current) => [...current, countryCode]);
-
-      const price = await lookUp(country, (c) => bookPriceFor(c, book));
-
-      setPrices((current) => ({ ...current, [countryCode]: price }));
-      setRetrying((current) => current.filter((code) => code !== countryCode));
+      await lookUpStore(country);
     },
-    [book],
+    [lookUpStore],
   );
 
   const rows = useMemo(
     () =>
       sortRows(
-        COUNTRIES.map((country) =>
-          storeRow(
-            country,
-            book,
-            prices[country.countryCode],
-            retrying.includes(country.countryCode),
-          ),
-        ),
+        COUNTRIES.map((country) => {
+          const lookup = lookups[country.countryCode];
+          return storeRow(country, book, lookup?.price, lookup?.looking);
+        }),
       ),
-    [prices, retrying, book],
+    [lookups, book],
   );
 
   // 0..1, how many stores have reported back
-  const progress = Object.keys(prices).length / COUNTRIES.length;
+  const progress =
+    Object.values(lookups).filter((lookup) => lookup.price).length /
+    COUNTRIES.length;
 
   // the cheapest store, once one has a price
   const best = useMemo(() => bestRow(rows), [rows]);

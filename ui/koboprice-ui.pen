@@ -930,31 +930,54 @@
               "name": "Top Bar",
               "width": "fill_container",
               "gap": 10,
-              "padding": [
-                4,
-                4,
-                0,
-                8
-              ],
               "alignItems": "center",
               "children": [
                 {
                   "type": "frame",
-                  "id": "G7CIE",
-                  "name": "Track",
+                  "id": "qgbby",
+                  "name": "Done Pill",
                   "width": "fill_container",
-                  "height": 6,
-                  "fill": "#2A2A2E",
-                  "cornerRadius": 3,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
                   "children": [
                     {
-                      "type": "rectangle",
-                      "cornerRadius": 3,
-                      "id": "PSwGP",
-                      "name": "Fill",
-                      "fill": "#FFFFFF",
-                      "width": "fill_container",
-                      "height": 6
+                      "type": "frame",
+                      "id": "lS565",
+                      "name": "Check Slot",
+                      "width": 36,
+                      "height": 16,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "txXZd",
+                          "name": "check",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "uMOvr",
+                      "name": "Label",
+                      "fill": "#F4F4F6",
+                      "content": "Done · 6 countries",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500"
                     }
                   ]
                 },
@@ -2423,31 +2446,54 @@
               "name": "Top Bar",
               "width": "fill_container",
               "gap": 10,
-              "padding": [
-                4,
-                4,
-                0,
-                8
-              ],
               "alignItems": "center",
               "children": [
                 {
                   "type": "frame",
-                  "id": "vWdIp",
-                  "name": "Track",
+                  "id": "tuKOU",
+                  "name": "Done Pill",
                   "width": "fill_container",
-                  "height": 6,
-                  "fill": "#2A2A2E",
-                  "cornerRadius": 3,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
                   "children": [
                     {
-                      "type": "rectangle",
-                      "cornerRadius": 3,
-                      "id": "UjXOs",
-                      "name": "Fill",
-                      "fill": "#FFFFFF",
-                      "width": "fill_container",
-                      "height": 6
+                      "type": "frame",
+                      "id": "S2uKm",
+                      "name": "Check Slot",
+                      "width": 36,
+                      "height": 16,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "BZe3R",
+                          "name": "check",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "j7Nbq",
+                      "name": "Label",
+                      "fill": "#F4F4F6",
+                      "content": "Done · 6 countries",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500"
                     }
                   ]
                 },
@@ -5761,31 +5807,54 @@
               "name": "Top Bar",
               "width": "fill_container",
               "gap": 10,
-              "padding": [
-                4,
-                4,
-                0,
-                8
-              ],
               "alignItems": "center",
               "children": [
                 {
                   "type": "frame",
-                  "id": "L5XeR",
-                  "name": "Track",
+                  "id": "XtvNW",
+                  "name": "Done Pill",
                   "width": "fill_container",
-                  "height": 6,
-                  "fill": "#2A2A2E",
-                  "cornerRadius": 3,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
                   "children": [
                     {
-                      "type": "rectangle",
-                      "cornerRadius": 3,
-                      "id": "SLpRY",
-                      "name": "Fill",
-                      "fill": "#FFFFFF",
-                      "width": "fill_container",
-                      "height": 6
+                      "type": "frame",
+                      "id": "Gst27",
+                      "name": "Check Slot",
+                      "width": 36,
+                      "height": 16,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "kTSQZ",
+                          "name": "check",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "D4aP4x",
+                      "name": "Label",
+                      "fill": "#F4F4F6",
+                      "content": "Done · 6 countries",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500"
                     }
                   ]
                 },
@@ -6979,8 +7048,8 @@
     {
       "type": "frame",
       "id": "J73vt",
-      "x": 470,
-      "y": 2847,
+      "x": 916,
+      "y": 1220,
       "name": "Mobile / Help",
       "clip": true,
       "width": 390,
@@ -7187,31 +7256,54 @@
               "name": "Top Bar",
               "width": "fill_container",
               "gap": 10,
-              "padding": [
-                4,
-                4,
-                0,
-                8
-              ],
               "alignItems": "center",
               "children": [
                 {
                   "type": "frame",
-                  "id": "MBQEZ",
-                  "name": "Track",
+                  "id": "u0eWJ5",
+                  "name": "Done Pill",
                   "width": "fill_container",
-                  "height": 6,
-                  "fill": "#2A2A2E",
-                  "cornerRadius": 3,
+                  "height": 36,
+                  "fill": "#232326",
+                  "cornerRadius": 18,
+                  "gap": 12,
+                  "padding": [
+                    0,
+                    14
+                  ],
+                  "alignItems": "center",
                   "children": [
                     {
-                      "type": "rectangle",
-                      "cornerRadius": 3,
-                      "id": "hjywF",
-                      "name": "Fill",
-                      "fill": "#FFFFFF",
-                      "width": "fill_container",
-                      "height": 6
+                      "type": "frame",
+                      "id": "rBG4J",
+                      "name": "Check Slot",
+                      "width": 36,
+                      "height": 16,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "k0ZYqA",
+                          "name": "check",
+                          "width": 16,
+                          "height": 16,
+                          "icon": "check",
+                          "library": "lucide",
+                          "fill": "#FFFFFF"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "LIw1O",
+                      "name": "Label",
+                      "fill": "#F4F4F6",
+                      "content": "Done · 6 countries",
+                      "lineHeight": 1.2,
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "500"
                     }
                   ]
                 },

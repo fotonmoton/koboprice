@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PricedOffer } from "../bookPriceFor";
 import type { StoreRow } from "../usePrices";
 import { bestRow } from "../usePrices";
-import { PricePanel } from "./PricePanel";
+import { doneLabel, PricePanel } from "./PricePanel";
 
 const usd = (cents: number) => ({
   intValue: cents,
@@ -147,16 +147,11 @@ describe("PricePanel groups", () => {
 describe("PricePanel progress bar", () => {
   const bar = () => host.querySelector(".kp-progress");
 
-  it("shows activity while loading, so it doesn't look stuck", async () => {
-    await show("loading", []);
+  it("is replaced by the done pill once everything is loaded", async () => {
+    await show("done", [store("pl", 700)]);
 
-    expect(bar()?.hasAttribute("data-loading")).toBe(true);
-  });
-
-  it("stops showing it once everything is loaded", async () => {
-    await show("done", []);
-
-    expect(bar()?.hasAttribute("data-loading")).toBe(false);
+    expect(bar()).toBeNull();
+    expect(host.querySelector(".kp-done")?.getAttribute("role")).toBe("status");
   });
 
   it("is a progress bar with the share that is done", async () => {
@@ -288,5 +283,40 @@ describe("PricePanel help", () => {
 
     await show("idle", [], { helping: false });
     expect(document.activeElement).toBe(helpButton());
+  });
+});
+
+describe("doneLabel", () => {
+  const failed = (countryCode: string): StoreRow => ({
+    ...waiting(countryCode),
+    price: { status: "failed", kind: "timeout", message: "Timed out" },
+  });
+  const notFound = (countryCode: string): StoreRow => ({
+    ...waiting(countryCode),
+    price: { status: "not-found", url: "https://example.test/x" },
+  });
+
+  it("counts the countries with a price", () => {
+    expect(
+      doneLabel([store("pl", 700), store("de", 800), notFound("us")]),
+    ).toBe("Done · 2 countries");
+  });
+
+  it("says country for one", () => {
+    expect(doneLabel([store("pl", 700), notFound("us")])).toBe(
+      "Done · 1 country",
+    );
+  });
+
+  it("names the failures instead, so their Retry is looked for", () => {
+    expect(doneLabel([store("pl", 700), failed("de"), failed("us")])).toBe(
+      "Done · 2 failed",
+    );
+  });
+
+  it("says so when no country has a price", () => {
+    expect(doneLabel([notFound("pl"), notFound("de")])).toBe(
+      "Done · no prices found",
+    );
   });
 });

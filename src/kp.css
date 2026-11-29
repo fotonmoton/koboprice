@@ -121,6 +121,10 @@
   .kp-header {
     @apply flex flex-none items-center gap-2.5 pb-2 pl-2 pr-1 pt-1;
   }
+  /* the done pill lines up with the rows below it */
+  .kp-header[data-s="done"] {
+    @apply px-0 pt-0;
+  }
   .kp-load-btn {
     @apply kp-btn-white h-11 flex-1 animate-kp-swap text-[15px] motion-reduce:animate-none;
   }
@@ -130,25 +134,24 @@
   .kp-progress {
     @apply relative h-1.5 flex-1 animate-kp-swap overflow-hidden rounded-[3px] bg-kp-line motion-reduce:animate-none;
   }
-  /* While loading a highlight keeps crossing the bar, so it is plain that
-     the search is running even when the bar hasn't moved for a few seconds
-     (or hasn't started: the first store takes a while). It shows on the dark
-     track and on the white fill alike. */
+  /* A highlight keeps crossing the bar, so it is plain that the search is
+     running even when the bar hasn't moved for a few seconds (or hasn't
+     started: the first store takes a while). It shows on the dark track and
+     on the white fill alike. */
   .kp-progress::after {
     content: "";
-    @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-kp-muted to-transparent opacity-0 transition-opacity duration-200;
-  }
-  .kp-progress[data-loading]::after {
-    @apply animate-kp-sweep opacity-100;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .kp-progress[data-loading]::after {
-      animation: none;
-      opacity: 0;
-    }
+    @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-kp-sweep bg-gradient-to-r from-transparent via-kp-muted to-transparent motion-reduce:hidden;
   }
   .kp-progress-bar {
     @apply h-full w-full origin-left rounded-[3px] bg-white transition-transform duration-200 ease-linear motion-reduce:transition-none;
+  }
+  /* once everything is loaded the bar becomes this */
+  .kp-done {
+    @apply flex h-9 min-w-0 flex-1 animate-kp-swap items-center gap-3 rounded-full bg-kp-raised px-3.5 text-[13px] font-medium text-kp-soft motion-reduce:animate-none;
+  }
+  /* as wide as a country chip, so the check sits above the chips */
+  .kp-done-check {
+    @apply grid w-9 flex-none place-items-center text-white;
   }
   .kp-alert-text {
     @apply min-w-0 flex-1 animate-kp-swap whitespace-nowrap pl-1.5 text-[14px] font-medium text-kp-soft motion-reduce:animate-none;

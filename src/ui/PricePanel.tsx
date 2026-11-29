@@ -2,7 +2,7 @@ import type { ComponentChildren, Ref } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { LoadState, PricedRow, StoreRow } from "../usePrices";
 import { HelpSheet } from "./HelpSheet";
-import { CircleHelpIcon, RefreshCwIcon, XIcon } from "./icons";
+import { CheckIcon, CircleHelpIcon, RefreshCwIcon, XIcon } from "./icons";
 import { PriceGroup } from "./PriceGroup";
 import { PriceRow } from "./PriceRow";
 import { ScrollList } from "./ScrollList";
@@ -49,6 +49,17 @@ export const showsList = (state: LoadState) =>
 
 // How many placeholder rows follow the loaded ones while loading.
 const SKELETONS = 6;
+
+// What the header says once every store has reported back: how many stores
+// failed if any did (their rows have a Retry), else how many have a price.
+export const doneLabel = (rows: StoreRow[]) => {
+  const failed = rows.filter((row) => row.price?.status === "failed").length;
+  if (failed) return `Done · ${failed} failed`;
+
+  const priced = rows.filter((row) => row.price?.status === "loaded").length;
+  if (!priced) return "Done · no prices found";
+  return `Done · ${priced} ${priced === 1 ? "country" : "countries"}`;
+};
 
 type PricePanelProps = {
   state: LoadState;
@@ -99,7 +110,7 @@ export const PricePanel = ({
       {/* what the help sheet covers can't be reached while it is open */}
       <div class="kp-panel-body" inert={helping}>
         {/* the header changes with the state, and its content swaps in */}
-        <div class="kp-header">
+        <div class="kp-header" data-s={state}>
           {state === "idle" && (
             <button type="button" onClick={onLoad} class="kp-load-btn">
               Load prices
@@ -108,20 +119,29 @@ export const PricePanel = ({
 
           {(state === "loading" || state === "done") && (
             <>
-              <div
-                class="kp-progress"
-                data-loading={state === "loading" ? "" : undefined}
-                role="progressbar"
-                aria-label="Loading prices"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={Math.round(progress * 100)}
-              >
+              {state === "loading" ? (
                 <div
-                  class="kp-progress-bar"
-                  style={{ transform: `scaleX(${progress})` }}
-                />
-              </div>
+                  class="kp-progress"
+                  role="progressbar"
+                  aria-label="Loading prices"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(progress * 100)}
+                >
+                  <div
+                    class="kp-progress-bar"
+                    style={{ transform: `scaleX(${progress})` }}
+                  />
+                </div>
+              ) : (
+                // a status, so a screen reader says when the search is over
+                <div class="kp-done" role="status">
+                  <span class="kp-done-check">
+                    <CheckIcon class="size-4" />
+                  </span>
+                  <span class="truncate">{doneLabel(rows)}</span>
+                </div>
+              )}
               <IconButton
                 label="Reload prices"
                 onClick={onLoad}

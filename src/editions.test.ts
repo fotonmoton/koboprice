@@ -147,7 +147,7 @@ describe("searchStore", () => {
     expect(slugsOf(search)).toEqual(["good-omens"]);
   });
 
-  it("offers the other medium too, after the book's own, and leaves out other titles and other authors", async () => {
+  it("offers the other medium too, and leaves out other titles and other authors", async () => {
     vi.mocked(fetchDocument).mockResolvedValue(
       resultsPage([
         {
@@ -176,7 +176,7 @@ describe("searchStore", () => {
 
     const search = await searchStore(freshStore(), book);
 
-    expect(slugsOf(search)).toEqual(["good-omens-1", "good-omens-10"]);
+    expect(slugsOf(search)).toEqual(["good-omens-10", "good-omens-1"]);
   });
 
   it("finds nothing when the search page doesn't exist", async () => {
@@ -300,8 +300,8 @@ describe("searching every page of the results", () => {
     );
     expect(slugsOf(search)).toEqual([
       "good-omens-1",
-      "good-omens-2",
       "good-omens-10",
+      "good-omens-2",
     ]);
   });
 

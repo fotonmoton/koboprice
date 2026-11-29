@@ -87,23 +87,15 @@ describe("offersOf", () => {
     ]);
   });
 
-  it("puts the book's own medium first and keeps the store's order within each", () => {
+  it("offers both media, in the store's order", () => {
     const offers = offersOf(book, [brick, trilogy, hope, classic]);
 
-    expect(offers.map((o) => [o.format, o.slug])).toEqual([
-      ["ebook", "foundation-the-foundation-trilogy-book-1-1"],
-      ["ebook", "foundation-5"],
-      ["audiobook", "foundation-apple-series-tie-in-edition"],
-      ["audiobook", "foundation-the-greatest-science-fiction-series"],
+    expect(offers.map((o) => o.slug)).toEqual([
+      "foundation-apple-series-tie-in-edition",
+      "foundation-the-foundation-trilogy-book-1-1",
+      "foundation-the-greatest-science-fiction-series",
+      "foundation-5",
     ]);
-  });
-
-  it("puts the audiobooks first for an audiobook page", () => {
-    const audiobookPage: Book = { ...book, format: "audiobook" };
-
-    expect(
-      offersOf(audiobookPage, [trilogy, brick]).map((o) => o.format),
-    ).toEqual(["audiobook", "ebook"]);
   });
 
   it("skips other books: another title or other authors", () => {

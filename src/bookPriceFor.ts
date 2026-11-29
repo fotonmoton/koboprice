@@ -99,9 +99,6 @@ const ownOffer = async (
     : [];
 };
 
-const byPrice = (a: PricedOffer, b: PricedOffer) =>
-  a.usd.intValue - b.usd.intValue;
-
 // Converts the offers to USD and works out the store's price: the cheapest
 // offer in the book's own medium. An offer whose price can't be read is left
 // out, unless none can be, which is a failure of the store.
@@ -143,22 +140,23 @@ const priceOffers = async (
 
   if (priced.length === 0 && unreadable) throw unreadable;
 
-  const own = priced
-    .filter((offer) => offer.format === book.format)
-    .sort(byPrice);
-  const other = priced
-    .filter((offer) => offer.format !== book.format)
-    .sort(byPrice);
-  const [cheapest] = own;
+  // the book's own medium first, each medium from the cheapest
+  const otherMedium = (offer: PricedOffer) => offer.format !== book.format;
+  priced.sort(
+    (a, b) =>
+      Number(otherMedium(a)) - Number(otherMedium(b)) ||
+      a.usd.intValue - b.usd.intValue,
+  );
+  const [cheapest] = priced;
 
-  if (!cheapest) return notFound;
+  if (!cheapest || otherMedium(cheapest)) return notFound;
 
   return {
     status: "loaded",
     url: cheapest.url,
     localPrice: cheapest.price,
     usd: cheapest.usd,
-    offers: [...own, ...other],
+    offers: priced,
     missingPages,
   };
 };

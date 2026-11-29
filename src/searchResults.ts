@@ -113,8 +113,8 @@ export const parseSearchResults = (page: ParentNode): SearchResult[] => {
 
   for (const link of page.querySelectorAll(TITLE_LINK)) {
     const match = pathOf(link).match(RESULT_PATH);
-    if (!match || seen.has(match[0])) continue;
-    seen.add(match[0]);
+    if (!match || seen.has(match[2])) continue;
+    seen.add(match[2]);
 
     const container = productContainer(link);
     results.push({

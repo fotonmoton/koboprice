@@ -49,7 +49,7 @@ describe("cache", () => {
 
   it("is empty at first", async () => {
     const cache = await freshCache(memoryStorage());
-    expect(cache.getEditionPrice("pl", "ebook", "good-omens")).toBeUndefined();
+    expect(cache.getEditionPrice("pl", "good-omens")).toBeUndefined();
     expect(cache.getSearch(BOOK, "pl")).toBeUndefined();
     expect(cache.getKnownOffers(BOOK).map((offer) => offer.slug)).toEqual([]);
     expect(cache.getRates()).toBeUndefined();
@@ -58,37 +58,26 @@ describe("cache", () => {
   describe("edition prices", () => {
     it("remembers the price of an edition in a store", async () => {
       const cache = await freshCache(memoryStorage());
-      cache.cacheEditionPrice("pl", "ebook", "good-omens", "37,89 zł");
+      cache.cacheEditionPrice("pl", "good-omens", "37,89 zł");
 
-      expect(cache.getEditionPrice("pl", "ebook", "good-omens")).toBe(
-        "37,89 zł",
-      );
+      expect(cache.getEditionPrice("pl", "good-omens")).toBe("37,89 zł");
     });
 
     it("tells 'not sold there' (null) from 'don't know yet' (undefined)", async () => {
       const cache = await freshCache(memoryStorage());
-      cache.cacheEditionPrice("au", "ebook", "good-omens", null);
+      cache.cacheEditionPrice("au", "good-omens", null);
 
-      expect(cache.getEditionPrice("au", "ebook", "good-omens")).toBeNull();
-      expect(
-        cache.getEditionPrice("au", "ebook", "good-omens-1"),
-      ).toBeUndefined();
+      expect(cache.getEditionPrice("au", "good-omens")).toBeNull();
+      expect(cache.getEditionPrice("au", "good-omens-1")).toBeUndefined();
     });
 
-    it("keeps editions, stores and formats apart", async () => {
+    it("keeps editions and stores apart", async () => {
       const cache = await freshCache(memoryStorage());
-      cache.cacheEditionPrice("pl", "ebook", "good-omens", "37,89 zł");
-      cache.cacheEditionPrice("pl", "ebook", "good-omens-1", "32,01 zł");
+      cache.cacheEditionPrice("pl", "good-omens", "37,89 zł");
+      cache.cacheEditionPrice("pl", "good-omens-1", "32,01 zł");
 
-      expect(cache.getEditionPrice("pl", "ebook", "good-omens-1")).toBe(
-        "32,01 zł",
-      );
-      expect(
-        cache.getEditionPrice("de", "ebook", "good-omens"),
-      ).toBeUndefined();
-      expect(
-        cache.getEditionPrice("pl", "audiobook", "good-omens"),
-      ).toBeUndefined();
+      expect(cache.getEditionPrice("pl", "good-omens-1")).toBe("32,01 zł");
+      expect(cache.getEditionPrice("de", "good-omens")).toBeUndefined();
     });
   });
 
@@ -159,16 +148,14 @@ describe("cache", () => {
   it("survives a page reload", async () => {
     const storage = memoryStorage();
     const first = await freshCache(storage);
-    first.cacheEditionPrice("pl", "ebook", "good-omens", "37,89 zł");
-    first.cacheEditionPrice("au", "ebook", "good-omens", null);
+    first.cacheEditionPrice("pl", "good-omens", "37,89 zł");
+    first.cacheEditionPrice("au", "good-omens", null);
     first.cacheSearch(BOOK, "pl", search("good-omens-1"));
     first.cacheRates(rates);
 
     const second = await freshCache(storage);
-    expect(second.getEditionPrice("pl", "ebook", "good-omens")).toBe(
-      "37,89 zł",
-    );
-    expect(second.getEditionPrice("au", "ebook", "good-omens")).toBeNull();
+    expect(second.getEditionPrice("pl", "good-omens")).toBe("37,89 zł");
+    expect(second.getEditionPrice("au", "good-omens")).toBeNull();
     expect(second.getSearch(BOOK, "pl")).toEqual(search("good-omens-1"));
     expect(second.getKnownOffers(BOOK).map((offer) => offer.slug)).toEqual([
       "good-omens-1",
@@ -178,9 +165,9 @@ describe("cache", () => {
 
   it("drops entries from other days", async () => {
     const stale = {
-      version: 6,
+      version: 7,
       prices: {
-        "pl:ebook:good-omens": { cachedAt: "2026-11-27", price: "37,89 zł" },
+        "pl:good-omens": { cachedAt: "2026-11-27", price: "37,89 zł" },
       },
       searches: { [`${BOOK}@pl`]: { cachedAt: "2026-11-27", slugs: ["x"] } },
       rates: { cachedAt: "2026-11-27", rates },
@@ -189,7 +176,7 @@ describe("cache", () => {
       memoryStorage({ [KEY]: JSON.stringify(stale) }),
     );
 
-    expect(cache.getEditionPrice("pl", "ebook", "good-omens")).toBeUndefined();
+    expect(cache.getEditionPrice("pl", "good-omens")).toBeUndefined();
     expect(cache.getSearch(BOOK, "pl")).toBeUndefined();
     expect(cache.getKnownOffers(BOOK).map((offer) => offer.slug)).toEqual([]);
     expect(cache.getRates()).toBeUndefined();
@@ -197,10 +184,10 @@ describe("cache", () => {
 
   it("keeps today's entries and drops only the old ones", async () => {
     const mixed = {
-      version: 6,
+      version: 7,
       prices: {
-        "pl:ebook:a": { cachedAt: "2026-11-28", price: "1,00 zł" },
-        "pl:ebook:b": { cachedAt: "2026-11-27", price: "2,00 zł" },
+        "pl:a": { cachedAt: "2026-11-28", price: "1,00 zł" },
+        "pl:b": { cachedAt: "2026-11-27", price: "2,00 zł" },
       },
       searches: {},
       rates: null,
@@ -209,15 +196,16 @@ describe("cache", () => {
       memoryStorage({ [KEY]: JSON.stringify(mixed) }),
     );
 
-    expect(cache.getEditionPrice("pl", "ebook", "a")).toBe("1,00 zł");
-    expect(cache.getEditionPrice("pl", "ebook", "b")).toBeUndefined();
+    expect(cache.getEditionPrice("pl", "a")).toBe("1,00 zł");
+    expect(cache.getEditionPrice("pl", "b")).toBeUndefined();
   });
 
   it("ignores data stored in an older shape", async () => {
     // version 2: whole books; 3: searches listed only slugs; 4: searches
-    // didn't say which pages were missing; 5: searches listed unpriced editions
+    // didn't say which pages were missing; 5: searches listed unpriced editions;
+    // 6: prices were keyed by format as well as slug
     const old = {
-      version: 5,
+      version: 6,
       prices: { "pl:ebook:good-omens": { cachedAt: "2026-11-28", price: "1" } },
       searches: { "x@pl": { cachedAt: "2026-11-28", slugs: ["good-omens"] } },
       rates: null,
@@ -226,17 +214,17 @@ describe("cache", () => {
       memoryStorage({ [KEY]: JSON.stringify(old) }),
     );
 
-    expect(cache.getEditionPrice("pl", "ebook", "good-omens")).toBeUndefined();
-    cache.cacheEditionPrice("pl", "ebook", "good-omens", "1,00 zł");
-    expect(cache.getEditionPrice("pl", "ebook", "good-omens")).toBe("1,00 zł");
+    expect(cache.getEditionPrice("pl", "good-omens")).toBeUndefined();
+    cache.cacheEditionPrice("pl", "good-omens", "1,00 zł");
+    expect(cache.getEditionPrice("pl", "good-omens")).toBe("1,00 zł");
   });
 
   it("ignores corrupt stored data", async () => {
     const cache = await freshCache(memoryStorage({ [KEY]: "{not json" }));
 
-    expect(cache.getEditionPrice("pl", "ebook", "x")).toBeUndefined();
-    cache.cacheEditionPrice("pl", "ebook", "x", "1,00 zł");
-    expect(cache.getEditionPrice("pl", "ebook", "x")).toBe("1,00 zł");
+    expect(cache.getEditionPrice("pl", "x")).toBeUndefined();
+    cache.cacheEditionPrice("pl", "x", "1,00 zł");
+    expect(cache.getEditionPrice("pl", "x")).toBe("1,00 zł");
   });
 
   it("keeps working in memory when storage is unavailable", async () => {
@@ -250,9 +238,9 @@ describe("cache", () => {
     };
     const cache = await freshCache(broken);
 
-    cache.cacheEditionPrice("pl", "ebook", "x", "1,00 zł");
+    cache.cacheEditionPrice("pl", "x", "1,00 zł");
     cache.cacheSearch(BOOK, "pl", search("x"));
-    expect(cache.getEditionPrice("pl", "ebook", "x")).toBe("1,00 zł");
+    expect(cache.getEditionPrice("pl", "x")).toBe("1,00 zł");
     expect(cache.getKnownOffers(BOOK).map((offer) => offer.slug)).toEqual([
       "x",
     ]);

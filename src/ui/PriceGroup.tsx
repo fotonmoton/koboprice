@@ -84,7 +84,7 @@ export const PriceGroup = ({
           <div class="kp-sub-list">
             {offers.map((offer) => (
               <a
-                key={`${offer.format}:${offer.slug}`}
+                key={offer.slug}
                 class="group/offer kp-offer"
                 href={offer.url}
                 target="_blank"

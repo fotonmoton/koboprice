@@ -51,11 +51,11 @@ const MAX_EDITIONS = 4;
 // The price of one edition in a store, as the store shows it; null when the
 // edition isn't sold there. Remembered for the day either way.
 const editionPrice = async (store: string, book: Book, slug: string) => {
-  const cached = getEditionPrice(store, book.format, slug);
+  const cached = getEditionPrice(store, slug);
   if (cached !== undefined) return cached;
 
   const price = await extractPrice(bookPageUrl(store, { ...book, slug }));
-  cacheEditionPrice(store, book.format, slug, price);
+  cacheEditionPrice(store, slug, price);
 
   return price;
 };

@@ -11,7 +11,7 @@ import type { Rates } from "./rates";
 //  - the exchange rates
 // Which store is cheapest, and where to link, is worked out from these.
 const CACHE_KEY = "KOBOPRICE";
-const CACHE_VERSION = 6;
+const CACHE_VERSION = 7;
 
 type Dated<T> = T & { cachedAt: string };
 
@@ -26,7 +26,8 @@ export type CachedSearch = {
 
 type CacheState = {
   version: number;
-  // key: "<store>:<format>:<slug>"; null: the edition has no price there
+  // key: "<store>:<slug>" (a slug is unique across media); null: the edition
+  // has no price there
   prices: Record<string, Dated<{ price: string | null }>>;
   // key: "<book key>@<store>"
   searches: Record<string, Dated<CachedSearch>>;
@@ -89,25 +90,21 @@ const persist = () => {
   }
 };
 
-const priceKey = (store: string, format: string, slug: string) =>
-  `${store}:${format}:${slug}`;
+const priceKey = (store: string, slug: string) => `${store}:${slug}`;
 
 // The price text of an edition in a store, null when it has none there, and
 // undefined when we don't know yet.
 export const getEditionPrice = (
   store: string,
-  format: string,
   slug: string,
-): string | null | undefined =>
-  current().prices[priceKey(store, format, slug)]?.price;
+): string | null | undefined => current().prices[priceKey(store, slug)]?.price;
 
 export const cacheEditionPrice = (
   store: string,
-  format: string,
   slug: string,
   price: string | null,
 ) => {
-  current().prices[priceKey(store, format, slug)] = {
+  current().prices[priceKey(store, slug)] = {
     cachedAt: today(),
     price,
   };

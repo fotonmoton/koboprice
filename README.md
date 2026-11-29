@@ -58,3 +58,28 @@ npm run watch            # rebuild on changes and run Firefox with the extension
 ## AI policy
 
 This project is developed with the help of AI coding assistants. Every change is reviewed and committed by me, and the result is tested by hand against kobo.com. Contributions that were written with AI are welcome if you have read, understood and tested them, and say so in the pull request.
+
+## Screenshots
+
+### Desktop
+
+When the search is done, the button shows the cheapest store and its price:
+
+![The Prices button showing the cheapest store](./ui/exports/images/screens/desktop-collapsed.png)
+
+The panel lists every store, cheapest first. A store with several editions
+opens a list of them:
+
+![The panel open with a store's editions listed](./ui/exports/images/screens/desktop-open.png)
+
+The **?** button explains why prices differ by country:
+
+![The help card](./ui/exports/images/screens/desktop-help.png)
+
+### Mobile
+
+On small screens the panel opens as a sheet from the bottom:
+
+| Button | Prices | Help |
+| :---: | :---: | :---: |
+| <img src="./ui/exports/images/screens/mobile-collapsed.png" alt="The Prices button on mobile" width="240"> | <img src="./ui/exports/images/screens/mobile-open.png" alt="The prices sheet on mobile" width="240"> | <img src="./ui/exports/images/screens/mobile-help.png" alt="The help card on mobile" width="240"> |

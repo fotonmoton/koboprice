@@ -1,15 +1,19 @@
 import type { Book } from "./book";
 import { searchPageUrl } from "./book";
-import type { CachedSearch } from "./cache";
 import { cacheSearch, getKnownOffers, getSearch } from "./cache";
 import type { EditionOffer } from "./offers";
 import { offersOf } from "./offers";
 import { guardedSearch } from "./searchGuard";
 import { bookKey, parseSearchResults, resultPages } from "./searchResults";
 
-// What a store's search for a book found: its offers, and the pages of the
-// results that couldn't be read.
-export type StoreSearch = CachedSearch;
+// What a store's search for a book found.
+export type StoreSearch = {
+  // the editions of the book the store prices, in either medium
+  offers: EditionOffer[];
+  // pages of the results that couldn't be read (so the offers above may lack
+  // what was on them); empty when the search is complete
+  missingPages: number[];
+};
 
 // A search has as many pages as it has results, 12 to a page. This is a safety
 // limit, so that a page count that is misread, or a title that matches a great

@@ -1,3 +1,4 @@
+import type { StoreSearch } from "./editions";
 import type { EditionOffer } from "./offers";
 import type { Rates } from "./rates";
 
@@ -15,22 +16,13 @@ const CACHE_VERSION = 7;
 
 type Dated<T> = T & { cachedAt: string };
 
-// What a store's search found for a book.
-export type CachedSearch = {
-  // the editions of the book the store prices, in either medium
-  offers: EditionOffer[];
-  // pages of the results that couldn't be read (so the offers above may lack
-  // what was on them); empty when the search is complete
-  missingPages: number[];
-};
-
 type CacheState = {
   version: number;
   // key: "<store>:<slug>" (a slug is unique across media); null: the edition
   // has no price there
   prices: Record<string, Dated<{ price: string | null }>>;
   // key: "<book key>@<store>"
-  searches: Record<string, Dated<CachedSearch>>;
+  searches: Record<string, Dated<StoreSearch>>;
   rates: Dated<{ rates: Rates }> | null;
 };
 
@@ -117,25 +109,22 @@ const searchKey = (bookKey: string, store: string) => `${bookKey}@${store}`;
 export const getSearch = (
   bookKey: string,
   store: string,
-): CachedSearch | undefined => {
+): StoreSearch | undefined => {
   const entry = current().searches[searchKey(bookKey, store)];
-  return (
-    entry && {
-      offers: entry.offers,
-      missingPages: entry.missingPages,
-    }
-  );
+  if (!entry) return undefined;
+
+  const { cachedAt: _, ...search } = entry;
+  return search;
 };
 
 export const cacheSearch = (
   bookKey: string,
   store: string,
-  search: CachedSearch,
+  search: StoreSearch,
 ) => {
   current().searches[searchKey(bookKey, store)] = {
+    ...search,
     cachedAt: today(),
-    offers: search.offers,
-    missingPages: search.missingPages,
   };
   persist();
 };

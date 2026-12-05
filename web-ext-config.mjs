@@ -11,8 +11,6 @@ export default {
     "store/**",
     "userscript",
     "userscript/**",
-    "handoff",
-    "handoff/**",
     "web-ext-artifacts",
     "web-ext-artifacts/**",
     "dist/kp.css",

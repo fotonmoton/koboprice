@@ -28,6 +28,9 @@ to most expensive.
 5. Click a store to open that page of the book
 6. Change your billing address to the cheapest country and check out
 
+To search fewer stores, click the gear button and turn off the ones you don't
+need. They're skipped on the next search, so prices load faster.
+
 If a store can't be checked (Kobo sometimes limits lookups), its row says
 why and has its own **Retry**. The **?** button explains why prices differ
 by country and how to check a store by hand.
@@ -76,10 +79,14 @@ The **?** button explains why prices differ by country:
 
 ![The help card](./ui/exports/images/screens/desktop-help.png)
 
+The gear button chooses which stores to search:
+
+![Stores to search, with some stores turned off](./ui/exports/images/screens/desktop-settings.png)
+
 ### Mobile
 
-On small screens the panel opens as a sheet from the bottom:
+On small screens the panel takes the full height of the screen:
 
-| Button | Prices | Help |
-| :---: | :---: | :---: |
-| <img src="./ui/exports/images/screens/mobile-collapsed.png" alt="The Prices button on mobile" width="240"> | <img src="./ui/exports/images/screens/mobile-open.png" alt="The prices sheet on mobile" width="240"> | <img src="./ui/exports/images/screens/mobile-help.png" alt="The help card on mobile" width="240"> |
+| Button | Prices | Help | Stores |
+| :---: | :---: | :---: | :---: |
+| <img src="./ui/exports/images/screens/mobile-collapsed.png" alt="The Prices button on mobile" width="200"> | <img src="./ui/exports/images/screens/mobile-open.png" alt="The prices panel on mobile" width="200"> | <img src="./ui/exports/images/screens/mobile-help.png" alt="The help card on mobile" width="200"> | <img src="./ui/exports/images/screens/mobile-settings.png" alt="Stores to search on mobile" width="200"> |

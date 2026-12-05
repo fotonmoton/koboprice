@@ -7,7 +7,7 @@ export type EditionOffer = {
   // identifies the edition in the store's address
   slug: string;
   format: BookFormat;
-  // what sets this edition apart from the others, e.g. "2018 · Foundation"
+  // what sets this edition apart from the others, e.g. "2018 - Foundation"
   label: string;
   // as the store shows it
   price: string;
@@ -16,7 +16,7 @@ export type EditionOffer = {
 // Editions of a book are told apart by what a result shows: when it came out,
 // and its title.
 export const editionLabel = (result: SearchResult) =>
-  [result.year, result.title].filter(Boolean).join(" · ") || "Edition";
+  [result.year, result.title].filter(Boolean).join(" - ") || "Edition";
 
 // The offers a store's search results hold for `book`: its editions in either
 // medium that the results give a price, in the store's order.

@@ -4,7 +4,7 @@ import type { Rates } from "./rates";
 
 // Everything cached is only valid for the day it was fetched, so entries from
 // other days are dropped on load. Bump CACHE_VERSION whenever the stored shape
-// changes; older data is ignored.
+// (or what a stored offer label says) changes; older data is ignored.
 //
 // What is kept, in the smallest pieces that don't change during the day:
 //  - the price of one edition in one store (or that it isn't sold there)
@@ -12,7 +12,7 @@ import type { Rates } from "./rates";
 //  - the exchange rates
 // Which store is cheapest, and where to link, is worked out from these.
 const CACHE_KEY = "KOBOPRICE";
-const CACHE_VERSION = 7;
+const CACHE_VERSION = 8;
 
 type Dated<T> = T & { cachedAt: string };
 

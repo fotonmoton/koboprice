@@ -301,7 +301,7 @@ describe("bookPriceFor", () => {
 
     it("then to editions that searches in other stores found, with their labels", async () => {
       vi.mocked(knownOffers).mockReturnValue([
-        offer("some-book-1", "ignored", "ebook", "2018 · Some Book"),
+        offer("some-book-1", "ignored", "ebook", "2018 - Some Book"),
       ]);
       pages({ [url("ro", "some-book-1")]: "26,06 zł" });
 
@@ -309,7 +309,7 @@ describe("bookPriceFor", () => {
 
       expect(price).toMatchObject({ url: url("ro", "some-book-1") });
       expect(price.status === "loaded" && price.offers[0].label).toBe(
-        "2018 · Some Book",
+        "2018 - Some Book",
       );
     });
 

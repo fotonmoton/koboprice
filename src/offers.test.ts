@@ -45,15 +45,15 @@ const hope = result({
 
 describe("editionLabel", () => {
   it("tells an edition by its year and title, an ebook and an audiobook alike", () => {
-    expect(editionLabel(trilogy)).toBe("2018 · Foundation");
-    expect(editionLabel(classic)).toBe("2004 · Foundation");
-    expect(editionLabel(brick)).toBe("2010 · Foundation");
-    expect(editionLabel(hope)).toBe("2019 · Foundation");
+    expect(editionLabel(trilogy)).toBe("2018 - Foundation");
+    expect(editionLabel(classic)).toBe("2004 - Foundation");
+    expect(editionLabel(brick)).toBe("2010 - Foundation");
+    expect(editionLabel(hope)).toBe("2019 - Foundation");
   });
 
   it("leaves out what the result doesn't show", () => {
     expect(editionLabel(result({}))).toBe("Foundation");
-    expect(editionLabel(result({ year: "2018" }))).toBe("2018 · Foundation");
+    expect(editionLabel(result({ year: "2018" }))).toBe("2018 - Foundation");
   });
 
   it("falls back to a plain word when it shows nothing at all", () => {
@@ -67,13 +67,13 @@ describe("offersOf", () => {
       {
         slug: "foundation-the-foundation-trilogy-book-1-1",
         format: "ebook",
-        label: "2018 · Foundation",
+        label: "2018 - Foundation",
         price: "$5.49 USD",
       },
       {
         slug: "foundation-5",
         format: "ebook",
-        label: "2004 · Foundation",
+        label: "2004 - Foundation",
         price: "$8.49 USD",
       },
     ]);

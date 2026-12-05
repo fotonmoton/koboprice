@@ -165,7 +165,7 @@ describe("cache", () => {
 
   it("drops entries from other days", async () => {
     const stale = {
-      version: 7,
+      version: 8,
       prices: {
         "pl:good-omens": { cachedAt: "2026-11-27", price: "37,89 zł" },
       },
@@ -184,7 +184,7 @@ describe("cache", () => {
 
   it("keeps today's entries and drops only the old ones", async () => {
     const mixed = {
-      version: 7,
+      version: 8,
       prices: {
         "pl:a": { cachedAt: "2026-11-28", price: "1,00 zł" },
         "pl:b": { cachedAt: "2026-11-27", price: "2,00 zł" },

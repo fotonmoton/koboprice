@@ -123,13 +123,13 @@ describe("searchStore", () => {
       {
         slug: "good-omens-1",
         format: "ebook",
-        label: "2018 · Good Omens",
+        label: "2018 - Good Omens",
         price: "37,89 zł",
       },
       {
         slug: "good-omens",
         format: "ebook",
-        label: "2004 · Good Omens",
+        label: "2004 - Good Omens",
         price: "32,01 zł",
       },
     ]);
@@ -508,7 +508,7 @@ describe("knownOffers", () => {
       {
         slug: "labelled",
         format: "ebook",
-        label: "2018 · Labelled Book",
+        label: "2018 - Labelled Book",
         price: "9,99 zł",
       },
     ]);

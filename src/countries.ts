@@ -5,7 +5,6 @@ export type Country = {
 };
 
 export const COUNTRIES: Country[] = [
-  { countryCode: "ww", countryName: "Worldwide", currencyCode: "usd" },
   { countryCode: "ca", countryName: "Canada", currencyCode: "cad" },
   { countryCode: "us", countryName: "United States", currencyCode: "usd" },
   { countryCode: "in", countryName: "India", currencyCode: "inr" },

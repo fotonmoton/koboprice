@@ -7,7 +7,6 @@ import { COUNTRIES } from "./countries";
 // extension uses). Kobo uses non-breaking spaces ( ) in many of them.
 // [store, text as shown on kobo.com, expected local amount in minor units]
 const koboPrices: [string, string, number][] = [
-  ["ww", "$15.19", 1519],
   ["us", "$12.99", 1299],
   ["ca", "$17.99", 1799],
   ["in", "₹601.08", 60108],

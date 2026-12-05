@@ -43,7 +43,7 @@ export const COUNTRIES: Country[] = [
   { countryCode: "es", countryName: "Spain", currencyCode: "eur" },
   { countryCode: "se", countryName: "Sweden", currencyCode: "sek" },
   { countryCode: "ch", countryName: "Switzerland", currencyCode: "chf" },
-  { countryCode: "tr", countryName: "Turkey", currencyCode: "try" },
+  { countryCode: "tr", countryName: "Türkiye", currencyCode: "try" },
   { countryCode: "gb", countryName: "United Kingdom", currencyCode: "gbp" },
   { countryCode: "ar", countryName: "Argentina", currencyCode: "usd" },
   { countryCode: "br", countryName: "Brazil", currencyCode: "brl" },

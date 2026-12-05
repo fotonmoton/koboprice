@@ -52,10 +52,12 @@
   }
 
   /* what is shown pops in (an element's animation restarts when it is shown again) */
-  /* The header and list share one grid cell with the help sheet, so the panel
-     is as tall as the taller of the two while the sheet is open. */
+  /* The header and list share one grid cell with the sheets, so the panel is
+     as tall as the taller of the two while a sheet is open. The column is
+     pinned to the panel's width: an auto column would grow with the longest
+     line (e.g. the done label) and push the content past the panel's edge. */
   .kp-panel {
-    @apply relative hidden h-full w-[358px] origin-bottom-right animate-kp-pop p-3 group-data-[open]/shell:grid max-[600px]:w-auto motion-reduce:animate-none;
+    @apply relative hidden h-full w-[358px] origin-bottom-right animate-kp-pop grid-cols-[minmax(0,1fr)] p-3 group-data-[open]/shell:grid max-[600px]:w-auto motion-reduce:animate-none;
   }
   .kp-panel-body {
     @apply flex h-full min-h-0 flex-col;
@@ -121,10 +123,6 @@
   .kp-header {
     @apply flex flex-none items-center gap-2.5 pb-2 pl-2 pr-1 pt-1;
   }
-  /* the done pill lines up with the rows below it */
-  .kp-header[data-s="done"] {
-    @apply px-0 pt-0;
-  }
   .kp-load-btn {
     @apply kp-btn-white h-11 flex-1 animate-kp-swap text-[15px] motion-reduce:animate-none;
   }
@@ -147,11 +145,7 @@
   }
   /* once everything is loaded the bar becomes this */
   .kp-done {
-    @apply flex h-9 min-w-0 flex-1 animate-kp-swap items-center gap-3 rounded-full bg-kp-raised px-3.5 text-[13px] font-medium text-kp-soft motion-reduce:animate-none;
-  }
-  /* as wide as a country chip, so the check sits above the chips */
-  .kp-done-check {
-    @apply grid w-9 flex-none place-items-center text-white;
+    @apply flex h-9 min-w-0 flex-1 animate-kp-swap items-center rounded-full bg-kp-raised px-3.5 text-[13px] font-medium text-kp-soft motion-reduce:animate-none;
   }
   .kp-alert-text {
     @apply min-w-0 flex-1 animate-kp-swap whitespace-nowrap pl-1.5 text-[14px] font-medium text-kp-soft motion-reduce:animate-none;
@@ -317,21 +311,33 @@
     @apply block rounded-[6px] bg-kp-raised;
   }
 
-  /* ---- the help sheet: over the panel, dimming what is behind it ---- */
+  /* ---- sheets over the panel (help, settings), dimming what is behind ---- */
 
   /* Closed it floats over the panel; open it takes part in the layout (and
      reaches over the panel's padding), which makes the panel tall enough. */
-  .kp-help {
+  .kp-sheet {
     @apply invisible absolute inset-0 z-[3] flex flex-col justify-end rounded-kp-panel bg-black/[.65] p-2 opacity-0 transition-[opacity,visibility] duration-[180ms] ease-out motion-reduce:transition-none;
     grid-area: 1 / 1;
     transition-delay: 0s, 180ms;
   }
-  .kp-help[data-open] {
-    @apply visible relative -m-3 opacity-100;
+  /* min-h-0: in the full-height panel on small screens, a long sheet (the
+     settings) scrolls inside instead of growing past the screen */
+  .kp-sheet[data-open] {
+    @apply visible relative -m-3 min-h-0 opacity-100;
     transition-delay: 0s;
   }
+  .kp-sheet-card {
+    @apply translate-y-[10px] rounded-[26px] border border-kp-line bg-kp-raised transition-transform duration-[240ms] ease-kp group-data-[open]/sheet:translate-y-0 motion-reduce:transition-none;
+  }
+  /* the round buttons on a sheet, a step lighter than the sheet */
+  .kp-sheet-icon-btn {
+    @apply bg-kp-lifted hover:bg-kp-lifted-hover;
+  }
+
+  /* ---- the help sheet ---- */
+
   .kp-help-card {
-    @apply grid translate-y-[10px] gap-4 rounded-[26px] border border-kp-line bg-kp-raised p-[18px] transition-transform duration-[240ms] ease-kp group-data-[open]/help:translate-y-0 motion-reduce:transition-none;
+    @apply grid gap-4 p-[18px];
   }
   .kp-help-title {
     @apply text-[20px] font-semibold leading-[1.2] tracking-[-0.01em] text-white;
@@ -349,5 +355,64 @@
   }
   .kp-help-ok {
     @apply kp-btn-white h-11 text-[15px];
+  }
+
+  /* ---- the settings sheet: which stores to search ---- */
+
+  /* It fills the panel: as tall as the price list once there is one, and on
+     small screens the whole screen. */
+  .kp-settings-card {
+    @apply flex min-h-0 flex-1 flex-col p-2;
+  }
+  /* the title lines up with the store names: 14 padding + 36 chip + 12 gap */
+  .kp-settings-head {
+    @apply flex flex-none items-center gap-2.5 pb-1 pl-[62px];
+  }
+  .kp-settings-title {
+    @apply min-w-0 flex-1 text-[17px] font-semibold leading-[1.2] tracking-[-0.01em] text-white;
+  }
+  /* four stores and a half, so it shows that it scrolls */
+  .kp-settings-list {
+    @apply min-[601px]:max-h-[281px];
+  }
+  .kp-settings-foot {
+    @apply mt-auto grid flex-none grid-cols-2 gap-2 pt-2;
+  }
+  .kp-btn-dark {
+    @apply kp-focus flex h-11 items-center justify-center rounded-full bg-kp-lifted text-[15px] font-semibold text-white transition hover:bg-kp-lifted-hover active:scale-[.96] disabled:cursor-default disabled:opacity-40 disabled:active:scale-100 motion-reduce:transition-none;
+  }
+  .kp-btn-done {
+    @apply kp-btn-white h-11 text-[15px];
+  }
+
+  /* a store and its switch; a store turned off is dimmed and says "Skipped" */
+  .kp-store {
+    @apply flex w-full items-center gap-3 rounded-kp-row px-3.5 py-3 text-left transition-colors hover:bg-kp-lifted disabled:cursor-default disabled:hover:bg-transparent motion-reduce:transition-none;
+    @apply focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white;
+  }
+  .kp-store-info {
+    @apply flex min-w-0 flex-1 items-center gap-3 transition-opacity duration-200 motion-reduce:transition-none;
+  }
+  .kp-store[aria-checked="false"] .kp-store-info {
+    @apply opacity-[.45];
+  }
+  /* the sheet is the chips' usual grey, so here they are a step lighter */
+  .kp-store .kp-chip {
+    @apply bg-kp-lifted;
+  }
+  .kp-store-sep {
+    @apply mx-1.5 text-kp-faint;
+  }
+  .kp-switch {
+    @apply relative h-6 w-10 flex-none rounded-full bg-kp-line transition-colors duration-200 motion-reduce:transition-none;
+  }
+  .kp-store[aria-checked="true"] .kp-switch {
+    @apply bg-kp-red;
+  }
+  .kp-switch-knob {
+    @apply absolute left-[3px] top-[3px] size-[18px] rounded-full bg-kp-muted shadow-sm transition-[transform,background-color] duration-200 ease-kp motion-reduce:transition-none;
+  }
+  .kp-store[aria-checked="true"] .kp-switch-knob {
+    @apply translate-x-4 bg-white;
   }
 }

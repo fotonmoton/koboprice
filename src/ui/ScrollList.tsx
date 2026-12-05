@@ -6,10 +6,16 @@ import { scrollBehavior } from "./motion";
 type ScrollListProps = {
   // how far the "more" button scrolls
   step: number;
+  // more classes for the scrolling box, e.g. its own height
+  class?: string;
   children: ComponentChildren;
 };
 
-export const ScrollList = ({ step, children }: ScrollListProps) => {
+export const ScrollList = ({
+  step,
+  class: className,
+  children,
+}: ScrollListProps) => {
   const list = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ up: false, down: false });
@@ -51,7 +57,7 @@ export const ScrollList = ({ step, children }: ScrollListProps) => {
     <div class="relative min-h-0 flex-1">
       <div
         ref={list}
-        class="kp-list"
+        class={className ? `kp-list ${className}` : "kp-list"}
         data-up={edges.up ? "" : undefined}
         data-down={edges.down ? "" : undefined}
       >

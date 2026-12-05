@@ -1,12 +1,27 @@
-import type { ComponentChildren, Ref } from "preact";
+import type { ComponentChildren, Ref, RefObject } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { LoadState, PricedRow, StoreRow } from "../usePrices";
 import { HelpSheet } from "./HelpSheet";
-import { CheckIcon, CircleHelpIcon, RefreshCwIcon, XIcon } from "./icons";
+import { CircleHelpIcon, RefreshCwIcon, SettingsIcon, XIcon } from "./icons";
 import { PriceGroup } from "./PriceGroup";
 import { PriceRow } from "./PriceRow";
 import { ScrollList } from "./ScrollList";
+import { SettingsSheet } from "./SettingsSheet";
 import { SkeletonRow } from "./SkeletonRow";
+
+// When a sheet closes, focus goes back to the button that opened it.
+const useFocusBack = (
+  open: boolean,
+  button: RefObject<HTMLButtonElement | null>,
+) => {
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !open) {
+      button.current?.focus({ preventScroll: true });
+    }
+    wasOpen.current = open;
+  }, [open, button]);
+};
 
 const IconButton = ({
   label,
@@ -54,11 +69,11 @@ const SKELETONS = 6;
 // failed if any did (their rows have a Retry), else how many have a price.
 export const doneLabel = (rows: StoreRow[]) => {
   const failed = rows.filter((row) => row.price?.status === "failed").length;
-  if (failed) return `Done · ${failed} failed`;
+  if (failed) return `Done - ${failed} failed`;
 
   const priced = rows.filter((row) => row.price?.status === "loaded").length;
-  if (!priced) return "Done · no prices found";
-  return `Done · ${priced} ${priced === 1 ? "country" : "countries"}`;
+  if (!priced) return "Done - no prices found";
+  return `Done - ${priced} ${priced === 1 ? "country" : "countries"}`;
 };
 
 type PricePanelProps = {
@@ -75,6 +90,14 @@ type PricePanelProps = {
   helping: boolean;
   onHelp: () => void;
   onHelpClose: () => void;
+  // the settings sheet over the panel: which stores to search
+  setting: boolean;
+  onSettings: () => void;
+  onSettingsClose: () => void;
+  // country codes of the stores turned off in Settings
+  skipped: string[];
+  onToggleStore: (countryCode: string) => void;
+  onTurnAllOn: () => void;
 };
 
 export const PricePanel = ({
@@ -88,6 +111,12 @@ export const PricePanel = ({
   helping,
   onHelp,
   onHelpClose,
+  setting,
+  onSettings,
+  onSettingsClose,
+  skipped,
+  onToggleStore,
+  onTurnAllOn,
 }: PricePanelProps) => {
   const looked = rows.filter((row) => row.price);
 
@@ -95,20 +124,15 @@ export const PricePanel = ({
   const [picked, setPicked] = useState<string | null>();
   const openCode = picked === undefined ? best?.countryCode : picked;
 
-  // when the help sheet closes, focus goes back to the button that opened it
   const helpButton = useRef<HTMLButtonElement>(null);
-  const wasHelping = useRef(false);
-  useEffect(() => {
-    if (wasHelping.current && !helping) {
-      helpButton.current?.focus({ preventScroll: true });
-    }
-    wasHelping.current = helping;
-  }, [helping]);
+  useFocusBack(helping, helpButton);
+  const settingsButton = useRef<HTMLButtonElement>(null);
+  useFocusBack(setting, settingsButton);
 
   return (
     <div id={PANEL_ID} role="dialog" aria-label="Kobo prices" class="kp-panel">
-      {/* what the help sheet covers can't be reached while it is open */}
-      <div class="kp-panel-body" inert={helping}>
+      {/* what a sheet covers can't be reached while it is open */}
+      <div class="kp-panel-body" inert={helping || setting}>
         {/* the header changes with the state, and its content swaps in */}
         <div class="kp-header" data-s={state}>
           {state === "idle" && (
@@ -136,9 +160,6 @@ export const PricePanel = ({
               ) : (
                 // a status, so a screen reader says when the search is over
                 <div class="kp-done" role="status">
-                  <span class="kp-done-check">
-                    <CheckIcon class="size-4" />
-                  </span>
                   <span class="truncate">{doneLabel(rows)}</span>
                 </div>
               )}
@@ -154,12 +175,21 @@ export const PricePanel = ({
 
           {state === "error" && (
             <>
-              <span class="kp-alert-text">Couldn't load prices</span>
+              <span class="kp-alert-text">Load failed</span>
               <button type="button" onClick={onLoad} class="kp-retry-btn">
                 Retry
               </button>
             </>
           )}
+
+          <IconButton
+            label="Stores to search"
+            onClick={onSettings}
+            popup
+            buttonRef={settingsButton}
+          >
+            <SettingsIcon class="size-4" />
+          </IconButton>
 
           <IconButton
             label="How this works"
@@ -210,6 +240,13 @@ export const PricePanel = ({
       </div>
 
       <HelpSheet open={helping} onClose={onHelpClose} />
+      <SettingsSheet
+        open={setting}
+        skipped={skipped}
+        onToggle={onToggleStore}
+        onTurnAllOn={onTurnAllOn}
+        onClose={onSettingsClose}
+      />
     </div>
   );
 };

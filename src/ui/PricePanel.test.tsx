@@ -1,8 +1,10 @@
 // @vitest-environment happy-dom
+import type { ComponentProps } from "preact";
 import { render } from "preact";
 import { act } from "preact/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PricedOffer } from "../bookPriceFor";
+import { COUNTRIES } from "../countries";
 import type { StoreRow } from "../usePrices";
 import { bestRow } from "../usePrices";
 import { doneLabel, PricePanel } from "./PricePanel";
@@ -61,11 +63,7 @@ document.body.appendChild(host);
 const show = (
   state: "idle" | "loading" | "done" | "error",
   rows: StoreRow[],
-  help: {
-    helping?: boolean;
-    onHelp?: () => void;
-    onHelpClose?: () => void;
-  } = {},
+  extra: Partial<ComponentProps<typeof PricePanel>> = {},
 ) =>
   act(() => {
     render(
@@ -77,9 +75,16 @@ const show = (
         onLoad={() => {}}
         onRetry={() => {}}
         onClose={() => {}}
-        helping={help.helping ?? false}
-        onHelp={help.onHelp ?? (() => {})}
-        onHelpClose={help.onHelpClose ?? (() => {})}
+        helping={false}
+        onHelp={() => {}}
+        onHelpClose={() => {}}
+        setting={false}
+        onSettings={() => {}}
+        onSettingsClose={() => {}}
+        skipped={[]}
+        onToggleStore={() => {}}
+        onTurnAllOn={() => {}}
+        {...extra}
       />,
       host,
     );
@@ -286,6 +291,100 @@ describe("PricePanel help", () => {
   });
 });
 
+describe("PricePanel settings", () => {
+  const gear = () =>
+    host.querySelector<HTMLButtonElement>('[aria-label="Stores to search"]');
+  const sheet = () => host.querySelector(".kp-sheet:not(.kp-help)");
+  const switches = () => [
+    ...host.querySelectorAll<HTMLButtonElement>('[role="switch"]'),
+  ];
+  const switchOf = (name: string) =>
+    switches().find((s) => s.textContent?.includes(name));
+  const button = (text: string) =>
+    [...host.querySelectorAll<HTMLButtonElement>("button")].find(
+      (b) => b.textContent === text,
+    );
+
+  it("has a settings button in every state", async () => {
+    for (const state of ["idle", "loading", "done", "error"] as const) {
+      await show(state, []);
+      expect(gear(), state).not.toBeNull();
+    }
+  });
+
+  it("opens from the button, and closes with Done", async () => {
+    const onSettings = vi.fn();
+    const onSettingsClose = vi.fn();
+    await show("idle", [], { onSettings, onSettingsClose });
+
+    await act(() => gear()?.click());
+    expect(onSettings).toHaveBeenCalledOnce();
+
+    await act(() => button("Done")?.click());
+    expect(onSettingsClose).toHaveBeenCalledOnce();
+  });
+
+  it("shows the sheet while open, and blocks what is behind it", async () => {
+    await show("idle", []);
+    expect(sheet()?.hasAttribute("data-open")).toBe(false);
+
+    await show("idle", [], { setting: true });
+    expect(sheet()?.hasAttribute("data-open")).toBe(true);
+    expect(host.querySelector(".kp-panel-body")?.hasAttribute("inert")).toBe(
+      true,
+    );
+  });
+
+  it("lists every store alphabetically, with a switch that is on unless skipped", async () => {
+    await show("idle", [], { setting: true, skipped: ["pl"] });
+
+    expect(switches()).toHaveLength(46);
+    expect(switches()[0]?.textContent).toContain("Argentina");
+    expect(switchOf("Poland")?.getAttribute("aria-checked")).toBe("false");
+    expect(switchOf("Poland")?.textContent).toContain("Skipped");
+    expect(switchOf("Canada")?.getAttribute("aria-checked")).toBe("true");
+    expect(switchOf("Canada")?.textContent).toContain("kobo.com/ca");
+    expect(switchOf("Canada")?.textContent).toContain("CAD");
+  });
+
+  it("toggles a store by its code", async () => {
+    const onToggleStore = vi.fn();
+    await show("idle", [], { setting: true, onToggleStore });
+
+    await act(() => switchOf("Poland")?.click());
+    expect(onToggleStore).toHaveBeenCalledWith("pl");
+  });
+
+  it("keeps the last store that is on from being turned off", async () => {
+    const skipped = COUNTRIES.map((c) => c.countryCode).filter(
+      (code) => code !== "pl",
+    );
+    await show("idle", [], { setting: true, skipped });
+
+    expect(switchOf("Poland")?.disabled).toBe(true);
+    expect(switchOf("Canada")?.disabled).toBe(false);
+  });
+
+  it("turns all on only when some store is off", async () => {
+    const onTurnAllOn = vi.fn();
+    await show("idle", [], { setting: true, onTurnAllOn });
+    expect(button("Turn all on")?.disabled).toBe(true);
+
+    await show("idle", [], { setting: true, onTurnAllOn, skipped: ["pl"] });
+    await act(() => button("Turn all on")?.click());
+    expect(onTurnAllOn).toHaveBeenCalledOnce();
+  });
+
+  it("moves focus into the sheet when it opens, and back to the button when it closes", async () => {
+    await show("idle", [], { setting: true });
+    expect(document.activeElement?.getAttribute("aria-label")).toBe("Close");
+    expect(sheet()?.contains(document.activeElement)).toBe(true);
+
+    await show("idle", [], { setting: false });
+    expect(document.activeElement).toBe(gear());
+  });
+});
+
 describe("doneLabel", () => {
   const failed = (countryCode: string): StoreRow => ({
     ...waiting(countryCode),
@@ -299,24 +398,24 @@ describe("doneLabel", () => {
   it("counts the countries with a price", () => {
     expect(
       doneLabel([store("pl", 700), store("de", 800), notFound("us")]),
-    ).toBe("Done · 2 countries");
+    ).toBe("Done - 2 countries");
   });
 
   it("says country for one", () => {
     expect(doneLabel([store("pl", 700), notFound("us")])).toBe(
-      "Done · 1 country",
+      "Done - 1 country",
     );
   });
 
   it("names the failures instead, so their Retry is looked for", () => {
     expect(doneLabel([store("pl", 700), failed("de"), failed("us")])).toBe(
-      "Done · 2 failed",
+      "Done - 2 failed",
     );
   });
 
   it("says so when no country has a price", () => {
     expect(doneLabel([notFound("pl"), notFound("de")])).toBe(
-      "Done · no prices found",
+      "Done - no prices found",
     );
   });
 });

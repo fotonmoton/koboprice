@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "preact/hooks";
+import { useCallback, useMemo, useRef, useState } from "preact/hooks";
 import type { Book } from "./book";
 import { bookPageUrl } from "./book";
 import type { StorePrice } from "./bookPriceFor";
@@ -78,8 +78,14 @@ export const storeRow = (
 // back, and whether it is being looked up right now.
 type Lookup = { price?: StorePrice; looking: boolean };
 
-export const usePrices = (book: Book) => {
+// `countries`: the stores to search on the next load (Settings can skip some).
+// The rows are the stores of the last load, so changing Settings doesn't
+// change the list on screen.
+export const usePrices = (book: Book, countries: Country[]) => {
   const [lookups, setLookups] = useState<Record<string, Lookup>>({});
+  const [searched, setSearched] = useState(countries);
+  const toSearch = useRef(countries);
+  toSearch.current = countries;
   const [state, setState] = useState<LoadState>("idle");
   const [error, setError] = useState<string>();
 
@@ -104,7 +110,9 @@ export const usePrices = (book: Book) => {
   );
 
   const load = useCallback(async () => {
+    const stores = toSearch.current;
     resetSearchGuard();
+    setSearched(stores);
     setLookups({});
     setError(undefined);
     setState("loading");
@@ -118,7 +126,7 @@ export const usePrices = (book: Book) => {
       return;
     }
 
-    await forEachLimited(COUNTRIES, CONCURRENCY, lookUpStore);
+    await forEachLimited(stores, CONCURRENCY, lookUpStore);
 
     setState("done");
     l("DONE");
@@ -139,18 +147,18 @@ export const usePrices = (book: Book) => {
   const rows = useMemo(
     () =>
       sortRows(
-        COUNTRIES.map((country) => {
+        searched.map((country) => {
           const lookup = lookups[country.countryCode];
           return storeRow(country, book, lookup?.price, lookup?.looking);
         }),
       ),
-    [lookups, book],
+    [lookups, searched, book],
   );
 
   // 0..1, how many stores have reported back
   const progress =
     Object.values(lookups).filter((lookup) => lookup.price).length /
-    COUNTRIES.length;
+    Math.max(searched.length, 1);
 
   // the cheapest store, once one has a price
   const best = useMemo(() => bestRow(rows), [rows]);

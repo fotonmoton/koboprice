@@ -20,13 +20,13 @@ export const HelpSheet = ({ open, onClose }: HelpSheetProps) => {
 
   return (
     <div
-      class="group/help kp-help"
+      class="group/sheet kp-sheet kp-help"
       data-open={open ? "" : undefined}
       role="dialog"
       aria-modal="true"
       aria-labelledby={TITLE_ID}
     >
-      <div class="kp-help-card">
+      <div class="kp-sheet-card kp-help-card">
         <h2 id={TITLE_ID} class="kp-help-title">
           Prices differ by country
         </h2>
@@ -44,6 +44,10 @@ export const HelpSheet = ({ open, onClose }: HelpSheetProps) => {
         <p class="kp-help-text">
           To check by hand, open that country’s Kobo store, search for the title
           and author, and pick the one with the same format, ebook or audiobook.
+        </p>
+        <p class="kp-help-text">
+          Don’t need some stores? Turn them off in Settings. They’re skipped, so
+          prices load faster.
         </p>
         <p class="kp-help-tip">
           If Kobo pauses our lookups, wait a few minutes and try again.
